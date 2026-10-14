@@ -3,3 +3,9 @@ node_modules/
 *.log
 .dist/
 .vercel
+
+# archives must never be committed
+*.tgz
+*.tar
+*.tar.gz
+*.zip
