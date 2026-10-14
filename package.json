@@ -11,5 +11,9 @@
   "devDependencies": {
     "esbuild": "^0.28.2",
     "html-minifier-terser": "^7.2.0"
+  },
+  "scripts": {
+    "test": "for f in test/peers.js test/jnj-phase1.js test/plausibility.js test/peerstats.js test/valuation-labels.js test/decision.js test/quarter.js test/segments.js test/story.js test/template.js test/diff.js test/narrative.js test/earnings_quality.js test/filing-diff.js; do node $f || exit 1; done",
+    "report:jnj": "node scripts/jnj-report.js"
   }
 }

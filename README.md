@@ -27,6 +27,14 @@ Connector URL (no sign-in, public test deployment): `https://analyst-tools.verce
 
 Not investment advice; for educational/informational use only.
 
+## Tests and the JNJ golden case
+```bash
+npm test                 # all offline tests (JNJ fixtures in test/fixtures/jnj: SEC concept JSON, FY2025 10-K inline XBRL, Q3-2026 earnings 8-K)
+npm run report:jnj       # prints the director-flagged JNJ figures from the fixtures (pass an older checkout path to compare before/after)
+node scripts/fetch-fixture.js <cik10> <outdir> <Tag> ...   # rebuild a fixture from SEC companyconcept
+```
+Derived figures (e.g. operating income for issuers that do not tag it) are labelled `DERIVED` with their formula; implausible figures are `FLAGGED` and withheld; no over/undervalued label is shown unless you set growth, WACC and terminal growth. `ANTHROPIC_API_KEY` (optional, never commit) enables AI prose that is dropped sentence-by-sentence unless it cites a filing passage or verified figure.
+
 ## Run locally
 
 ```bash
