@@ -1,6 +1,6 @@
 'use strict';
 // ONE serverless function for the whole memo product (Hobby plan allows 12 functions; the project uses 7).
-//   GET|POST /api/memo?stage=<filings|financials|valuation|moat|management|risks|news>&ticker=&depth=&peers=   -> one analyst module (JSON)
+//   GET|POST /api/memo?stage=<filings|financials|valuation|moat|management|risks|news>&ticker=&depth=&peers=[&exclude=TICK,TICK&include=TICK]   -> one analyst module (JSON); exclude/include toggle peers in the valuation statistics
 //   POST     /api/memo?stage=assemble       body {ticker, depth, modules, assumptions, sector}                  -> memo object (JSON)
 //   POST     /api/memo?stage=diff           body {memo|snapshot, prior}                                         -> quarterly-update diff (JSON)
 //   GET|POST /api/memo?stage=filing-diff&ticker=  -> YoY 10-K Item 1A + critical-accounting diff (JSON)
@@ -52,9 +52,9 @@ function assumptionsFromQuery(p) {
   return Object.keys(sc).length ? { scenarios: sc } : undefined;
 }
 
-async function runAllStages(ticker, depth, peers, provider) {
+async function runAllStages(ticker, depth, peers, provider, exclude = '', include = '') {
   let ctx;
-  try { ctx = await makeCtx({ ticker, depth, peers, provider }); } catch (e) { if (e && e.code === 'provider_not_implemented') throw new ApiError(501, e.code, e.message); throw e; }
+  try { ctx = await makeCtx({ ticker, depth, peers, provider, exclude, include }); } catch (e) { if (e && e.code === 'provider_not_implemented') throw new ApiError(501, e.code, e.message); throw e; }
   const modules = {};
   await Promise.all(STAGES.map(async st => { try { modules[st] = await runStage(st, ctx); } catch (e) { modules[st] = { module: st, ok: false, error: e.message }; } }));
   return modules;
@@ -91,7 +91,7 @@ module.exports = wrap(async (req, res) => {
     const b = post ? await body(req) : {};
     const ticker = tickerOf(b.ticker || p.ticker), depth = depthOf(b.depth || p.depth);
     let ctx;
-    try { ctx = await makeCtx({ ticker, depth, peers: peersOf(b.peers || p.peers), provider: p.provider }); } catch (e) { if (e && e.code === 'provider_not_implemented') throw new ApiError(501, e.code, e.message); throw e; }
+    try { ctx = await makeCtx({ ticker, depth, peers: peersOf(b.peers || p.peers), exclude: peersOf(b.exclude || p.exclude), include: peersOf(b.include || p.include), provider: p.provider }); } catch (e) { if (e && e.code === 'provider_not_implemented') throw new ApiError(501, e.code, e.message); throw e; }
     let out;
     try { out = await runStage(stage, ctx); } catch (e) { if (e instanceof ApiError) throw e; out = { module: stage, ok: false, error: e.message, counts: { verified: 0, total: 0, notfound: 0 }, numbers: [], checks: [], gaps: [], sources: [] }; }
     return sendJson(res, 200, { ...out, ticker, depth, disclaimer: DISCLAIMER });
@@ -124,7 +124,7 @@ module.exports = wrap(async (req, res) => {
   if (p.ticker) {
     // one-shot: run every stage server-side (use for share links / curl / API clients)
     const ticker = tickerOf(p.ticker), depth = depthOf(p.depth), fmt = (format || 'json').toLowerCase();
-    const modules = await runAllStages(ticker, depth, peersOf(p.peers), p.provider);
+    const modules = await runAllStages(ticker, depth, peersOf(p.peers), p.provider, peersOf(p.exclude), peersOf(p.include));
     await addSector(modules, ticker, sectorOf(p.sector));
     const memo = assemble({ modules, depth, assumptions: assumptionsFromQuery(p), ticker });
     memo.narrative = await generateNarrative(memo);

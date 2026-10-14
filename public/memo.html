@@ -273,6 +273,7 @@ function showPeerEditor(){
   pe.innerHTML=
     '<h3>Peer set <span class="note">— edit, then Refresh valuation (does not re-run the whole memo)</span></h3>'+
     (method?'<p class="note">'+esc(method.slice(0,240))+'</p>':'')+
+    '<div id="peer-toggle" class="tw" style="margin:8px 0">'+(peers.length?'<table><tr><th class="l">Use</th><th class="l">Peer</th><th>Similarity</th><th>EV/EBITDA</th><th>P/E</th><th class="l">Why in / out</th></tr>'+peers.map(p=>{const nmv=(v,k)=>v!=null?v.toFixed(1)+'x':(p.nm&&p.nm[k]?'NM':'n/a');return '<tr data-tk="'+esc(p.ticker)+'" data-was="'+(p.included===false?'0':'1')+'"><td class="l"><input type="checkbox" class="peer-use" '+(p.included===false?'':'checked')+' aria-label="include '+esc(p.ticker)+' in peer statistics"></td><td class="l"><b>'+esc(p.ticker)+'</b> '+esc((p.name||'').slice(0,26))+'</td><td>'+(p.similarity!=null?p.similarity.toFixed(2):'n/a')+'</td><td>'+nmv(p.ev_ebitda,'ev_to_ebitda')+'</td><td>'+nmv(p.pe,'pe_ratio')+'</td><td class="l" style="white-space:normal;font-size:12px">'+esc(p.included===false?(p.excluded_reason||'excluded'):(p.included_by==='user'?'Included by you':'Included'))+'</td></tr>'}).join('')+'</table><p class="note">Statistics = median and interquartile range of ticked peers. NM = negative or extreme multiple (left out). Untick to exclude, tick an excluded peer to include it, then Refresh valuation.</p>':'')+'</div>'+
     '<div id="peer-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0"></div>'+
     '<div class="inl" style="margin-top:8px;flex-wrap:wrap">'+
     '<input id="peer-add-t" class="tick" maxlength="10" placeholder="e.g. NVDA" autocapitalize="characters" autocomplete="off" style="width:96px;text-transform:uppercase">'+
@@ -331,7 +332,10 @@ async function refreshValuation(){
   try{
     const peerTickers=Array.from($('peer-chips').querySelectorAll('[data-t]')).map(c=>c.dataset.t);
     const peers=peerTickers.join(',');
-    const res=await AT.api('/api/memo?stage=valuation',{method:'POST',body:{ticker:S.ticker,depth:S.depth,peers}});
+    const rowsT=Array.from(document.querySelectorAll('#peer-toggle tr[data-tk]'));
+    const exclude=rowsT.filter(r=>!r.querySelector('.peer-use').checked).map(r=>r.dataset.tk).join(',');
+    const include=rowsT.filter(r=>r.querySelector('.peer-use').checked&&r.dataset.was==='0').map(r=>r.dataset.tk).join(',');
+    const res=await AT.api('/api/memo?stage=valuation',{method:'POST',body:{ticker:S.ticker,depth:S.depth,peers,exclude,include}});
     S.modules.valuation=res;S.peers=peers;$('peers').value=peerTickers.join(', ');
     if(peerTickers.length){AT.peerSets.save(S.ticker+' peers',peerTickers);loadSets()}
     const a=readAssumptionsIfSet();
@@ -342,7 +346,7 @@ async function refreshValuation(){
 function football(f){const it=f.items.filter(i=>i.low!=null&&i.high!=null&&isFinite(i.low)&&isFinite(i.high));if(!it.length)return '<p class="note">Not enough data for a football field.</p>';
  let lo=Math.min(...it.map(i=>i.low),f.price||Infinity),hi=Math.max(...it.map(i=>i.high),f.price||0);const cap=(f.price||hi)*3;hi=Math.min(hi,cap);lo=Math.max(0,Math.min(lo,0));const W=640,L=190,R=20,H=it.length*30+34,sx=v=>L+(Math.min(v,hi)-lo)/(hi-lo)*(W-L-R);
  let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Valuation football field" style="max-width:720px">';
- it.forEach((i,k)=>{const y=14+k*30;s+='<text x="'+(L-8)+'" y="'+(y+14)+'" font-size="11" font-family="Inter,system-ui,sans-serif" text-anchor="end" fill="#07140f">'+esc(i.label.replace(' (peer low-high)','').replace(' (closes)',''))+'</text><rect x="'+sx(i.low)+'" y="'+y+'" width="'+Math.max(2,sx(i.high)-sx(i.low))+'" height="18" rx="1" fill="'+(i.kind==='dcf'?'#123524':i.kind==='market'?'#95a89d':'#b08d57')+'"/><text x="'+(sx(i.low))+'" y="'+(y+30-2)+'" font-size="9" fill="#566057">$'+i.low.toFixed(0)+'</text><text x="'+sx(i.high)+'" y="'+(y+28)+'" font-size="9" text-anchor="end" fill="#566057">$'+i.high.toFixed(0)+(i.high>hi?'+':'')+'</text>';if(i.mid!=null&&i.mid>=i.low&&i.mid<=i.high)s+='<line x1="'+sx(i.mid)+'" x2="'+sx(i.mid)+'" y1="'+y+'" y2="'+(y+18)+'" stroke="#f7f5ee" stroke-width="2"/>'});
+ it.forEach((i,k)=>{const y=14+k*30;s+='<text x="'+(L-8)+'" y="'+(y+14)+'" font-size="11" font-family="Inter,system-ui,sans-serif" text-anchor="end" fill="#07140f">'+esc(i.label.replace(' (peer IQR)','').replace(' (closes)',''))+'</text><rect x="'+sx(i.low)+'" y="'+y+'" width="'+Math.max(2,sx(i.high)-sx(i.low))+'" height="18" rx="1" fill="'+(i.kind==='dcf'?'#123524':i.kind==='market'?'#95a89d':'#b08d57')+'"/><text x="'+(sx(i.low))+'" y="'+(y+30-2)+'" font-size="9" fill="#566057">$'+i.low.toFixed(0)+'</text><text x="'+sx(i.high)+'" y="'+(y+28)+'" font-size="9" text-anchor="end" fill="#566057">$'+i.high.toFixed(0)+(i.high>hi?'+':'')+'</text>';if(i.mid!=null&&i.mid>=i.low&&i.mid<=i.high)s+='<line x1="'+sx(i.mid)+'" x2="'+sx(i.mid)+'" y1="'+y+'" y2="'+(y+18)+'" stroke="#f7f5ee" stroke-width="2"/>'});
  if(f.price)s+='<line x1="'+sx(f.price)+'" x2="'+sx(f.price)+'" y1="6" y2="'+(H-10)+'" stroke="#9b2226" stroke-dasharray="4 3"/><text x="'+sx(f.price)+'" y="'+(H-1)+'" font-size="10" text-anchor="middle" fill="#9b2226">price $'+f.price.toFixed(2)+'</text>';
  return s+'</svg><p class="note">Bars: low–high (white tick = base/median). DCF bars use PLACEHOLDER assumptions; multiples ranges use the peer set shown in the memo.</p>'}
 function shareUrl(){const p=new URLSearchParams({ticker:S.ticker,depth:S.depth});if(S.peers)p.set('peers',S.peers);if($('sector').value!=='auto')p.set('sector',$('sector').value);const tmpl=AT.settings.get().template;if(tmpl==='boutique')p.set('template','boutique');const m=S.memo;
