@@ -36,6 +36,10 @@
       <tr><td class="l">Terminal growth</td><td><input data-k="bear" data-f="tg"></td><td><input data-k="base" data-f="tg"></td><td><input data-k="bull" data-f="tg"></td></tr>
       <tr><td class="l">Yr-10 FCF margin change (pp)</td><td><input data-k="bear" data-f="marginDelta"></td><td><input data-k="base" data-f="marginDelta"></td><td><input data-k="bull" data-f="marginDelta"></td></tr>
       <tr><td class="l">Probability</td><td><input data-k="bear" data-f="prob"></td><td><input data-k="base" data-f="prob"></td><td><input data-k="bull" data-f="prob"></td></tr></table></div>
+    <p class="note" style="margin-top:10px"><b>3-year cash-flow projection</b> (leave blank to keep the placeholders: base-case growth and today's FCF margin held flat). Percent per year.</p>
+    <div class="tw"><table id="ptab"><tr><th class="l">% per year</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr>
+      <tr><td class="l">Revenue growth</td><td><input data-p="g0"></td><td><input data-p="g1"></td><td><input data-p="g2"></td></tr>
+      <tr><td class="l">FCF margin</td><td><input data-p="m0"></td><td><input data-p="m1"></td><td><input data-p="m2"></td></tr></table></div>
     <button class="sec" id="apply" disabled>Apply assumptions</button> <span class="note" id="amsg"></span>
   </details>
   <div class="go-row">
@@ -55,7 +59,7 @@
 <section class="card hide" id="res"><h2 id="rtitle">Result</h2>
   <div class="tiles" id="tiles"></div>
   <div class="box" id="sbox"></div>
-  <div id="sectorbox"></div>
+  <div id="lqbox"></div><div id="decbox"></div><div id="sectorbox"></div>
   <div class="dl-panel">
     <h3>Your files are ready</h3>
     <p class="field-help">Download what you need. The zip includes everything plus a short README.</p>
@@ -123,7 +127,12 @@ if(P.depth&&['quick','standard','deep'].includes(P.depth)){document.querySelecto
 if(P.peers)$('peers').value=P.peers;if(P.sector&&['auto','bank','reit','software','generic'].includes(P.sector))$('sector').value=P.sector;
 syncDepth();
 function setAssumptionInputs(a){document.querySelectorAll('#atab input').forEach(i=>{const v=a.scenarios[i.dataset.k][i.dataset.f];i.value=v==null?'':(Math.round(v*1000)/10)})}
-function readAssumptions(){return AT.assumptionsFromInputs((k,f)=>{const el=document.querySelector('#atab input[data-k='+k+'][data-f='+f+']');return el?el.value:''})}
+function readAssumptions(){
+  const a=AT.assumptionsFromInputs((k,f)=>{const el=document.querySelector('#atab input[data-k='+k+'][data-f='+f+']');return el?el.value:''});
+  const pv=id=>{const el=document.querySelector('#ptab input[data-p='+id+']');const v=el?el.value.trim():'';return v!==''&&isFinite(Number(v))?Number(v)/100:null};
+  const g=[pv('g0'),pv('g1'),pv('g2')],m=[pv('m0'),pv('m1'),pv('m2')];
+  if(g.some(x=>x!=null)||m.some(x=>x!=null))return Object.assign({},a||{},{projection:{growth:g,margin:m}});
+  return a}
 let urlAssump=null;
 if(P.probs||P.wacc||P.tg||P.growth){const sc={};if(P.probs){const a=P.probs.split(/[\/,]/).map(Number);if(a.length===3&&a.every(isFinite)){sc.bear={prob:a[0]/100};sc.base={prob:a[1]/100};sc.bull={prob:a[2]/100}}}
  const b={};if(P.wacc)b.wacc=Number(P.wacc)/100;if(P.tg)b.tg=Number(P.tg)/100;if(P.growth)b.growth=Number(P.growth)/100;if(Object.keys(b).length)sc.base={...(sc.base||{}),...b};urlAssump=Object.keys(sc).length?{scenarios:sc}:null}
@@ -153,7 +162,7 @@ async function run(){
   }catch(e){$('gmsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}
   finally{clearInterval(tick);$('go').disabled=false;$('cancel').style.display='none';S.running=false}
 }
-let assumpTouched=false;document.getElementById('atab').addEventListener('input',()=>{assumpTouched=true;$('apply').disabled=!S.modules});
+let assumpTouched=false;document.getElementById('atab').addEventListener('input',()=>{assumpTouched=true;$('apply').disabled=!S.modules});document.getElementById('ptab').addEventListener('input',()=>{assumpTouched=true;$('apply').disabled=!S.modules});
 function readAssumptionsIfSet(){return assumpTouched?readAssumptions():undefined}
 $('go').onclick=run;$('cancel').onclick=()=>{S.abort&&S.abort.abort();$('gmsg').textContent='Cancelling after the current module…'};
 $('t').addEventListener('keydown',e=>{if(e.key==='Enter')run()});
@@ -166,6 +175,18 @@ function showResult(){
   $('tiles').innerHTML=[['Price',F.px(t.price)],['Market cap',F.usdm(t.mcap)],['Enterprise value',F.usdm(t.ev)],['Weighted DCF / share',m.model.available?F.px(m.model.weighted):'n/a'],['Checked',m.verification.verified+' / '+m.verification.total]].map(([a,b])=>'<div class="tile"><small>'+a+'</small><b>'+b+'</b></div>').join('');
   const cl=callLabel(m)||'none (placeholder inputs)';const ct=(m.summary.callText||'').replace('{CALL}',cl);
   $('sbox').innerHTML='<span class="badge warn">RULE-BASED / TEMPLATED — not analyst judgement</span><b class="k">Thesis (from computed facts)</b>'+esc(m.summary.thesis)+'<b class="k">Valuation call (framework)</b>'+esc(ct)+'<b class="k">Biggest risk (rule-based)</b>'+esc(m.summary.risk&&m.summary.risk.text||'n/a');
+  const lq=m.latest_quarter;
+  const lqb=lq&&lq.banner?'<div class="disc" style="border-left-color:#b08d57;background:#fff8e6"><b>Newer results available.</b> '+esc(lq.banner)+'</div>':'';
+  const lqt=lq&&((lq.vs_prior_year||[]).length)?(()=>{const lm=new Map((lq.vs_last_quarter||[]).map(r=>[r.key,r]));const f=(r,v)=>r.key==='eps'?'$'+v.toFixed(2):F.usdm(v/1e6);return '<h3>Latest quarter: '+esc(lq.quarter_label||'newest earnings release')+'</h3><div class="tw"><table><tr><th class="l"></th><th>This quarter</th><th>Year-ago</th><th>YoY</th><th>Last quarter (10-Q)</th><th>vs last qtr</th><th>Year-ago check</th></tr>'+lq.vs_prior_year.map(r=>{const l=lm.get(r.key);const yoy=r.change_pct_reported!=null?r.change_pct_reported:(r.change_pct_computed!=null?r.change_pct_computed*100:null);return '<tr><td class="l">'+esc(r.label)+'</td><td>'+f(r,r.current)+'</td><td>'+f(r,r.prior)+'</td><td>'+(yoy!=null?(yoy>=0?'+':'')+yoy.toFixed(1)+'%':'n/a')+'</td><td>'+(l?f(r,l.previous):'n/a')+'</td><td>'+(l&&l.change_pct!=null?(l.change_pct>=0?'+':'')+(l.change_pct*100).toFixed(1)+'%':'n/a')+'</td><td>'+esc(r.xbrl_check?r.xbrl_check.status:'n/a')+'</td></tr>'}).join('')+'</table></div><p class="note">'+esc(lq.note)+'</p>'})():'';
+  const dc=m.decision;
+  const dct=dc&&dc.rows&&dc.rows.length?(()=>{const rs=dc.rows.slice(0,5).slice().reverse();const c=(r,k,fm)=>r[k]?fm(r[k].v):'n/a';const M0=v=>F.usdm(v/1e6),PC=v=>(v*100).toFixed(1)+'%';const line=(l,k,fm)=>'<tr><td class="l">'+l+'</td>'+rs.map(r=>'<td>'+c(r,k,fm)+'</td>').join('')+'</tr>';
+    return '<h3>Decision numbers</h3><div class="tw"><table><tr><th class="l">USD m unless stated</th>'+rs.map(r=>'<th>FY'+r.fy+'</th>').join('')+'</tr>'+line('Free cash flow (OCF − capex)','fcf',M0)+line('Dividends paid','dividends',M0)+line('Share repurchases','buybacks',M0)+line('Payout — earnings','payout_earnings',PC)+line('Payout — free cash flow','payout_fcf',PC)+line('(Dividends + buybacks) / FCF','shareholder_return_fcf',PC)+line('Dividends / share (derived)','dps_derived',v=>'$'+v.toFixed(2))+line('Diluted shares (m)','diluted_shares',v=>(v/1e6).toFixed(0))+line('Net debt','net_debt',M0)+line('ROIC','roic',PC)+line('ROIC − cost of capital','roic_spread',PC)+'</table></div><p class="note">Cost of capital: '+(dc.cost_of_capital?(dc.cost_of_capital.value*100).toFixed(1)+'% ('+esc(dc.cost_of_capital.basis).toUpperCase()+') — '+esc(dc.cost_of_capital.note):'n/a')+'</p>'})():'';
+  const pj=m.projection;
+  const pjt=pj&&pj.available?'<h3>3-year cash-flow projection <span class="note">('+(pj.basis==='user'?'your inputs':'PLACEHOLDER')+')</span></h3><div class="tw"><table><tr><th class="l">USD m</th>'+pj.rows.map(r=>'<th>Year '+r.t+'</th>').join('')+'</tr><tr><td class="l">Growth</td>'+pj.rows.map(r=>'<td>'+(r.growth*100).toFixed(1)+'%</td>').join('')+'</tr><tr><td class="l">Revenue</td>'+pj.rows.map(r=>'<td>'+F.usdm(r.revenue/1e6)+'</td>').join('')+'</tr><tr><td class="l">FCF margin</td>'+pj.rows.map(r=>'<td>'+(r.margin*100).toFixed(1)+'%</td>').join('')+'</tr><tr><td class="l">Free cash flow</td>'+pj.rows.map(r=>'<td>'+F.usdm(r.fcf/1e6)+'</td>').join('')+'</tr></table></div><p class="note">'+esc(pj.note)+'</p>':'';
+  const rv=m.reverse_summary;
+  const rvt=rv&&rv.available?'<h3>What the current price implies</h3><p>'+esc(rv.headline)+'</p><p class="note">'+esc(rv.note)+'</p>':'';
+  const oc=m.outcomes&&!m.call?'<h3>What assumptions lead to each outcome</h3><ul><li>'+esc(m.outcomes.undervalued.text)+'</li><li>'+esc(m.outcomes.overvalued.text)+'</li></ul><p class="note">No label is shown because the DCF inputs are PLACEHOLDER defaults. Set growth, WACC and terminal growth to get one.</p>':'';
+  $('lqbox').innerHTML=lqb+lqt;$('decbox').innerHTML=dct+pjt+rvt+oc;
   const sc=m.sector,wr=m.warnings||[];
   $('sectorbox').innerHTML=(wr.length?'<div class="disc" style="border-left-color:var(--bad)"><b>Data notes:</b><ul style="margin:4px 0">'+wr.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul></div>':'')+(sc&&sc.key!=='generic'&&sc.metrics.length?'<h3>Sector metrics — '+esc(sc.label)+' <span class="note">(selected by '+esc(sc.selected_by)+')</span></h3><div class="tw"><table><tr><th class="l">Metric</th><th>Value</th><th>Status</th><th class="l">Basis / reason</th></tr>'+sc.metrics.map(x=>'<tr><td class="l">'+esc(x.label)+'</td><td>'+esc(x.display)+'</td><td class="'+(x.status==='NOT_FOUND'?'err':'')+'">'+(x.status==='NOT_FOUND'?'NOT FOUND':esc(x.status))+'</td><td class="l" style="white-space:normal;min-width:260px;font-size:12px">'+esc(((x.method||'')+(x.detail?' '+x.detail:'')).slice(0,260))+'</td></tr>').join('')+'</table></div><p class="note">Derived from SEC XBRL only. UNVERIFIED = derived approximation without an independent cross-check; \u201cnot found\u201d means it cannot be derived (never estimated). Flows into the Word/PDF, the Excel \u201cSector\u201d sheet and the verification log.</p>':'<p class="note">Sector module: '+(sc?esc(sc.label)+' — '+esc(sc.selected_by):'n/a')+'.</p>');
   $('ff').innerHTML=football(m.football);
