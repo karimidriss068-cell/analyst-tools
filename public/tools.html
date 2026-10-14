@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Original tools — Analyst Tools</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap"><meta name="theme-color" content="#07140f"><script>document.documentElement.className+=" js"</script><link rel="stylesheet" href="/app.css"></head><body>
+<header class="phead"><div class="w"><p class="eyebrow">Original tools</p><h1>The four <em>original</em> tools</h1><p class="lede">Comps table, earnings/filing digest, one-page tear sheet and portfolio review. Each has an API and an OpenAPI 3.1 spec for a ChatGPT Custom GPT Action. For the full investment memo, use <a href="/memo">Memo</a>.</p></div></header>
+<main><div class="w">
+
+<div class="disc"><b>Not investment advice;</b> for educational/informational use; data from SEC EDGAR/public feeds may be delayed or incomplete.
+<div class="note">Nothing is invented: if a figure can't be computed from real data it is returned as <code>null</code> with a reason. Demo/sample inputs are labeled <span class="badge sample">SAMPLE DATA</span>. This is a test build — expect rough edges.</div></div>
+
+<div class="card"><b>Quick links:</b> <span class="qlinks"><a href="/openapi/comps.json">Comps OpenAPI</a><a href="/openapi/digest.json">Digest OpenAPI</a><a href="/openapi/tearsheet.json">Tear sheet OpenAPI</a><a href="/openapi/portfolio.json">Portfolio OpenAPI</a><a href="/openapi/memo.json">Memo OpenAPI</a><a href="/privacy">Privacy policy</a><a href="/api/health">API health</a><a href="#feedback">Feedback</a></span></div>
+
+<section class="card" id="comps"><h2>1. Comps Table Builder <span class="badge live">LIVE</span></h2>
+<div class="note">Enter a ticker; get price, market cap, EV, EV/EBITDA, P/E, EV/Revenue, growth and margins for the target and peers, with the filing each figure came from. Peers are auto-picked by SIC code/size unless you list them.</div>
+<div class="row"><div><label>Ticker</label><input id="c-t" value="AAPL"></div><div><label>Peers (optional, comma-separated)</label><input id="c-p" placeholder="MSFT,GOOGL,META"></div><div><label>Max auto peers</label><input id="c-m" type="number" min="1" max="8" value="6"></div></div>
+<button onclick="runComps()">Build comps</button><a class="btn sec" id="c-x" href="#" style="display:none">Download Excel</a>
+<div id="c-out"></div>
+<h3>API</h3><pre>GET /api/comps?ticker=AAPL&amp;peers=MSFT,GOOGL&amp;max_peers=6        → JSON
+GET /api/comps/export?ticker=AAPL&amp;peers=MSFT,GOOGL              → .xlsx (formulas + Notes &amp; Sources sheet)</pre>
+<div class="links"><a href="/openapi/comps.json">OpenAPI spec</a><a href="/gpt/comps-instructions.md">Custom GPT instructions</a></div></section>
+
+<section class="card" id="digest"><h2>2. Earnings Call &amp; Filing Digest <span class="badge live">LIVE</span></h2>
+<div class="note">Rule-based extraction (no paid LLM): guidance sentences with raise/lower/reiterate cues, lexicon-based management tone with word counts, analyst questions + topic tags (transcripts), and XBRL key numbers vs prior quarter / year ago. It returns <b>evidence</b> that a Custom GPT then summarizes.</div>
+<div class="row"><div><label>Ticker</label><input id="d-t" value="NVDA"></div><div><label>Filing (when no transcript pasted)</label><select id="d-f"><option value="8-K">Latest earnings release (8-K, Item 2.02)</option><option value="10-Q">Latest 10-Q</option><option value="10-K">Latest 10-K</option></select></div><div><label>Quarter-end for XBRL (optional, YYYY-MM-DD)</label><input id="d-a" placeholder="2026-03-31"></div></div>
+<label>Optional: paste a call transcript (then the filing selector is ignored)</label><textarea id="d-x" placeholder="Paste transcript text here, keeping speaker labels like 'Name -- Title'"></textarea>
+<button onclick="runDigest()">Run digest</button><button class="sec" onclick="loadSample()">Load SAMPLE transcript <span class="badge sample">SAMPLE DATA</span></button>
+<div id="d-out"></div>
+<h3>API</h3><pre>GET  /api/digest?ticker=NVDA&amp;form=8-K            (8-K | 10-Q | 10-K; optional as_of=YYYY-MM-DD)
+POST /api/digest  {"transcript":"...","ticker":"MSFT","as_of":"2026-03-31"}</pre>
+<div class="links"><a href="/openapi/digest.json">OpenAPI spec</a><a href="/gpt/digest-instructions.md">Custom GPT instructions</a><a href="/sample-transcript.txt">SAMPLE transcript (fictional)</a></div></section>
+
+<section class="card" id="tearsheet"><h2>3. One-Pager / Tear Sheet (PDF) <span class="badge live">LIVE</span></h2><div class="note">Loading...</div></section>
+<section class="card" id="portfolio"><h2>4. Portfolio Review Builder <span class="badge live">LIVE</span></h2><div class="note">Loading...</div></section>
+
+<section class="card" id="feedback"><h2>Feedback</h2>
+<form id="fb"><div class="row"><div><label>Tool</label><select name="tool"><option>comps</option><option>digest</option><option>tearsheet</option><option>portfolio</option><option>memo</option><option>general</option></select></div><div><label>Contact (optional)</label><input name="contact" placeholder="email or handle"></div></div>
+<label>Message (no sensitive personal/financial info)</label><textarea name="message" required placeholder="What worked? What broke? Which ticker?"></textarea>
+<input name="website" style="display:none" tabindex="-1" autocomplete="off"><button>Send feedback</button> <span id="fb-r" class="note"></span></form>
+<div class="note">Feedback is written to server logs only. Or email: use the contact method you were given for this test.</div></section>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const f=(v,d=1,suf='')=>v==null?'<span title="not available">n/a</span>':Number(v).toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d})+suf;
+async function getJson(url,opts){const r=await fetch(url,opts);const j=await r.json().catch(()=>({ok:false,error:{message:'Non-JSON response (HTTP '+r.status+')'}}));if(!j.ok&&j.ok!==undefined)throw new Error((j.error&&j.error.message)||'Request failed');return j}
+async function runComps(){
+  const out=$('c-out');out.innerHTML='<p class="note">Fetching SEC filings and prices… (can take 10–30s)</p>';$('c-x').style.display='none';
+  const p=new URLSearchParams({ticker:$('c-t').value});if($('c-p').value.trim())p.set('peers',$('c-p').value.trim());else p.set('max_peers',$('c-m').value||6);
+  try{const j=await getJson('/api/comps?'+p);const rows=[j.target,...j.peers];
+  const s=j.summary_stats_peers_only;
+  let h='<div class="tw"><table><tr><th>Company</th><th>Price</th><th>Mkt cap $M</th><th>EV $M</th><th>EV/EBITDA</th><th>P/E</th><th>EV/Rev</th><th>Rev growth %</th><th>EBITDA mgn %</th><th>Net mgn %</th><th>Period / filing</th></tr>';
+  for(const r of rows){const fl=(r.latest_filing?r.latest_filing.form+' filed '+r.latest_filing.filed:'');const per=(r.sources.find(x=>x.item==='revenue')||{}).period_end||'';h+=`<tr${r.role==='target'?' class="hi"':''}><td>${esc(r.ticker)} — ${esc(r.name)}</td><td>${f(r.price,2)}</td><td>${f(r.market_cap_usd_m,0)}</td><td>${f(r.enterprise_value_usd_m,0)}</td><td>${f(r.ev_to_ebitda,1,'x')}</td><td>${f(r.pe_ratio,1,'x')}</td><td>${f(r.ev_to_revenue,2,'x')}</td><td>${f(r.revenue_growth_yoy_pct,1)}</td><td>${f(r.ebitda_margin_pct,1)}</td><td>${f(r.net_margin_pct,1)}</td><td>${esc(per)} ${esc(fl)}</td></tr>`}
+  for(const [lab,k] of [['Peer mean','mean'],['Peer median','median'],['Peer high','high'],['Peer low','low']])h+=`<tr class="hi"><td>${lab}</td><td></td><td></td><td></td><td>${f(s.ev_to_ebitda[k],1,'x')}</td><td>${f(s.pe_ratio[k],1,'x')}</td><td>${f(s.ev_to_revenue[k],2,'x')}</td><td>${f(s.revenue_growth_yoy_pct[k],1)}</td><td>${f(s.ebitda_margin_pct[k],1)}</td><td>${f(s.net_margin_pct[k],1)}</td><td></td></tr>`;
+  h+='</table></div>';
+  h+='<p class="note"><b>Method:</b> '+esc(j.methodology.peer_selection)+'</p>';
+  const na=rows.filter(r=>Object.keys(r.not_available).length).map(r=>esc(r.ticker)+': '+esc(Object.values(r.not_available).join(' | '))).join('<br>');if(na)h+='<p class="note"><b>Not available (with reasons):</b><br>'+na+'</p>';
+  h+='<p class="note">'+esc(j.disclaimer)+'</p>';out.innerHTML=h;
+  const x=$('c-x');x.href=j.excel_download_url;x.style.display='inline-block';
+  }catch(e){out.innerHTML='<p class="err">'+esc(e.message)+'</p>'}}
+async function loadSample(){const t=await (await fetch('/sample-transcript.txt')).text();$('d-x').value=t;$('d-t').value='';$('d-out').innerHTML='<p class="note">SAMPLE DATA loaded (fictional company). Click Run digest.</p>'}
+async function runDigest(){
+  const out=$('d-out');out.innerHTML='<p class="note">Analysing… (filings can take 5–20s)</p>';
+  try{const tx=$('d-x').value.trim();let j;
+  if(tx){j=await getJson('/api/digest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({transcript:tx,ticker:$('d-t').value.trim()||undefined,as_of:$('d-a').value.trim()||undefined})})}
+  else{const p=new URLSearchParams({ticker:$('d-t').value,form:$('d-f').value});if($('d-a').value.trim())p.set('as_of',$('d-a').value.trim());j=await getJson('/api/digest?'+p)}
+  let h='<p class="note"><b>Source:</b> '+esc(j.source.type)+' '+esc([j.source.company,j.source.form,j.source.filed&&('filed '+j.source.filed),j.source.document].filter(Boolean).join(' · '))+(j.source.url?' — <a href="'+esc(j.source.url)+'" target="_blank">open</a>':'')+(String(j.source.type).includes('transcript')&&!j.source.ticker?'':'')+'</p>';
+  const k=j.key_numbers_xbrl;h+='<h3>Key numbers (XBRL)</h3>';
+  if(k&&k.revenue){const row=(n,b,d)=>b&&b.available?`<tr><td>${n}</td><td>${fmtv(b.latest_quarter.value,d)}</td><td>${esc(b.latest_quarter.period_end)}</td><td>${b.prior_quarter?fmtv(b.prior_quarter.value,d):'n/a'}</td><td>${b.qoq_pct==null?'n/a':b.qoq_pct+'%'}</td><td>${b.year_ago_quarter?fmtv(b.year_ago_quarter.value,d):'n/a'}</td><td>${b.yoy_pct==null?'n/a':b.yoy_pct+'%'}</td></tr>`:`<tr><td>${n}</td><td colspan="6" style="text-align:left">${esc(b&&b.reason||'n/a')}</td></tr>`;
+   const cash=k.cash_and_equivalents;h+='<div class="tw"><table><tr><th>Metric</th><th>Latest qtr</th><th>Period end</th><th>Prior qtr</th><th>QoQ</th><th>Year-ago qtr</th><th>YoY</th></tr>'+row('Revenue',k.revenue,0)+row('Operating income',k.operating_income,0)+row('Net income',k.net_income,0)+row('Diluted EPS',k.diluted_eps,2)+(cash&&cash.available?`<tr><td>Cash &amp; equivalents</td><td>${fmtv(cash.latest.value,0)}</td><td>${esc(cash.latest.period_end)}</td><td>${cash.prior_quarter?fmtv(cash.prior_quarter.value,0):'n/a'}</td><td>${cash.qoq_pct==null?'n/a':cash.qoq_pct+'%'}</td><td>${cash.year_ago?fmtv(cash.year_ago.value,0):'n/a'}</td><td>${cash.yoy_pct==null?'n/a':cash.yoy_pct+'%'}</td></tr>`:'')+'</table></div>';if(k.warning)h+='<p class="note">'+esc(k.warning)+'</p>'}else h+='<p class="note">'+esc(k&&k.reason||'n/a')+'</p>';
+  h+='<h3>Guidance language ('+j.guidance.candidate_sentences_found+' candidate sentences)</h3>';
+  h+=j.guidance.items.length?'<ul>'+j.guidance.items.map(i=>'<li><b>['+esc(i.cue)+']</b> '+esc(i.quote)+(i.numbers.length?' <span class="note">numbers: '+esc(i.numbers.join(', '))+'</span>':'')+'</li>').join('')+'</ul>':'<p class="note">No forward-looking guidance sentences detected in this document.</p>';
+  const t=j.management_tone.overall;h+='<h3>Management tone (word-list)</h3><p>Net tone <b>'+(t.net_tone==null?'n/a':t.net_tone)+'</b> — '+esc(t.label)+'. Words: '+t.total_words+'; positive '+t.counts.positive+', negative '+t.counts.negative+' (+'+t.counts.negated_positive+' negated positives), uncertainty '+t.counts.uncertainty+', litigious '+t.counts.litigious+', constraining '+t.counts.constraining+'.</p>';
+  const bs=j.management_tone.by_section;if(bs)h+='<p class="note">'+Object.entries(bs).map(([n,v])=>esc(n)+': net '+v.net_tone+' ('+esc(v.label)+')').join(' · ')+'</p>';
+  const q=j.analyst_questions;h+='<h3>Analyst questions</h3>';
+  if(q.available){h+='<p class="note">Topics: '+q.topic_counts.map(x=>esc(x.topic)+' ×'+x.questions).join(', ')+'</p><ul>'+q.questions.map(x=>'<li><b>'+esc(x.analyst||'(unlabelled)')+'</b>'+(x.firm_or_descriptor?' ('+esc(x.firm_or_descriptor)+')':'')+' <span class="note">['+esc(x.topics.join('; '))+']</span><br>'+esc(x.question_sentences.join(' '))+'</li>').join('')+'</ul>'}else h+='<p class="note">'+esc(q.reason||'n/a')+'</p>';
+  h+='<p class="note">'+esc(j.limitations.join(' '))+' '+esc(j.disclaimer)+'</p>';out.innerHTML=h;
+  }catch(e){out.innerHTML='<p class="err">'+esc(e.message)+'</p>'}}
+function fmtv(v,d){if(v==null)return 'n/a';const a=Math.abs(v);if(d===2)return Number(v).toFixed(2);return a>=1e9?(v/1e9).toFixed(2)+'B':a>=1e6?(v/1e6).toFixed(1)+'M':String(v)}
+$('fb').addEventListener('submit',async e=>{e.preventDefault();const b=Object.fromEntries(new FormData(e.target));try{const j=await getJson('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});$('fb-r').textContent='Thanks — received.';e.target.reset()}catch(x){$('fb-r').textContent='Error: '+x.message}});
+</script>
+<script src="/ui-tearsheet.js" defer></script>
+<script src="/ui-portfolio.js" defer></script>
+<script src="/app.js"></script><script>AT.nav("/tools")</script>
+</body></html>

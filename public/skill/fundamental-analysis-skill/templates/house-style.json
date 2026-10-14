@@ -1,0 +1,10 @@
+{
+  "_comment": "House style for Word (make_docx.py) and Excel (build_model.py) outputs. Copy to your own file and pass --style path.json, or edit this file. Keys also accept the names used by the web app's exported settings (firm, accent, disclaimer, logo as a data URL), so a file exported from https://analyst-tools.vercel.app/settings works unchanged. The built-in 'Not investment advice' disclaimer cannot be removed; extra_disclaimer is appended after it.",
+  "firm_name": "",
+  "analyst": "",
+  "accent_hex": "1B4A35",
+  "font": "Calibri",
+  "ratings": { "under": "Undervalued", "fair": "Fairly valued", "over": "Overvalued" },
+  "extra_disclaimer": "",
+  "logo_path": ""
+}

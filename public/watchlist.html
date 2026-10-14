@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Watchlist &amp; batch — Analyst Tools</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap"><meta name="theme-color" content="#07140f"><script>document.documentElement.className+=" js"</script><link rel="stylesheet" href="/app.css"></head><body>
+<header class="phead"><div class="w"><p class="eyebrow">Batch</p><h1>Watchlist &amp; <em>batch</em></h1><p class="lede">Paste up to 10 tickers. We run them one by one and pack Word, PDF and Excel into one zip. About 15–40 seconds each — keep the tab open.</p></div></header>
+<main><div class="w">
+
+<div class="disc"><b>Not investment advice.</b> Rule-based framework output of placeholder assumptions.</div>
+<section class="card">
+ <div class="row"><div style="grid-column:span 2"><label for="tk">Tickers (space, comma or newline separated; max 10)</label><textarea id="tk" placeholder="AAPL MSFT JPM IBM KO"></textarea></div>
+  <div><label for="pset">Peer set for all (optional)</label><select id="pset"><option value="">auto-select by SIC</option></select>
+  <label for="depth">Depth</label><select id="depth"><option value="quick">Quick</option><option value="standard" selected>Standard</option><option value="deep">Deep (slow)</option></select></div></div>
+ <label>Files per ticker</label>
+ <div class="inl"><label><input type="checkbox" id="f-docx" checked> Word</label><label><input type="checkbox" id="f-pdf" checked> PDF</label><label><input type="checkbox" id="f-xlsx" checked> Excel</label><label><input type="checkbox" id="f-snapshot" checked> Snapshot .json</label></div>
+ <h3>Quarterly update (optional)</h3>
+ <p class="note">Select prior snapshot files (<code>*.snapshot.json</code> from an earlier run, one or many tickers). Matching tickers get a “What changed” section in their documents and a Δ column below.</p>
+ <input type="file" id="priors" accept=".json" multiple><span class="note" id="pmsg"></span>
+ <p class="field-help">Start small (2–3 tickers) the first time so you see how long it takes.</p>
+ <div><button class="btn big" id="go">Run watchlist</button><button class="sec" id="stop" disabled>Stop after current</button></div>
+ <span class="note" id="msg"></span>
+</section>
+<section class="card hide" id="qcard"><h2>Queue</h2><div class="meter"><i id="bar"></i></div><div class="tw"><table id="q"></table></div>
+ <div class="inl"><button id="zip" disabled>Download zip (all files + summary)</button><button class="sec" id="csv" disabled>Summary CSV</button></div><span class="note" id="zmsg"></span></section>
+<section class="card hide" id="scard"><h2>Summary</h2><div class="tw"><table id="sum"></table></div><p class="note">“Verified” = numbers independently cross-checked / all sourced numbers. “Call” is the rule-based framework label (placeholder assumptions). Δ = tracked metrics that changed vs the uploaded prior snapshot.</p></section>
+</div></main>
+<script src="/app.js"></script>
+<script>
+const $=AT.$,esc=AT.esc,F=AT.fmt;AT.nav('/watchlist');
+const sets=AT.peerSets.get();$('pset').innerHTML+=Object.keys(sets).map(k=>'<option value="'+esc(k)+'">'+esc(k)+'</option>').join('');
+$('depth').value=AT.settings.get().depth||'standard';
+const priors={};let stop=false,results=[];
+$('priors').onchange=async e=>{let n=0,bad=0;for(const f of e.target.files){try{const j=JSON.parse(await AT.readFileText(f));const s=j.snapshot||j;if(s.schema==='analyst-tools-snapshot/1'&&s.ticker){priors[s.ticker]=s;n++}else bad++}catch(err){bad++}}$('pmsg').textContent=' '+n+' snapshot(s) loaded'+(bad?', '+bad+' file(s) ignored (not Analyst Tools snapshots)':'')+': '+Object.keys(priors).join(', ')};
+function parseTickers(){const seen=new Set();return $('tk').value.toUpperCase().split(/[\s,;]+/).filter(x=>/^[A-Z0-9.\-]{1,10}$/.test(x)&&!seen.has(x)&&seen.add(x))}
+function drawQ(list){$('q').innerHTML='<tr><th>Ticker</th><th class="l">Status</th><th>Modules</th><th>Time</th></tr>'+list.map(t=>'<tr id="q-'+t+'"><td>'+t+'</td><td class="l" id="qs-'+t+'">queued</td><td id="qm-'+t+'">0/7</td><td id="qt-'+t+'"></td></tr>').join('')}
+const setQ=(t,s,m,tm)=>{if(s!=null)$('qs-'+t).innerHTML=s;if(m!=null)$('qm-'+t).textContent=m;if(tm!=null)$('qt-'+t).textContent=tm};
+async function runOne(ticker,depth,peers,fmts,ix,n){
+ const t0=Date.now();let mods=0;
+ const modules=await AT.runPipeline({ticker,depth,peers,onStage:(k,s)=>{if(s!=='run'){mods++;setQ(ticker,'running: '+k+' ✓',mods+'/7')}else setQ(ticker,'running: '+k+'…')}});
+ setQ(ticker,'assembling…');
+ const memo=await AT.assemble({ticker,depth,modules});
+ const files=[];const prior=priors[memo.ticker]||null;
+ for(const f of fmts){setQ(ticker,'rendering '+f+'…');try{const r=await AT.render(f,memo,{prior,settings:AT.settings.forRequest()});files.push({name:r.name,blob:r.blob})}catch(e){files.push({name:ticker+'_'+f+'_ERROR.txt',blob:new Blob([e.message])});}}
+ let diff=null;if(prior){try{diff=(await AT.api('/api/memo?stage=diff',{method:'POST',body:{memo:{snapshot:memo.snapshot},prior}})).diff}catch(e){}}
+ return {ticker,memo,files,diff,secs:(Date.now()-t0)/1000};
+}
+async function go(){
+ const list=parseTickers().slice(0,10);if(!list.length){$('msg').innerHTML='<span class="err">Enter at least one ticker.</span>';return}
+ if(parseTickers().length>10)$('msg').textContent='Only the first 10 tickers are used (Hobby-plan time limits).';else $('msg').textContent='';
+ const fmts=['docx','pdf','xlsx','snapshot'].filter(f=>$('f-'+f).checked);
+ const depth=$('depth').value,peers=$('pset').value?(AT.peerSets.get()[$('pset').value]||[]).join(','):'';
+ stop=false;results=[];$('go').disabled=true;$('stop').disabled=false;$('zip').disabled=true;$('csv').disabled=true;$('qcard').classList.remove('hide');$('scard').classList.add('hide');drawQ(list);$('bar').style.width='0';
+ for(let i=0;i<list.length;i++){
+  if(stop){for(let j=i;j<list.length;j++)setQ(list[j],'skipped (stopped)');break}
+  const t=list[i];
+  try{const r=await runOne(t,depth,peers,fmts,i,list.length);results.push(r);setQ(t,'<span class="ok">done</span>',null,r.secs.toFixed(0)+' s')}
+  catch(e){results.push({ticker:t,error:e.message});setQ(t,'<span class="err">failed: '+esc(e.message)+'</span>')}
+  $('bar').style.width=Math.round((i+1)/list.length*100)+'%';summary();
+ }
+ $('go').disabled=false;$('stop').disabled=true;$('zip').disabled=!results.some(r=>r.files);$('csv').disabled=!results.length;
+}
+function callLbl(m){const r=AT.settings.get().ratings;return m.call?r[m.call.key]:'n/a'}
+function summary(){$('scard').classList.remove('hide');
+ $('sum').innerHTML='<tr><th>Ticker</th><th class="l">Company</th><th>Price</th><th>Mkt cap</th><th>EV</th><th>EV/EBITDA</th><th>P/E</th><th>Wtd DCF</th><th class="l">Call</th><th>Verified</th><th>Gaps</th><th>Δ</th><th class="l">Files</th></tr>'+
+ results.map((r,i)=>{if(r.error)return '<tr><td>'+r.ticker+'</td><td class="l err" colspan="12">'+esc(r.error)+'</td></tr>';const m=r.memo,t=m.target,v=m.verification;
+  return '<tr><td><b>'+r.ticker+'</b></td><td class="l">'+esc(m.entity.name)+'</td><td>'+F.px(t.price)+'</td><td>'+F.usdm(t.mcap)+'</td><td>'+F.usdm(t.ev)+'</td><td>'+F.x(t.ev_ebitda)+'</td><td>'+F.x(t.pe)+'</td><td>'+(m.model.available?F.px(m.model.weighted):'n/a')+'</td><td class="l">'+esc(m.model.available?callLbl(m):'n/a (DCF not applicable)')+'</td><td>'+v.verified+' / '+v.total+'</td><td>'+m.gaps.length+'</td><td>'+(r.diff&&r.diff.ok?r.diff.changed+' changed':'—')+'</td><td class="l">'+r.files.map((f,k)=>'<a href="#" data-r="'+i+'" data-f="'+k+'">'+esc(f.name.split('.').slice(-1)[0]==='json'?'json':f.name.split('.').slice(-1)[0])+'</a>').join(' · ')+'</td></tr>'}).join('')}
+$('sum').onclick=e=>{const d=e.target.dataset;if(d.r==null)return;e.preventDefault();const f=results[+d.r].files[+d.f];AT.save(f.blob,f.name)};
+function csv(){const rows=[['ticker','company','price','market_cap_m','ev_m','ev_ebitda','pe','weighted_dcf_per_share','call','numbers_verified','numbers_total','data_gaps','metrics_changed_vs_prior','status']];
+ for(const r of results){if(r.error){rows.push([r.ticker,'','','','','','','','','','','','','ERROR: '+r.error]);continue}const m=r.memo,t=m.target;rows.push([r.ticker,m.entity.name,t.price,t.mcap,t.ev,t.ev_ebitda,t.pe,m.model.available?m.model.weighted:'',m.model.available?callLbl(m):'n/a',m.verification.verified,m.verification.total,m.gaps.length,r.diff&&r.diff.ok?r.diff.changed:'','ok'])}
+ return rows.map(r=>r.map(c=>{c=c==null?'':String(c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')).join('\n')}
+$('csv').onclick=()=>AT.downloadText(csv(),'watchlist_summary_'+new Date().toISOString().slice(0,10)+'.csv','text/csv');
+$('zip').onclick=async()=>{$('zmsg').textContent='Building zip…';const files=[];for(const r of results)if(r.files)for(const f of r.files)files.push({name:r.ticker+'/'+f.name,data:f.blob});files.push({name:'summary.csv',data:csv()});files.push({name:'README.txt',data:'Analyst Tools batch run '+new Date().toISOString()+'.\nPer-ticker folders contain the memo files; *.snapshot.json files can be uploaded next quarter for a what-changed comparison.\nNot investment advice. Rule-based/templated output; verify against the cited filings.\n'});AT.save(await AT.zip(files),'analyst-tools_batch_'+new Date().toISOString().slice(0,10)+'.zip');$('zmsg').textContent=''};
+$('go').onclick=go;$('stop').onclick=()=>{stop=true;$('stop').disabled=true;$('msg').textContent='Will stop after the current ticker.'};
+</script></body></html>

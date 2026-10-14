@@ -1,0 +1,54 @@
+SAMPLE DATA - FICTIONAL EXAMPLE CORP Q2 2026 EARNINGS CALL (made up for testing; not a real company or real results)
+
+Operator
+
+Good afternoon and welcome to the Example Corp second quarter earnings call. At this time all participants are in listen-only mode. After the speakers' remarks there will be a question-and-answer session.
+
+Jane Roe -- Investor Relations
+
+Thanks, operator. Today's remarks include forward-looking statements, which involve risks and uncertainties, and actual results may differ materially. Please see our risk factors.
+
+Sam Poe -- Chief Executive Officer
+
+Thanks, Jane. We are pleased with a strong quarter. Revenue grew 18% to $2.4 billion, and we achieved record operating margin. Demand was robust across segments and we continue to gain market share. We are raising our full-year revenue outlook to a range of $9.4 billion to $9.6 billion, up from $9.0 billion to $9.2 billion previously. We also remain confident in our long-term targets.
+
+Pat Doe -- Chief Financial Officer
+
+Thank you, Sam. Gross margin was 61.5%, a headwind of about 80 basis points from higher component costs, partly offset by favorable mix. Operating expenses increased 9% year over year. We generated free cash flow of $410 million and repurchased $250 million of stock. Looking ahead to the third quarter, we expect revenue between $2.35 billion and $2.45 billion. We are reiterating our full-year operating margin guidance of 24% to 25%. We now expect capital expenditures of approximately $300 million for the year, lowered from $350 million, as some projects were delayed. There is uncertainty around tariffs and we cannot predict the impact on demand, which may be volatile.
+
+Operator
+
+Thank you. We will now begin the question-and-answer session. Our first question comes from Alex Chen with Big Bank Securities. Please go ahead.
+
+Alex Chen -- Big Bank Securities -- Analyst
+
+Hi, thanks for taking my question. Can you talk about the gross margin headwind from component costs and whether you expect it to persist into the second half? And separately, how should we think about pricing?
+
+Pat Doe -- Chief Financial Officer
+
+Sure. We expect the component headwind to ease in the fourth quarter. On pricing, we have taken a modest increase but demand has not weakened.
+
+Maria Lopez -- Capital Partners Research -- Analyst
+
+Thanks. Two questions. First, on the lowered capex, is that a timing shift or a structural change? Second, what is your appetite for acquisitions versus buybacks given the balance sheet?
+
+Sam Poe -- Chief Executive Officer
+
+It is mostly timing. We continue to prioritize organic investment in AI features, and we would consider small acquisitions, but buybacks remain a core part of our capital allocation.
+
+Operator
+
+Our next question comes from Wei Zhang with Northern Securities.
+
+Wei Zhang -- Northern Securities -- Analyst
+
+Can you update us on competition in Europe and China, and any currency effects on the outlook?
+
+Pat Doe -- Chief Financial Officer
+
+Competition is intense but we are gaining share. Currency is a modest tailwind of about one point in the guidance.
+
+Operator
+
+That concludes our question-and-answer session. Thank you for joining.
+

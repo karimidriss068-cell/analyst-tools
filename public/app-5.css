@@ -1,0 +1,5 @@
+#det details{border:1px solid var(--line);background:var(--paper);padding:6px 20px;margin:10px 0;border-radius:2px;transition:border-color .25s}
+#det details[open]{border-color:var(--gold)}
+#det summary{font-family:var(--sans);text-transform:none;letter-spacing:.02em;font-size:14px!important;color:var(--ink);padding:12px 0}
+#det summary .note{margin-left:8px}
+.sec-head h2 em{font-style:italic;font-weight:400}

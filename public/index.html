@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analyst Tools — research memos from SEC filings</title>
+<meta name="description" content="Generate a Word, PDF and Excel research memo from a US ticker in one click. Built from SEC EDGAR filings with sources and a verification log. Not investment advice.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap"><meta name="theme-color" content="#07140f"><script>document.documentElement.className+=" js"</script><link rel="stylesheet" href="/app.css"></head><body>
+<script>if(/^#(comps|digest|tearsheet|portfolio|feedback)$/.test(location.hash))location.replace('/tools'+location.hash)</script>
+<section class="hero"><div class="w">
+ <div>
+  <p class="eyebrow">Research memos from SEC filings</p>
+  <h1>Turn a ticker into a cited memo.</h1>
+  <p class="lead">One click builds a Word, PDF and Excel pack from public SEC data — every figure linked to its source.</p>
+  <form class="tickbar" id="homeForm" action="/memo" method="get" role="search">
+   <label for="hk">Ticker symbol</label>
+   <input id="hk" name="ticker" placeholder="e.g. AAPL" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+   <input type="hidden" name="depth" id="hdepth" value="standard">
+   <button type="submit">Generate memo</button>
+  </form>
+  <p class="field-help">US ticker only. Free public SEC data — no account needed.</p>
+  <div class="depth-chips" id="hchips" role="group" aria-label="Memo depth">
+   <button type="button" class="chip" data-v="quick"><b>Quick</b><span>1-page summary · about 15 sec</span></button>
+   <button type="button" class="chip on" data-v="standard" aria-pressed="true"><b>Standard</b><span>Full memo + Excel · about 25 sec</span></button>
+   <button type="button" class="chip" data-v="deep"><b>Deep</b><span>Extra peers &amp; detail · about 40 sec</span></button>
+  </div>
+  <nav class="path-sec" aria-label="Other tools">
+   <a href="/compare">Compare companies</a>
+   <a href="/watchlist">Watchlist</a>
+   <a href="/tools">More tools</a>
+   <a href="/how-it-works">How it works</a>
+  </nav>
+  <p class="meta"><span>Word</span><span>PDF</span><span>Excel</span><span>Sources listed</span></p>
+ </div>
+ <aside class="specimen" aria-label="Sample memo layout (illustrative, no real data)">
+  <span class="stamp">Sample layout</span>
+  <div class="sp-k"><span>Investment memo</span><span>Standard · ~12 pp</span></div>
+  <div class="sp-t">Company Name, Inc.</div>
+  <div class="sp-s">TICKER · As of date · Source: SEC EDGAR</div>
+  <div class="ln m"></div><div class="ln"></div><div class="ln s"></div>
+  <div class="sp-h">Valuation range</div>
+  <div class="bars"><i style="--a:12%;--b:46%;--c:30%"></i><i style="--a:24%;--b:70%;--c:48%"></i><i style="--a:8%;--b:58%;--c:36%"></i><i style="--a:36%;--b:88%;--c:60%"></i></div>
+  <div class="ln"></div><div class="ln m"></div>
+  <div class="sp-f"><span>Numbers checked X / Y</span><span>Not investment advice</span></div>
+ </aside>
+</div></section>
+
+<main style="padding:0"><div class="band" style="padding-bottom:30px"><div class="w">
+ <div class="pillars"><div><b>3</b><span>Files: Word, PDF, Excel</span></div><div><b>7</b><span>Checks run on every memo</span></div><div><b>1</b><span>Click from ticker to download</span></div><div><b>0</b><span>Numbers invented — ever</span></div></div>
+</div></div>
+
+<div class="band" style="padding-top:44px"><div class="w">
+ <div class="disc"><b>Not investment advice.</b> Educational use only. Narrative is rule-based and labeled. Opinion sections are left blank for you to fill. Figures that can’t be found say “not found” — never guessed.</div>
+ <div class="sec-head"><div><span class="kicker">Start here</span><h2>Three steps. <em style="color:var(--gold-d)">Then download.</em></h2></div></div>
+ <div class="grid g3">
+  <div class="feat steps"><span class="ic step-n" aria-hidden="true">1</span><b>Enter a ticker</b><span>Any US-listed company with SEC filings (for example AAPL or JPM).</span></div>
+  <div class="feat steps"><span class="ic step-n" aria-hidden="true">2</span><b>Pick Quick, Standard or Deep</b><span>Quick = 1 page. Standard = full memo + Excel. Deep = more peers and appendices.</span></div>
+  <a class="feat" href="/memo"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h5M9.5 15.5h5"/></svg></span><b>Generate memo</b><span>Watch the checklist, then download Word, PDF or Excel. Sources are on the last page.</span></a>
+ </div>
+</div></div>
+
+<div class="band sec-alt"><div class="w">
+ <div class="sec-head"><div><span class="kicker">Also available</span><h2>Other ways to work</h2></div></div>
+ <div class="grid g3">
+  <a class="feat" href="/compare"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/></svg></span><b>Compare companies</b><span>Two tickers side by side on size, growth, margins and valuation.</span></a>
+  <a class="feat" href="/watchlist"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/></svg></span><b>Watchlist</b><span>Queue up to 10 tickers and download a zip of memos in one go.</span></a>
+  <a class="feat" href="/how-it-works"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg></span><b>How it works</b><span>Where numbers come from, what we check, and what never leaves your browser.</span></a>
+ </div>
+</div></div>
+
+<div class="band sec-dark"><div class="w">
+ <div class="grid g2" style="align-items:center;gap:56px">
+  <div><span class="kicker" style="font:500 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold-l);display:block;margin-bottom:22px">Our rule</span>
+   <p class="quote">If we can’t find a number, we say “not found” — we never invent one.</p></div>
+  <div>
+   <a class="feat" href="/accuracy"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg></span><b>Accuracy audit</b><span>Key figures for 11 companies re-checked against filings — failures included.</span></a>
+   <div class="cta" style="margin-top:22px"><a class="btn" href="/memo">Generate a memo</a><a class="btn sec" href="/how-it-works">How it works</a></div>
+  </div>
+ </div>
+</div></div>
+
+<div class="band"><div class="w">
+ <div class="sec-head"><div><span class="kicker">Extras</span><h2>More tools <span class="badge live">LIVE</span></h2></div><a class="btn sec" href="/tools" style="margin:0">All tools</a></div>
+ <div class="grid g4">
+  <a class="feat" href="/tools#comps"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14"/><path d="M4 10h16M10 10v9"/></svg></span><b>Comps table</b><span>Peer multiples → Excel</span></a>
+  <a class="feat" href="/tools#digest"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M5 11h14M5 16h9"/></svg></span><b>Filing digest</b><span>Guidance, tone, Q&amp;A topics</span></a>
+  <a class="feat" href="/tools#tearsheet"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><b>Tear sheet</b><span>One-page PDF</span></a>
+  <a class="feat" href="/tools#portfolio"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 109 9h-9z"/><path d="M15 3.5A9 9 0 0120.5 9H15z"/></svg></span><b>Portfolio review</b><span>Holdings → report</span></a>
+ </div>
+ <p class="note" style="margin-top:34px;max-width:860px">Free public data only: SEC EDGAR, a free price feed, Google News RSS and optional FRED. No paid APIs. No AI model calls for the memo. <b>Not investment advice.</b></p>
+</div></div>
+</main>
+<script src="/app.js"></script>
+<script>
+AT.nav('/');
+(function(){
+  var chips=document.getElementById('hchips'), hid=document.getElementById('hdepth'), form=document.getElementById('homeForm'), inp=document.getElementById('hk');
+  function setDepth(v){
+    hid.value=v;
+    chips.querySelectorAll('.chip').forEach(function(c){var on=c.dataset.v===v;c.classList.toggle('on',on);c.setAttribute('aria-pressed',on?'true':'false')});
+  }
+  chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(!b)return;e.preventDefault();setDepth(b.dataset.v)});
+  form.addEventListener('submit',function(){inp.value=(inp.value||'').trim().toUpperCase()});
+})();
+</script>
+</body></html>

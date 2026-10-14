@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Use it in Claude chat — Analyst Tools</title><meta name="description" content="Three ways to run the fundamental-analysis workflow in regular Claude chat (claude.ai, desktop, mobile): a Skill, a Project, or a remote MCP connector."><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap"><meta name="theme-color" content="#07140f"><script>document.documentElement.className+=" js"</script><link rel="stylesheet" href="/app.css"></head><body>
+<header class="phead"><div class="w"><p class="eyebrow">Claude chat kit</p><h1>Use it in <em>Claude chat</em></h1><p class="lede">No Claude Code needed. Three ways to run the seven-analyst workflow and the 13-section memo inside regular Claude (claude.ai, desktop and mobile apps): a <b>Skill</b>, a <b>Project</b>, or a <b>connector</b> to this site. Use one, or all three together.</p></div></header>
+<main><div class="w prose">
+<div class="disc"><b>Not investment advice.</b> Educational/informational only. <b>Honest status:</b> the connector was tested with the official MCP client SDK against this live site, and the skill package structure was validated. It has <b>not</b> been tested inside claude.ai itself &mdash; plan features and screens change, so check Anthropic&rsquo;s current help pages if something differs.</div>
+<p class="toc"><a href="#paths">Which path?</a><a href="#skill">1 Skill</a><a href="#project">2 Project</a><a href="#connector">3 Connector</a><a href="#limits">Limits</a></p>
+
+<h2 id="paths">Which path should I use?</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">
+<a class="feat" href="#skill"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg></div><b>1. Skill</b><span>Best result. Say &ldquo;analyze AAPL deep&rdquo; in any chat. Needs code execution on; all plans.</span></a>
+<a class="feat" href="#project"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v10H3z"/></svg></div><b>2. Project</b><span>No install. Paste instructions, upload 4 files. Shareable on Team plans.</span></a>
+<a class="feat" href="#connector"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 7V3m6 4V3M7 7h10v5a5 5 0 0 1-10 0zm5 10v4"/></svg></div><b>3. Connector</b><span>Live SEC-derived numbers and download links inside the chat. Optional add-on to 1 or 2.</span></a>
+</div>
+
+<section class="card" id="skill"><h2>1. Claude Skill</h2>
+<p>A folder of instructions Claude loads on demand: a short <code>SKILL.md</code> plus playbooks for the seven passes, the memo template, formulas, and helper scripts. When you write <code>analyze NVDA standard</code>, Claude runs the passes one after another, reconciles, and writes the memo with <b>[F]/[E]/[O]</b> tags, citations and a verification log.</p>
+<p><b>Requires:</b> Free, Pro, Max, Team or Enterprise plan with <b>Code execution and file creation</b> turned on (Settings &gt; Capabilities; on Team/Enterprise an Owner enables it in Organization settings). Web search/fetch on for filings.</p>
+<ol><li>Download the skill package: <button class="btn" id="zipbtn" type="button">Download skill (.zip)</button> <span class="note" id="zipmsg"></span></li>
+<li>In Claude (web or desktop): <b>Customize &gt; Skills &gt; + &gt; Create skill &gt; Upload a skill</b>, choose the .zip. (Menu names may differ slightly by version.)</li>
+<li>Turn the skill on, open a new chat, type <code>analyze AAPL quick</code>.</li></ol>
+<p class="note">The zip is assembled in your browser from the files below (the folder <code>fundamental-analysis-skill/</code> sits at the zip root, as Claude requires). <a href="/skill/fundamental-analysis-skill/SKILL.md">SKILL.md</a> &middot; <a href="/skill/manifest.json">file list</a> &middot; <span id="filelinks"></span></p>
+<p><b>Share on Team/Enterprise:</b> after upload use the skill&rsquo;s <b>Share</b> option (view-only for colleagues) or an Owner can publish it to the organization; colleagues enable it for themselves. Sharing must be allowed in Organization settings.</p></section>
+
+<section class="card" id="project"><h2>2. Claude Project</h2>
+<p>A project is a workspace with fixed instructions and knowledge files; every chat inside follows the same workflow. No code execution is strictly required (it just means no Word/Excel files and weaker arithmetic).</p>
+<p><b>Requires:</b> a Claude account; projects exist on all plans (Free is limited to 5). Sharing a project needs <b>Team or Enterprise</b>. <span class="note">Docs unclear: one help page says custom project instructions need a paid plan. Exact size limits for instructions and files are not published.</span></p>
+<ol><li>Projects &gt; <b>Create project</b> &gt; name it <i>Fundamental Analyst</i>.</li>
+<li><b>Set project instructions</b>: paste <a href="/claude-kit/PROJECT-INSTRUCTIONS.md">PROJECT-INSTRUCTIONS.md</a> (about 6,200 characters; shorter version: <a href="/claude-kit/PROJECT-INSTRUCTIONS-SHORT.md">SHORT</a>, about 1,450).</li>
+<li>Upload the knowledge files: <a href="/skill/fundamental-analysis-skill/references/01-standards-and-formulas.md" download="01-standards-and-formulas.md">01 standards &amp; formulas</a>, <a href="#" id="pb">02 analyst playbooks</a> (assembled in your browser), <a href="/skill/fundamental-analysis-skill/references/03-memo-template.md" download="03-memo-template.md">03 memo template</a>, <a href="/skill/fundamental-analysis-skill/references/06-connector-tools.md" download="04-connector-tools-and-edgar-access.md">04 connector &amp; EDGAR access</a>.</li>
+<li>Start a chat in the project: <code>analyze MSFT standard</code>.</li></ol>
+<p><b>Share:</b> project &gt; Share &gt; organization or specific people, <i>Can view</i> or <i>Can edit</i>. Chats stay private unless shared.</p></section>
+
+<section class="card" id="connector"><h2>3. Remote connector (MCP) <span class="badge live">LIVE</span></h2>
+<p>Gives Claude eight read-only tools that call this site&rsquo;s APIs: <code>generate_memo</code>, <code>get_analyst_module</code>, <code>get_comps</code>, <code>digest_filing</code>, <code>digest_transcript</code>, <code>get_tearsheet</code>, <code>review_portfolio</code>, <code>get_download_link</code>. Results are SEC EDGAR-derived and treated as <b>secondary</b> cross-checks; download links produce the PDF / Word / Excel files.</p>
+<p><b>Connector URL:</b> <code id="curl">https://analyst-tools.vercel.app/api/mcp</code> <button class="btn sec" id="cbtn" type="button">Copy</button></p>
+<p><b>Transport / auth:</b> Streamable HTTP (stateless JSON), <b>no sign-in</b> (public test deployment). Anthropic documents &ldquo;No sign in&rdquo; custom connectors; if your organization blocks unauthenticated connectors, this one cannot be used.</p>
+<p><b>Requires:</b> Free (max 1 custom connector), Pro, Max, Team or Enterprise. <b>Pro/Max:</b> Customize &gt; Connectors &gt; + &gt; Add custom connector &gt; paste URL &gt; authentication <i>No sign in</i>. <b>Team/Enterprise:</b> an Owner adds it under Organization settings &gt; Connectors &gt; Add &gt; Custom; members then connect it. Enable it per chat via the + menu &gt; Connectors.</p>
+<p class="note">Anyone with the URL can use it; it only returns public SEC-derived data. The server has no data storage and no secrets. Test deployment &mdash; no uptime promise. <a href="/docs#mcp">Developer details</a>.</p></section>
+
+<section class="card" id="limits"><h2>Limits &amp; honesty</h2>
+<ul><li>Chat runs the seven analysts <b>one after another</b>; there are no parallel agents. A deep memo is long and can exhaust the conversation&rsquo;s context.</li>
+<li>Quality depends on the web access Claude has in your plan. If sec.gov cannot be reached, Claude should say <i>not found</i> rather than guess, and may fall back to the connector (labeled secondary).</li>
+<li>Word/Excel files need code execution and file creation; otherwise you get the memo as text.</li>
+<li>Tool results are capped at about 150,000 characters and time out near 5 minutes in claude.ai.</li>
+<li>Always verify numbers against the filings. <b>Not investment advice.</b></li></ul></section>
+</div></main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var cb=$('cbtn');cb.onclick=function(){var t=$('curl').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){cb.textContent='Copied'},function(){var r=document.createRange();r.selectNodeContents($('curl'));var s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent='Select + copy'})};
+var T=null;function crc(u){if(!T){T=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;T[n]=c>>>0}}var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=T[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+async function build(m){var enc=new TextEncoder(),parts=[],cen=[],off=0,dd=((2026-1980)<<9)|(10<<5)|4;
+for(var f of m.files){var buf=new Uint8Array(await(await fetch(m.base+f.path)).arrayBuffer());if(buf.length!==f.size)throw new Error('size mismatch: '+f.path);var nm=enc.encode(m.root+'/'+f.path),c=crc(buf);
+var lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(8,0,true);lh.setUint16(10,0,true);lh.setUint16(12,dd,true);lh.setUint32(14,c,true);lh.setUint32(18,buf.length,true);lh.setUint32(22,buf.length,true);lh.setUint16(26,nm.length,true);lh.setUint16(28,0,true);
+parts.push(lh.buffer,nm,buf);
+var ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,0x031E,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(12,0,true);ch.setUint16(14,dd,true);ch.setUint32(16,c,true);ch.setUint32(20,buf.length,true);ch.setUint32(24,buf.length,true);ch.setUint16(28,nm.length,true);ch.setUint32(38,(0o100644<<16)>>>0,true);ch.setUint32(42,off,true);
+cen.push(ch.buffer,nm);off+=30+nm.length+buf.length}
+var csz=0;cen.forEach(function(x){csz+=x.byteLength});var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,m.files.length,true);e.setUint16(10,m.files.length,true);e.setUint32(12,csz,true);e.setUint32(16,off,true);
+return new Blob(parts.concat(cen,[e.buffer]),{type:'application/zip'})}
+var zb=$('zipbtn'),zm=$('zipmsg');
+fetch('/skill/manifest.json').then(function(r){return r.json()}).then(function(m){
+$('filelinks').innerHTML=m.files.map(function(f){return'<a href="'+m.base+f.path+'">'+f.path+'</a>'}).join(' &middot; ');
+zb.onclick=async function(){zb.disabled=true;zm.textContent='Building zip...';try{var b=await build(m);var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=m.name+'.zip';document.body.appendChild(a);a.click();a.remove();zm.textContent='Done: '+m.name+'.zip ('+Math.round(b.size/1024)+' KB, '+m.files.length+' files).'}catch(e){zm.textContent='Could not build the zip: '+e.message+' - use the file links below instead.'}zb.disabled=false}
+var pb=$('pb');pb.onclick=async function(e){e.preventDefault();try{var ps=m.files.map(function(f){return f.path}).filter(function(p){return p.indexOf('references/passes/')===0}).sort();ps.push('references/04-reconciliation-and-memo-steps.md');var ch=[];for(var p of ps){ch.push((await(await fetch(m.base+p)).text()).trim())}var t='# Analyst playbooks (seven passes + reconciliation)\n\n'+ch.join('\n\n---\n\n')+'\n';var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/markdown'}));a.download='02-analyst-playbooks.md';document.body.appendChild(a);a.click();a.remove()}catch(x){alert('Could not build the file: '+x.message)}};
+}).catch(function(){zm.textContent='File list unavailable.';zb.disabled=true});
+})();
+</script>
+<script src="/app.js"></script><script>AT.nav('/claude')</script>
+</body></html>

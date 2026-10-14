@@ -1,0 +1,73 @@
+/* Analyst Tools — futuristic layer (decorative; no layout changes). Loaded by app.js after app.css. */
+:root{--neon:#5dffb0;--neon-a:93,255,176}
+/* glowing hairline under the nav */
+.nav:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(var(--gold-a),.95),rgba(var(--neon-a),.9),rgba(var(--gold-a),.95),transparent);background-size:220% 100%;animation:fxsweep 9s linear infinite;filter:drop-shadow(0 0 4px rgba(var(--neon-a),.6))}
+@keyframes fxsweep{to{background-position:-220% 0}}
+/* hero WebGL canvas (injected) + perspective floor grid */
+.fx-c{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.4s ease;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.28),#000 42%,#000 78%,rgba(0,0,0,.55));mask-image:linear-gradient(90deg,rgba(0,0,0,.28),#000 42%,#000 78%,rgba(0,0,0,.55))}
+.fx-c.on{opacity:1}
+.fx-floor{position:absolute;left:0;right:0;bottom:0;height:52%;z-index:-1;overflow:hidden;pointer-events:none;perspective:340px;perspective-origin:50% 0;-webkit-mask-image:linear-gradient(0deg,rgba(0,0,0,.95),transparent 92%);mask-image:linear-gradient(0deg,rgba(0,0,0,.95),transparent 92%)}
+.fx-floor i{position:absolute;left:-60%;width:220%;top:0;height:230%;transform-origin:50% 0;transform:rotateX(74deg);background-image:linear-gradient(rgba(var(--neon-a),.34) 1px,transparent 1px),linear-gradient(90deg,rgba(var(--neon-a),.26) 1px,transparent 1px);background-size:72px 72px;animation:fxfloor 6s linear infinite}
+@keyframes fxfloor{to{background-position:0 72px}}
+.phead .fx-floor{height:70%;opacity:.45}
+@media(max-width:980px){.fx-c{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.3),#000 62%);mask-image:linear-gradient(180deg,rgba(0,0,0,.3),#000 62%)}.fx-floor{height:34%}}
+/* glass panels on dark surfaces */
+.tickbar{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px rgba(255,255,255,.04),0 18px 40px -24px #000c,0 0 30px -12px rgba(var(--neon-a),.35)}
+.tickbar:focus-within{box-shadow:0 0 0 4px rgba(var(--gold-a),.18),0 0 26px rgba(var(--neon-a),.4)}
+.specimen{background:linear-gradient(180deg,rgba(253,252,247,.95),rgba(243,239,224,.92));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 40px 80px -30px #000a,0 0 0 8px #ffffff0a,0 0 60px -10px rgba(var(--neon-a),.22)}
+.sec-dark .feat{background:rgba(255,255,255,.055);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border-color:rgba(255,255,255,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 20px 50px -30px #000}
+.sec-dark .feat:hover{border-color:rgba(var(--neon-a),.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 34px -8px rgba(var(--neon-a),.45)}
+.pillars{box-shadow:0 0 36px -22px rgba(var(--gold-a),.8)}
+.pillars b{text-shadow:0 0 22px rgba(var(--gold-a),.25)}
+/* 3D tilt + glare on cards (pointer: fine only; JS adds .fx-tilt) */
+.feat.fx-tilt,.specimen.fx-tilt{--rx:0deg;--ry:0deg;--gx:50%;--gy:0%;overflow:hidden}
+.feat.fx-tilt:hover,.js .feat.fx-tilt.rv.in:hover{transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(18px);transition:transform .12s ease-out,box-shadow .35s,border-color .3s;box-shadow:0 30px 60px -28px rgba(7,20,15,.55),0 0 0 1px rgba(var(--gold-a),.55),0 0 28px -8px rgba(var(--neon-a),.4)}
+.specimen.fx-tilt{overflow:visible}
+.specimen.fx-tilt.is-tilting,.specimen.fx-tilt:hover{transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(16px);transition:transform .12s ease-out,box-shadow .35s;box-shadow:0 48px 90px -34px #000a,0 0 0 8px #ffffff0a,0 0 70px -8px rgba(var(--neon-a),.35)}
+.fx-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(280px circle at var(--gx,50%) var(--gy,0%),rgba(255,236,190,.34),rgba(var(--neon-a),.09) 42%,transparent 66%)}
+.feat:hover .fx-glare,.specimen:hover .fx-glare{opacity:1}
+.specimen .fx-glare{border-radius:0;z-index:2}
+.sec-dark .fx-glare{background:radial-gradient(280px circle at var(--gx,50%) var(--gy,0%),rgba(255,236,190,.2),rgba(var(--neon-a),.1) 42%,transparent 66%)}
+/* scroll-reveal with depth */
+.js .rv{transform:perspective(900px) translate3d(0,28px,-70px) rotateX(9deg);transform-origin:50% 100%}
+.js .rv.in{transform:none}
+.js .feat.rv.in{transition:transform .8s var(--ease) var(--d,0s),opacity .8s var(--ease) var(--d,0s),box-shadow .35s,border-color .3s}
+/* neon focus glows (dark surfaces) + soft glow on light */
+.hero :focus-visible,.phead :focus-visible,.nav :focus-visible,footer :focus-visible,.sec-dark :focus-visible{outline:2px solid var(--neon);outline-offset:3px;box-shadow:0 0 0 4px rgba(var(--neon-a),.2),0 0 18px rgba(var(--neon-a),.5)}
+.tickbar input:focus-visible{box-shadow:none}
+main button:focus-visible,main .btn:focus-visible,main a.feat:focus-visible{box-shadow:0 0 0 4px rgba(31,107,69,.2),0 0 16px rgba(46,204,113,.3)}
+input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px rgba(var(--gold-a),.28),0 0 18px rgba(46,204,113,.22)}
+/* glowing progress checklist */
+.meter{background:rgba(7,20,15,.12)}
+.meter i{position:relative;overflow:hidden;background:linear-gradient(90deg,#1b4a35,#2ecc88 60%,var(--gold-l))}
+.meter i:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:translateX(-100%);animation:fxshim 1.5s ease-in-out infinite}
+@keyframes fxshim{to{transform:translateX(100%)}}
+.st-run{background:linear-gradient(90deg,rgba(var(--neon-a),.12),rgba(var(--gold-a),.07),transparent);background-size:200% 100%;animation:fxrow 2.2s linear infinite}
+@keyframes fxrow{to{background-position:-200% 0}}
+.st-run .ico{border-top-color:#1f9d63;box-shadow:0 0 0 4px rgba(46,204,113,.14),0 0 16px rgba(46,204,113,.55)}
+.st-ok .ico{box-shadow:0 0 0 3px rgba(46,204,113,.16),0 0 14px rgba(61,220,140,.6);animation:fxpop .5s var(--ease)}
+.st-warn .ico{box-shadow:0 0 14px rgba(200,140,40,.55)}
+.st-bad .ico{box-shadow:0 0 14px rgba(190,50,50,.55)}
+@keyframes fxpop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+/* memo: 3D scenario bars panel */
+.fx3d{position:relative;height:310px;margin:10px 0 16px;overflow:hidden;border:1px solid rgba(var(--gold-a),.5);border-radius:3px;color:#d0dad4;background:radial-gradient(520px 240px at 50% 0,rgba(27,74,53,.85),transparent 72%),linear-gradient(160deg,#07140f,#0d2a1f 62%,#0a1f16);box-shadow:0 30px 60px -36px #000b,inset 0 0 0 1px rgba(255,255,255,.04),0 0 40px -16px rgba(var(--neon-a),.35)}
+.fx3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fx-cap{position:absolute;left:14px;top:11px;right:14px;font:600 10px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#b9cbc1;z-index:2}
+.fx-lab{position:absolute;left:0;top:0;z-index:2;text-align:center;pointer-events:none;will-change:transform;white-space:nowrap}
+.fx-lab{text-shadow:0 0 3px #07140f,0 1px 8px #07140f,0 0 14px #07140f}.fx-lab span{display:block;font:600 9.5px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#c6d6cd}
+.fx-lab b{display:block;font:500 21px/1.1 var(--serif);color:#fff;text-shadow:0 0 14px rgba(var(--neon-a),.45)}
+.fx-bull b{color:var(--gold-l)}.fx-wtd b{color:#f4e6bf}
+.fx-price span{color:#ffb4ae}.fx-price b{color:#ffd9d5;font-size:17px;text-shadow:0 0 12px rgba(255,100,100,.5)}
+.fx-price{text-align:left}
+@media(max-width:600px){.fx-price{display:none}.fx3d{height:270px}.fx-lab b{font-size:17px}.fx-lab span{font-size:8.5px}.fx-cap{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.nav:after,.fx-floor i,.meter i:after,.st-run{animation:none!important}.feat.fx-tilt:hover,.specimen.fx-tilt:hover,.specimen.fx-tilt.is-tilting{transform:none}}
+@media print{.fx-c,.fx-floor,.fx3d{display:none!important}}
+
+/* home depth chips — neon edge when selected */
+.depth-chips .chip.on{box-shadow:0 0 0 1px rgba(var(--gold-a),.5),0 0 28px -6px rgba(var(--neon-a),.45),inset 0 1px 0 rgba(255,255,255,.08)}
+.dl-panel{position:relative}
+.dl-panel:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--gold),rgba(var(--neon-a),.8),transparent)}
+
+/* When WebGL is skipped (save-data / low-mem mobile), keep a soft CSS glow */
+.hero.fx-css-only:after,.phead.fx-css-only:after{height:2px;background:linear-gradient(90deg,transparent,rgba(var(--neon-a),.7),rgba(var(--gold-a),.9),rgba(var(--neon-a),.7),transparent);box-shadow:0 0 24px rgba(var(--neon-a),.45)}
+.hero.fx-css-only{background:radial-gradient(900px 420px at 88% -10%,rgba(var(--gold-a),.28),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(27,74,53,.95),transparent 65%),radial-gradient(500px 320px at 70% 40%,rgba(var(--neon-a),.08),transparent 70%),linear-gradient(160deg,#07140f 0%,#0d2a1f 58%,#0a1f16 100%)}
