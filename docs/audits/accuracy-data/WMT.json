@@ -6,7 +6,8 @@
     "period": "2026-01-31",
     "filed": "2026-03-13",
     "file": "10-k-0000104169-26-000055.htm",
-    "sha256": "007ebf906052d87ff82defaa8162ceae3d5be7fedc8a330831a5bd40a85d5e6d"
+    "sha256": "007ebf906052d87ff82defaa8162ceae3d5be7fedc8a330831a5bd40a85d5e6d",
+    "exhibits": []
   },
   "tool_period_end": "2026-01-31",
   "figures": [

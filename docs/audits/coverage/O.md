@@ -24,7 +24,7 @@ FY ended 2025-12-31; LTM to 2026-06-30; newest period on EDGAR 2026-06-30. FOUND
 | Shareholders' equity | FOUND | 39,439m | StockholdersEquity · 0000726728-26-000011 |
 | Diluted shares (weighted) | FOUND | 908m | WeightedAverageNumberOfDilutedSharesOutstanding · 0000726728-26-000011 |
 | Revenue (LTM) | FOUND | 6,055m | Revenues · 0000726728-26-000048 |
-| Operating income (LTM) | NOT AVAILABLE · NOT_TAGGED |  | OperatingIncomeLoss is not tagged in XBRL for this company, so operating income, EBITDA and operating margin are not computed. |
-| Net income (LTM) | FOUND | 1,311m | ProfitLoss · 0000726728-26-000048 |
+| Operating income (LTM) | NOT AVAILABLE · NOT_TAGGED |  | Fiscal-year figure is not available: No recognised XBRL tag for operating income in any filing (looked at OperatingIncomeLoss). |
+| Net income (LTM) | FOUND | 1,268m | NetIncomeLossAvailableToCommonStockholdersBasic · 0000726728-26-000048 |
 | Free cash flow (LTM) | DERIVED | 4,000m | OCF - capex · 0000726728-26-000048 |
-| EBITDA (LTM) | NOT AVAILABLE · NOT_TAGGED |  | LTM could not be built from FY + YTD facts. |
+| EBITDA (LTM) | NOT AVAILABLE · NOT_TAGGED |  | Fiscal-year figure is not available: Inputs for ebitda (operating income and D&A) are not both available. |

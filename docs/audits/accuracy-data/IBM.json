@@ -1,0 +1,132 @@
+{
+  "ticker": "IBM",
+  "filing": {
+    "form": "10-K",
+    "accession": "0000051143-26-000010",
+    "period": "2025-12-31",
+    "filed": "2026-02-24",
+    "file": "10-k-0000051143-26-000010.htm",
+    "sha256": "8aa75e86da24da26c3fd8e9299ec62e131892cc4c9f32a11b5e349b68a04a52e",
+    "exhibits": [
+      "10-k-0000051143-26-000010-ex-13.htm"
+    ]
+  },
+  "tool_period_end": "2025-12-31",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 67535000000,
+      "filing_row": "Total revenue",
+      "where": "Item 8, Consolidated Income Statement International Business Machines Corpora (table #101), row \"Total revenue\"",
+      "status": "MATCH",
+      "filing_value": 67535000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 11821000000,
+      "filing_row": "Total revenue 67535 less Services 20975, Sales 6861, Financing 403, Selling, general and administrative 20123, Research and development 8316, Intellectual property and custom development income -964",
+      "where": "Item 8, income statement: no operating-income line is presented",
+      "status": "EXPLAINED",
+      "note": "Filing does not present operating income. Independent build from the statement's own rows: Total revenue 67535 less Services 20975, Sales 6861, Financing 403, Selling, general and administrative 20123, Research and development 8316, Intellectual property and custom development income -964 = 11,821 (millions). Tool value is DERIVED (Operating income (derived) = pretax income - non-operating items presented on the income statement (Other (income) and expense (1); Interest expense) = 10,328 - (-1,493) = 11,821 USD m). Pre-tax income row \"Income from continuing operations before income taxes\" 10328 vs tool 10328 -> MATCH.",
+      "filing_value": 11821000000
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 10593000000,
+      "filing_row": "Net income (1)",
+      "where": "Item 8, Consolidated Income Statement International Business Machines Corpora (table #101), row \"Net income (1)\"",
+      "status": "MATCH",
+      "filing_value": 10593000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 11.17,
+      "filing_row": "Total (under \"Assuming dilution\")",
+      "where": "Item 8, Consolidated Income Statement International Business Machines Corpora (table #101), header section",
+      "status": "MATCH",
+      "filing_value": 11.17,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 13193000000,
+      "filing_row": "Net cash provided by operating activities",
+      "where": "Item 8, Consolidated Statement of Cash Flows International Business Ma (table #107), row \"Net cash provided by operating activities\"",
+      "status": "MATCH",
+      "filing_value": 13193000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": 1091000000,
+      "filing_row": "Payments for property, plant and equipment",
+      "where": "Item 8, Consolidated Statement of Cash Flows International Business Ma (table #107), row \"Payments for property, plant and equipment\"",
+      "status": "MATCH",
+      "filing_value": -1091000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 6.71,
+      "filing_row": "Cash dividends paid-common stock ($ 6.71 per share)",
+      "where": "Item 8, table #112 (amount in equity-statement label)",
+      "status": "MATCH",
+      "filing_value": 6.71,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 61260000000,
+      "filing_row": "Short-term debt = 6424 + Long-term debt = 54836",
+      "where": "Item 8, Consolidated Balance Sheet International Business Machines Corpora (table #105), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 61260000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 101,
+      "heading": "Consolidated Income Statement International Business Machines Corpora",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 37
+    },
+    "balance": {
+      "table_index": 105,
+      "heading": "Consolidated Balance Sheet International Business Machines Corpora",
+      "years": [
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 57
+    },
+    "cashflow": {
+      "table_index": 107,
+      "heading": "Consolidated Statement of Cash Flows International Business Ma",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 43
+    }
+  },
+  "notes": []
+}

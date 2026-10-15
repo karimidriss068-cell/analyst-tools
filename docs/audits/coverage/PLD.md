@@ -1,5 +1,5 @@
 ### PLD — Prologis, Inc. (SIC 6798)
-FY ended 2025-12-31; LTM to 2026-03-31; newest period on EDGAR 2026-06-30. FOUND 17 · DERIVED 2 · NOT AVAILABLE 6 (NOT_DISCLOSED 2, NOT_TAGGED 3, DATA_LAG 1); silent gaps 0.
+FY ended 2025-12-31; LTM to 2026-03-31; newest period on EDGAR 2026-06-30. FOUND 17 · DERIVED 2 · NOT AVAILABLE 6 (NOT_DISCLOSED 3, NOT_TAGGED 3); silent gaps 0.
 
 | Metric | State | Value | Source / reason |
 |---|---|---|---|
@@ -17,7 +17,7 @@ FY ended 2025-12-31; LTM to 2026-03-31; newest period on EDGAR 2026-06-30. FOUND
 | Share-based compensation | FOUND | 185m | ShareBasedCompensation · 0001193125-26-051453 |
 | Dividends paid (cash flow) | FOUND | 3,765m | PaymentsOfDividends · 0001193125-26-051453 |
 | Dividends per share | FOUND | 4.04 | CommonStockDividendsPerShareCashPaid · 0001193125-26-051453 |
-| Share repurchases | NOT AVAILABLE · NOT_TAGGED |  | Share repurchases appears on the 10-K cash-flow statement as "Repurchase of and payments on debt" (-701861) but no standard XBRL element carries it. |
+| Share repurchases | NOT AVAILABLE · NOT_DISCLOSED |  | Tagged as PaymentsForRepurchaseOfEquity only through 2022-12-31 (last reported value 0); not tagged for the fiscal year ended 2025-12-31. The primary 10-K cash-flow statement has no such row (notes were not searched), so it is treated as not disclosed. |
 | Total debt | FOUND | 35,037m | LongTermDebt · 0001193125-26-051453 |
 | Cash & short-term investments | FOUND | 1,146m | CashAndCashEquivalentsAtCarryingValue · 0001193125-26-051453 |
 | Total assets | FOUND | 98,724m | Assets · 0001193125-26-051453 |
@@ -26,5 +26,5 @@ FY ended 2025-12-31; LTM to 2026-03-31; newest period on EDGAR 2026-06-30. FOUND
 | Revenue (LTM) | FOUND | 8,948m | Revenues · 0001193125-26-197850 |
 | Operating income (LTM) | FOUND | 4,691m | OperatingIncomeLoss · 0001193125-26-197850 |
 | Net income (LTM) | FOUND | 3,717m | NetIncomeLoss · 0001193125-26-197850 |
-| Free cash flow (LTM) | NOT AVAILABLE · DATA_LAG |  | Capital expenditure tag not found in XBRL, so FCF is not computed. |
+| Free cash flow (LTM) | NOT AVAILABLE · NOT_TAGGED |  | Fiscal-year figure is not available: Inputs for free cash flow (operating cash flow and capex) are not both available. |
 | EBITDA (LTM) | DERIVED | 7,396m | operating income + D&A · 0001193125-26-197850 |

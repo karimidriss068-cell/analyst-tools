@@ -1,0 +1,130 @@
+{
+  "ticker": "CAT",
+  "filing": {
+    "form": "10-K",
+    "accession": "0000018230-26-000008",
+    "period": "2025-12-31",
+    "filed": "2026-02-13",
+    "file": "10-k-0000018230-26-000008.htm",
+    "sha256": "a599b3d51789d4bcbdd269192af26ab1e0ed1e3e7d8b2fc9f16f6d77508d325e",
+    "exhibits": []
+  },
+  "tool_period_end": "2025-12-31",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 67589000000,
+      "filing_row": "Total sales and revenues",
+      "where": "Item 8, consolidated financial statements (table #41), row \"Total sales and revenues\"",
+      "status": "MATCH",
+      "filing_value": 67589000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 11151000000,
+      "filing_row": "Operating profit",
+      "where": "Item 8, consolidated financial statements (table #41), row \"Operating profit\"",
+      "status": "MATCH",
+      "filing_value": 11151000000,
+      "delta": 0
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 8884000000,
+      "filing_row": "Profit 1",
+      "where": "Item 8, consolidated financial statements (table #41), row \"Profit 1\"",
+      "status": "MATCH",
+      "filing_value": 8884000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 18.81,
+      "filing_row": "Profit per common share - diluted 2",
+      "where": "Item 8, consolidated financial statements (table #41), row label",
+      "status": "MATCH",
+      "filing_value": 18.81,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 11739000000,
+      "filing_row": "Net cash provided by (used for) operating activities",
+      "where": "Item 8, Consolidated Financial Statements (table #50), row \"Net cash provided by (used for) operating activities\"",
+      "status": "MATCH",
+      "filing_value": 11739000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": 2821000000,
+      "filing_row": "Capital expenditures - excluding equipment leased to others",
+      "where": "Item 8, Consolidated Financial Statements (table #50), row \"Capital expenditures - excluding equipment leased to others\"",
+      "status": "MATCH",
+      "filing_value": -2821000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 5.94,
+      "filing_row": "text: \"Dividends per share of common stock of $5.94 , $5.53 and $5.10 were declared in the years ended December 31, 2025\"",
+      "where": "Item 8, MD&A text (prose (newest-first list))",
+      "status": "MATCH",
+      "filing_value": 5.94,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 43330000000,
+      "filing_row": "Short-term borrowings: / Financial Products = 5514 + Long-term debt due within one year: / Machinery, Power & Energy = 35 + Long-term debt due within one year: / Financial Products = 7085 + Long-term debt due after one year: / Machinery, Power & Energy = 10678 + Long-term debt due after one year: / Financial Products = 20018",
+      "where": "Item 8, Consolidated Financial Statements (table #45), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 43330000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 41,
+      "heading": "consolidated financial statements",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 30
+    },
+    "balance": {
+      "table_index": 45,
+      "heading": "Consolidated Financial Statements",
+      "years": [
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 50
+    },
+    "cashflow": {
+      "table_index": 50,
+      "heading": "Consolidated Financial Statements",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 53
+    }
+  },
+  "notes": []
+}

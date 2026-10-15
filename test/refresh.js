@@ -77,6 +77,12 @@ test('exhibit discovery finds EX-99.1 and EX-99.2 from the real 8-K index page',
   const ex = exhibitsFromIndex(read('8k/index.htm').toString());
   assert.deepEqual(ex.map(x => x.type), ['EX-99.1', 'EX-99.2']);
 });
+test('inline-XBRL exhibits (href via /ix?doc=) are found, EX-13 selectable (IBM annual report exhibit)', () => {
+  const html = '<table><tr><td scope="row">5</td><td scope="row">EX-13</td><td scope="row"><a href="/ix?doc=/Archives/edgar/data/51143/000005114326000010/ibm-20251231_d2.htm">ibm-20251231_d2.htm</a></td></tr></table>';
+  const r = exhibitsFromIndex(html, /EX-13(?:\.\d+)?/i);
+  assert.equal(r.length, 1); assert.equal(r[0].url, 'https://www.sec.gov/Archives/edgar/data/51143/000005114326000010/ibm-20251231_d2.htm');
+  assert.equal(exhibitsFromIndex(html).length, 0); // not an EX-99
+});
 test('snapshot ties every file to its accession and records hashes', async () => {
   const out = tmp(); const f = createFetcher({ userAgent: UA, fetchImpl: fakeSec(), sleep: noSleep().sleep, minIntervalMs: 0 });
   const m = await takeSnapshot({ ticker: 'jnj', fetcher: f, outDir: out, now: () => new Date('2026-10-15T12:00:00Z') });

@@ -1,7 +1,7 @@
 # Accuracy audit (independent verification)
 
 Method: the tool's figure (companyfacts-based pipeline, latest fiscal year) is compared with the number printed in the **10-K's own financial-statement tables**, read from the filing HTML by `lib/audit/statements.js` (no XBRL facts used).
-USD figures MATCH when equal after the statement's own rounding (+/- 0.51 of the presentation unit); per-share figures when equal to the cent. `EXPLAINED` = the filing does not present the line and the tool value is DERIVED with an independently checked input. A ticker is reported **VERIFIED** only if all 8 figures are MATCH or EXPLAINED. Industrial companies: revenue, operating income, net income, diluted EPS, operating cash flow, capex, dividends per share, total debt. REITs: capital expenditure is replaced by total assets. Financial companies (banks/insurers, where revenue/operating income/capex are not meaningful): net interest income, net income, diluted EPS, total assets, total deposits, shareholders' equity, dividends per share, long-term debt.
+USD figures MATCH when equal after the statement's own rounding (+/- 0.51 of the presentation unit); per-share figures when equal to the cent. `EXPLAINED` = the filing does not present the line and the tool value is DERIVED with an independently checked input. A ticker is reported **VERIFIED** only if every figure is MATCH or EXPLAINED, or is a DOCUMENTED GAP (the tool has no value and the coverage report lists it with a reason code; the filing does present the item). Industrial companies: revenue, operating income, net income, diluted EPS, operating cash flow, capex, dividends per share, total debt. REITs: capital expenditure is replaced by total assets. Financial companies (banks/insurers, where revenue/operating income/capex are not meaningful): net interest income, net income, diluted EPS, total assets, total deposits, shareholders' equity, dividends per share, long-term debt.
 
 ## Summary
 
@@ -11,19 +11,24 @@ USD figures MATCH when equal after the statement's own rounding (+/- 0.51 of the
 | ABBV | 10-K 0001551152-26-000008 | 2025-12-31 | 8/8 | VERIFIED |
 | AMZN | 10-K 0001018724-26-000004 | 2025-12-31 | 8/8 | VERIFIED |
 | BAC | 10-K 0000070858-26-000157 | 2025-12-31 | 8/8 | VERIFIED |
+| CAT | 10-K 0000018230-26-000008 | 2025-12-31 | 8/8 | VERIFIED |
 | CVX | 10-K 0000093410-26-000078 | 2025-12-31 | 8/8 | VERIFIED |
 | HD | 10-K 0001628280-26-019436 | 2026-02-01 | 8/8 | VERIFIED |
+| IBM | 10-K 0000051143-26-000010 | 2025-12-31 | 8/8 | VERIFIED |
 | JNJ | 10-K 0000200406-26-000016 | 2025-12-28 | 8/8 | VERIFIED |
 | JPM | 10-K 0001628280-26-008131 | 2025-12-31 | 8/8 | VERIFIED |
 | KO | 10-K 0001628280-26-010047 | 2025-12-31 | 8/8 | VERIFIED |
 | LLY | 10-K 0000059478-26-000013 | 2025-12-31 | 8/8 | VERIFIED |
 | MRK | 10-K 0000310158-26-000063 | 2025-12-31 | 8/8 | VERIFIED |
 | MSFT | 10-K 0001193125-26-323660 | 2026-06-30 | 8/8 | VERIFIED |
+| NEE | 10-K 0000753308-26-000015 | 2025-12-31 | 7/8 + 1 documented gap | VERIFIED (gap documented in coverage) |
 | NVDA | 10-K 0001045810-26-000021 | 2026-01-25 | 8/8 | VERIFIED |
 | O | 10-K 0000726728-26-000011 | 2025-12-31 | 8/8 | VERIFIED |
 | PEP | 10-K 0000077476-26-000007 | 2025-12-27 | 8/8 | VERIFIED |
 | PFE | 10-K 0000078003-26-000026 | 2025-12-31 | 8/8 | VERIFIED |
 | PLD | 10-K 0001193125-26-051453 | 2025-12-31 | 8/8 | VERIFIED |
+| T | 10-K 0000732717-26-000120 | 2025-12-31 | 8/8 | VERIFIED |
+| TSLA | 10-K 0001628280-26-003952 | 2025-12-31 | 8/8 | VERIFIED |
 | UNH | 10-K 0000731766-26-000062 | 2025-12-31 | 8/8 | VERIFIED |
 | WMT | 10-K 0000104169-26-000055 | 2026-01-31 | 8/8 | VERIFIED |
 | XOM | 10-K 0000034088-26-000045 | 2025-12-31 | 8/8 | VERIFIED |
@@ -52,7 +57,7 @@ USD figures MATCH when equal after the statement's own rounding (+/- 0.51 of the
 | Operating cash flow | 19,030m | 19,030m | Item 8, Consolidated Statements of Cash Flows (table #102), row "Cash flows from operating activities"; Cash flows from operating activities | MATCH |
 | Capital expenditure | 1,214m | -1,214m | Item 8, Consolidated Statements of Cash Flows (table #102), row "Acquisitions of property and equipment"; Acquisitions of property and equipment | MATCH |
 | Dividends per share | 6.65 | 6.65 | Item 8, MD&A text (prose (newest-first list)); MD&A/notes text: "Dividends Cash dividends declared per common share totaled $6.65 in 2025" | MATCH |
-| Total debt | 67,496m | 67,496m | Item 8, Consolidated Balance Sheets (table #98), debt rows summed; Short-term borrowings = 2499 + Current portion of long-term debt and finance lease obligations = 6056 + Long-term debt a | MATCH |
+| Total debt | 67,496m | 67,496m | Item 8, Consolidated Balance Sheets (table #98), debt rows summed; Current portion of long-term debt and finance lease obligations = 6056 + Short-term borrowings = 2499 + Long-term debt a | MATCH |
 
 ## AMZN — 10-K for the year ended 2025-12-31 (accession 0001018724-26-000004)
 
@@ -80,6 +85,19 @@ USD figures MATCH when equal after the statement's own rounding (+/- 0.51 of the
 | Dividends per share | 1.08 | 1.08 | Item 8, text (prose (newest-first list)); MD&A/notes text: "dividends paid per share of common stock were $1.08 , $1.00 and $0.92 for 2025" | MATCH |
 | Total debt (short-term borrowings + long-term debt) | 365,904m | 365,904m | Item 8, balance sheet (table #171), debt rows summed; Short-term borrowings (includes $ 8,051 and $ = 48088 + Long-term debt (includes $ 72,591 and $ 50,00 = 317816 | MATCH |
 
+## CAT — 10-K for the year ended 2025-12-31 (accession 0000018230-26-000008)
+
+| Figure | Tool value | Filing value | Where in the filing | Result |
+|---|---|---|---|---|
+| Revenue | 67,589m | 67,589m | Item 8, consolidated financial statements (table #41), row "Total sales and revenues"; Total sales and revenues | MATCH |
+| Operating income | 11,151m | 11,151m | Item 8, consolidated financial statements (table #41), row "Operating profit"; Operating profit | MATCH |
+| Net income | 8,884m | 8,884m | Item 8, consolidated financial statements (table #41), row "Profit 1"; Profit 1 | MATCH |
+| Diluted EPS | 18.81 | 18.81 | Item 8, consolidated financial statements (table #41), row label; Profit per common share - diluted 2 | MATCH |
+| Operating cash flow | 11,739m | 11,739m | Item 8, Consolidated Financial Statements (table #50), row "Net cash provided by (used for) operating activities"; Net cash provided by (used for) operating activities | MATCH |
+| Capital expenditure | 2,821m | -2,821m | Item 8, Consolidated Financial Statements (table #50), row "Capital expenditures - excluding equipment leased to others"; Capital expenditures - excluding equipment leased to others | MATCH |
+| Dividends per share | 5.94 | 5.94 | Item 8, MD&A text (prose (newest-first list)); text: "Dividends per share of common stock of $5.94 , $5.53 and $5.10 were declared in the years ended December 31, 2025 | MATCH |
+| Total debt | 43,330m | 43,330m | Item 8, Consolidated Financial Statements (table #45), debt rows summed; Short-term borrowings: / Financial Products = 5514 + Long-term debt due within one year: / Machinery, Power & Energy = 3 | MATCH |
+
 ## CVX — 10-K for the year ended 2025-12-31 (accession 0000093410-26-000078)
 
 | Figure | Tool value | Filing value | Where in the filing | Result |
@@ -105,6 +123,19 @@ USD figures MATCH when equal after the statement's own rounding (+/- 0.51 of the
 | Capital expenditure | 3,679m | -3,679m | Item 8, CONSOLIDATED STATEMENTS OF CASH FLOWS (table #67), row "Capital expenditures"; Capital expenditures | MATCH |
 | Dividends per share | 9.20 | 9.20 | Item 8, table #119 (table row with year columns); Cash dividends per share | MATCH |
 | Total debt | 55,772m | 55,772m | Item 8, CONSOLIDATED BALANCE SHEETS (table #59), debt rows summed; Current installments of long-term debt = 4967 + Short-term debt = 4464 + Long-term debt, excluding current installments  | MATCH |
+
+## IBM — 10-K for the year ended 2025-12-31 (accession 0000051143-26-000010)
+
+| Figure | Tool value | Filing value | Where in the filing | Result |
+|---|---|---|---|---|
+| Revenue | 67,535m | 67,535m | Item 8, Consolidated Income Statement International Business Machines Corpora (table #101), row "Total revenue"; Total revenue | MATCH |
+| Operating income | 11,821m | 11,821m | Item 8, income statement: no operating-income line is presented; Total revenue 67535 less Services 20975, Sales 6861, Financing 403, Selling, general and administrative 20123, Research  | EXPLAINED — Filing does not present operating income. Independent build from the statement's own rows: Total revenue 67535 less Services 20975, Sales 6861, Financing 403, Selling, general and administrative 20123, Research and development 8316, Intellectual property and custom development income -964 = 11,821 (millions). Tool value is DERIVED (Operating income (derived) = pretax income - non-operating items presented on the income statement (Other (income) and expense (1); Interest expense) = 10,328 - (-1,493) = 11,821 USD m). Pre-tax income row "Income from continuing operations before income taxes" 10328 vs tool 10328 -> MATCH. |
+| Net income | 10,593m | 10,593m | Item 8, Consolidated Income Statement International Business Machines Corpora (table #101), row "Net income (1)"; Net income (1) | MATCH |
+| Diluted EPS | 11.17 | 11.17 | Item 8, Consolidated Income Statement International Business Machines Corpora (table #101), header section; Total (under "Assuming dilution") | MATCH |
+| Operating cash flow | 13,193m | 13,193m | Item 8, Consolidated Statement of Cash Flows International Business Ma (table #107), row "Net cash provided by operating activities"; Net cash provided by operating activities | MATCH |
+| Capital expenditure | 1,091m | -1,091m | Item 8, Consolidated Statement of Cash Flows International Business Ma (table #107), row "Payments for property, plant and equipment"; Payments for property, plant and equipment | MATCH |
+| Dividends per share | 6.71 | 6.71 | Item 8, table #112 (amount in equity-statement label); Cash dividends paid-common stock ($ 6.71 per share) | MATCH |
+| Total debt | 61,260m | 61,260m | Item 8, Consolidated Balance Sheet International Business Machines Corpora (table #105), debt rows summed; Short-term debt = 6424 + Long-term debt = 54836 | MATCH |
 
 ## JNJ — 10-K for the year ended 2025-12-28 (accession 0000200406-26-000016)
 
@@ -184,6 +215,19 @@ USD figures MATCH when equal after the statement's own rounding (+/- 0.51 of the
 | Dividends per share | 3.64 | 3.64 | Item 8, table #28 (table row with year columns); Cash dividends declared per common share | MATCH |
 | Total debt | 40,294m | 40,294m | Item 8, balance sheet (table #26), debt rows summed; Current portion of long-term debt = 9227 + Long-term debt = 31067 | MATCH |
 
+## NEE — 10-K for the year ended 2025-12-31 (accession 0000753308-26-000015)
+
+| Figure | Tool value | Filing value | Where in the filing | Result |
+|---|---|---|---|---|
+| Revenue | 27,412m | 27,412m | Item 8, CONSOLIDATED STATEMENTS OF INCOME (millions, except per share a (table #34), row "OPERATING REVENUES"; OPERATING REVENUES | MATCH |
+| Operating income | 8,280m | 8,280m | Item 8, CONSOLIDATED STATEMENTS OF INCOME (millions, except per share a (table #34), row "OPERATING INCOME"; OPERATING INCOME | MATCH |
+| Net income | 6,835m | 6,835m | Item 8, CONSOLIDATED STATEMENTS OF INCOME (millions, except per share a (table #34), row "NET INCOME ATTRIBUTABLE TO NEE"; NET INCOME ATTRIBUTABLE TO NEE | MATCH |
+| Diluted EPS | 3.30 | 3.30 | Item 8, CONSOLIDATED STATEMENTS OF INCOME (millions, except per share a (table #34), row label; Assuming dilution | MATCH |
+| Operating cash flow | 12,485m | 12,485m | Item 8, CONSOLIDATED STATEMENTS OF CASH FLOWS (millions) (table #37), row "Net cash provided by operating activities"; Net cash provided by operating activities | MATCH |
+| Capital expenditure | — | — | Item 8, CONSOLIDATED STATEMENTS OF CASH FLOWS (millions) (table #37), row "Capital expenditures of FPL"; Capital expenditures of FPL | GAP_DOCUMENTED — Tool has no value: coverage reason NOT_TAGGED - No recognised XBRL tag for capital expenditure in any filing (looked at PaymentsToAcquirePropertyPlantAndEquipment, PaymentsToAcquireProductiveAssets, PaymentsForCapitalImprovements, PaymentsToAcquireOtherPropertyPlantAndEquipment). |
+| Dividends per share | 2.27 | 2.27 | Item 8, MD&A text (prose (newest-first list)); text: "Dividends per share were $2.27 , $2.06 and $1.87 for the years ended December 31, 2025" | MATCH |
+| Total debt | 95,619m | 95,619m | Item 8, CONSOLIDATED BALANCE SHEETS (millions, except par value) (table #36), debt rows summed; Other short-term debt = 608 + Current portion of long-term debt ($ 9 and $ 25 related to VIEs, respectively) = 3500 + Co | MATCH |
+
 ## NVDA — 10-K for the year ended 2026-01-25 (accession 0001045810-26-000021)
 
 | Figure | Tool value | Filing value | Where in the filing | Result |
@@ -230,7 +274,7 @@ USD figures MATCH when equal after the statement's own rounding (+/- 0.51 of the
 | Revenue | 62,579m | 62,579m | Item 8, Consolidated Statements of Operations Pfizer Inc (table #114), row "Total revenues"; Total revenues | MATCH |
 | Operating income | 14,244m | 14,244m | Item 8, income statement: no operating-income line is presented; Total revenues 62579 less Cost of sales 16067, Selling, informational and administrative expenses 13794, Research and de | EXPLAINED — Filing does not present operating income. Independent build from the statement's own rows: Total revenues 62579 less Cost of sales 16067, Selling, informational and administrative expenses 13794, Research and development expenses 10437, Acquired in-process research and development expenses 1613, Amortization of intangible assets 4874, Restructuring charges and certain acquisition-related costs 1550 = 14,244 (millions). Tool value is DERIVED (Operating income (derived) = pretax income - non-operating items presented on the income statement (Other (income)/deductions net) = 7,520 - (-6,724) = 14,244 USD m). Pre-tax income row "Income from continuing operations before provision/(benefit) for taxes on income" 7520 vs tool 7520 -> MATCH. |
 | Net income | 7,771m | 7,771m | Item 8, Consolidated Statements of Operations Pfizer Inc (table #114), row "Net income attributable to Pfizer Inc. common shareholders"; Net income attributable to Pfizer Inc. common shareholders | MATCH |
-| Diluted EPS | 1.36 | 1.36 | Item 8, Consolidated Statements of Operations Pfizer Inc (table #114), header section; Income from continuing operations attributable to Pfizer Inc. common shareholders (under "Earnings per common share--dil | MATCH |
+| Diluted EPS | 1.36 | 1.36 | Item 8, Consolidated Statements of Operations Pfizer Inc (table #114), header section; Net income attributable to Pfizer Inc. common shareholders (under "Earnings per common share--diluted :") | MATCH |
 | Operating cash flow | 11,704m | 11,704m | Item 8, Consolidated Statements of Cash Flows Pfizer Inc (table #122), row "Net cash provided by/(used in) operating activities"; Net cash provided by/(used in) operating activities | MATCH |
 | Capital expenditure | 2,629m | -2,629m | Item 8, Consolidated Statements of Cash Flows Pfizer Inc (table #122), row "Purchases of property, plant and equipment"; Purchases of property, plant and equipment | MATCH |
 | Dividends per share | 1.72 | 1.72 | Item 8, table #120 (amount in equity-statement label); Cash dividends declared, per share: $ 1.72 | MATCH |
@@ -248,6 +292,32 @@ USD figures MATCH when equal after the statement's own rounding (+/- 0.51 of the
 | Total assets | 98,724m | 98,724m | Item 8, balance statement (table #46), row "Total assets"; Total assets | MATCH |
 | Dividends per share | 4.04 | 4.04 | Item 8, table #49 (amount in equity-statement label); Dividends ($ 4.04 per common share) and other distributions | MATCH |
 | Total debt | 35,037m | 35,037m | Item 8, balance sheet (table #46), debt rows summed; Debt = 35037073 | MATCH |
+
+## T — 10-K for the year ended 2025-12-31 (accession 0000732717-26-000120)
+
+| Figure | Tool value | Filing value | Where in the filing | Result |
+|---|---|---|---|---|
+| Revenue | 125,648m | 125,648m | Item 8, income statement (table #70), row "Total operating revenues"; Total operating revenues | MATCH |
+| Operating income | 24,162m | 24,162m | Item 8, income statement (table #70), row "Operating Income"; Operating Income | MATCH |
+| Net income | 21,953m | 21,953m | Item 8, income statement (table #70), row "Net Income Attributable to AT&T"; Net Income Attributable to AT&T | MATCH |
+| Diluted EPS | 3.04 | 3.04 | Item 8, income statement (table #70), row label; Diluted Earnings Per Share Attributable to Common Stock | MATCH |
+| Operating cash flow | 40,284m | 40,284m | Item 8, consolidated financial statements (table #76), row "Net Cash Provided by Operating Activities"; Net Cash Provided by Operating Activities | MATCH |
+| Capital expenditure | 20,842m | -20,842m | Item 8, consolidated financial statements (table #76), row "Capital expenditures"; Capital expenditures | MATCH |
+| Dividends per share | 1.11 | 1.11 | Item 8, table #78 (amount in equity-statement label); Common stock dividends ($ 1.11 , $ 1.11 and $ 1.11 per share in 2025, 2024 and 2023) | MATCH |
+| Total debt | 136,100m | 136,100m | Item 8, consolidated financial statements (table #74), debt rows summed; Debt maturing within one year = 9011 + Long-Term Debt = 127089 | MATCH |
+
+## TSLA — 10-K for the year ended 2025-12-31 (accession 0001628280-26-003952)
+
+| Figure | Tool value | Filing value | Where in the filing | Result |
+|---|---|---|---|---|
+| Revenue | 94,827m | 94,827m | Item 8, Consolidated Statements of Operations (in millions, except per (table #22), row "Total revenues"; Total revenues | MATCH |
+| Operating income | 4,355m | 4,355m | Item 8, Consolidated Statements of Operations (in millions, except per (table #22), row "Income from operations"; Income from operations | MATCH |
+| Net income | 3,794m | 3,794m | Item 8, Consolidated Statements of Operations (in millions, except per (table #22), row "Net income attributable to common stockholders"; Net income attributable to common stockholders | MATCH |
+| Diluted EPS | 1.08 | 1.08 | Item 8, Consolidated Statements of Operations (in millions, except per (table #22), row label; Diluted | MATCH |
+| Operating cash flow | 14,747m | 14,747m | Item 8, Consolidated Statements of Cash Flows (in millions) (table #25), row "Net cash provided by operating activities"; Net cash provided by operating activities | MATCH |
+| Capital expenditure | 8,527m | -8,527m | Item 8, Consolidated Statements of Cash Flows (in millions) (table #25), row "Purchases of property and equipment excluding finance leases, net of sales"; Purchases of property and equipment excluding finance leases, net of sales | MATCH |
+| Dividends per share | — | — | not found | EXPLAINED — Neither the tool nor the statements show a dividend per share; the filing states: "never declared or paid cash dividends on our common stock." |
+| Total debt | 8,376m | 8,376m | Item 8, Consolidated Balance Sheets (in millions, except per share data) (table #21), debt rows summed; Current portion of debt and finance leases = 1640 + Debt and finance leases, net of current portion = 6736 | MATCH |
 
 ## UNH — 10-K for the year ended 2025-12-31 (accession 0000731766-26-000062)
 

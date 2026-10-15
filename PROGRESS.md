@@ -8,7 +8,7 @@
 
 ## Phase status
 - Playwright setup: DONE (dev dependency, Chromium headless shell, scripts ported, `npm run test:browser`).
-- Phase 1: DONE pending your review. Refresh CLI + snapshots + what's-new (`lib/refresh/*`, `scripts/refresh.js`), freshness banner + per-section as-of (`lib/memo/freshness.js`), tag registry (`lib/registry/metrics.js`, 44 metrics, 180 unit tests).
+- Phase 1: DONE. Refresh CLI + snapshots + what's-new (`lib/refresh/*`, `scripts/refresh.js`), freshness banner + per-section as-of (`lib/memo/freshness.js`), tag registry (`lib/registry/metrics.js`, 44 metrics, 180 unit tests).
 - Phase 2 (zero silent gaps), in batches of 5 from the golden set:
   - Loose ends closed: re-downloaded refresh files = submissions.json + companyfacts.json (data.sec.gov sends no ETag/Last-Modified; now reused <=24h when no new filing); `--watchlist --limit 5` tested live (and a comment-parsing bug fixed); contrast: 12 findings -> 1 real (hero links, fixed) + 11 checker false positives (checker improved, now 0).
   - Tooling: `npm run coverage -- T` (FOUND/DERIVED/NOT AVAILABLE + reason code), `npm run verify -- T` (8 figures vs the 10-K's own statement tables), `docs/audits/accuracy.md`, `docs/audits/coverage/SUMMARY.md`.
@@ -16,7 +16,8 @@
   - Batch 2 KO PEP AAPL MSFT NVDA: DONE, 8/8 verified each. Found+fixed: KO loans & notes payable tag (NotesAndLoansPayable = commercial paper + other ST borrowings); independent-reader fixes (split PEP cash-flow statement, MD&A summary tables outranking statements, MSFT "net cash from operations", duplicate "Term debt" rows, DPS in label/prose lists). Coverage: KO R&D NOT_DISCLOSED (10-K states no amount).
   - Batch 3 AMZN JPM BAC XOM CVX: DONE, 8/8 each (banks use a financial figure set). Found+fixed: XOM holding-company successor CIK in snapshots; debt must follow the balance-sheet face (CVX notes-level DebtCurrent 10,918 vs 977 presented; AMZN current portion inside accrued expenses) -> `faceDebt` + `computeDebtFace`; face-of-statement OI now picks the latest-period fact (AMZN lists oldest first), pension non-service cost treated as non-operating (XOM, CVX); diluted shares fall back to basic (derived) when not tagged; reader fixes (note-reference column, kind-specific headings, DPS year-column rules).
   - Batch 4 PLD O HD WMT UNH: DONE, 8/8 each (REIT set replaces capex with total assets). Found+fixed: SIC_FINANCIAL wrongly covered managed care (UNH 6324) and REITs/real estate (PLD, O) -> revenue/OI/EBITDA/DCF were blanked; PLD's "declared" DPS tag (0.03) vs cash paid 4.04 -> DPS now chosen against dividends/shares + plausibility rule; face-debt concept matcher broadened (O revolver/term loans/mortgages; extension concepts valued from the 10-K face); quarterly tables excluded from statement candidates.
-  - Batch 5 TSLA IBM CAT T NEE: next.
+  - Batch 5 TSLA IBM CAT T NEE: DONE (NEE: 7/8 + capex documented gap NOT_TAGGED: capex is split over FPL / NEER / nuclear fuel custom lines). Found+fixed: EX-13 annual-report exhibits (IBM), revenue concept from the income-statement face (NEE), ProfitLoss vs attributable net income (CAT), TSLA finance leases in debt, IBM OtherExpenseAndIncome, extension concepts valued from the 10-K face.
+  - **Phase 2 gate reached**: 25/25 tickers, 0 silent gaps, 199/200 figures matched/explained + 1 documented gap. See docs/audits/accuracy.md, accuracy-findings.md, coverage/SUMMARY.md. Awaiting review before Phase 3.
 
 ## Decisions
 - Statuses in the memo register: VERIFIED / SOURCED / DERIVED / UNVERIFIED / FLAGGED / NOT_FOUND / MODEL / ASSUMPTION.

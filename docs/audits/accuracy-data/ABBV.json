@@ -6,7 +6,8 @@
     "period": "2025-12-31",
     "filed": "2026-02-20",
     "file": "10-k-0001551152-26-000008.htm",
-    "sha256": "fd69830b16258e5db9377f96dcbfc25c18f9dc4b096dca5c36aaf810353432a8"
+    "sha256": "fd69830b16258e5db9377f96dcbfc25c18f9dc4b096dca5c36aaf810353432a8",
+    "exhibits": []
   },
   "tool_period_end": "2025-12-31",
   "figures": [
@@ -84,7 +85,7 @@
       "key": "debt",
       "label": "Total debt",
       "tool": 67496000000,
-      "filing_row": "Short-term borrowings = 2499 + Current portion of long-term debt and finance lease obligations = 6056 + Long-term debt and finance lease obligations = 58941",
+      "filing_row": "Current portion of long-term debt and finance lease obligations = 6056 + Short-term borrowings = 2499 + Long-term debt and finance lease obligations = 58941",
       "where": "Item 8, Consolidated Balance Sheets (table #98), debt rows summed",
       "status": "MATCH",
       "filing_value": 67496000000,

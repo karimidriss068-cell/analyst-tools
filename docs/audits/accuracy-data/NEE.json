@@ -1,0 +1,129 @@
+{
+  "ticker": "NEE",
+  "filing": {
+    "form": "10-K",
+    "accession": "0000753308-26-000015",
+    "period": "2025-12-31",
+    "filed": "2026-02-13",
+    "file": "10-k-0000753308-26-000015.htm",
+    "sha256": "fde0d6182f009ab1a9f77e91643ff6d564fc6619c60c7fec0b09ec1dab408ed2",
+    "exhibits": []
+  },
+  "tool_period_end": "2025-12-31",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 27412000000,
+      "filing_row": "OPERATING REVENUES",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF INCOME (millions, except per share a (table #34), row \"OPERATING REVENUES\"",
+      "status": "MATCH",
+      "filing_value": 27412000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 8280000000,
+      "filing_row": "OPERATING INCOME",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF INCOME (millions, except per share a (table #34), row \"OPERATING INCOME\"",
+      "status": "MATCH",
+      "filing_value": 8280000000,
+      "delta": 0
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 6835000000,
+      "filing_row": "NET INCOME ATTRIBUTABLE TO NEE",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF INCOME (millions, except per share a (table #34), row \"NET INCOME ATTRIBUTABLE TO NEE\"",
+      "status": "MATCH",
+      "filing_value": 6835000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 3.3,
+      "filing_row": "Assuming dilution",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF INCOME (millions, except per share a (table #34), row label",
+      "status": "MATCH",
+      "filing_value": 3.3,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 12485000000,
+      "filing_row": "Net cash provided by operating activities",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF CASH FLOWS (millions) (table #37), row \"Net cash provided by operating activities\"",
+      "status": "MATCH",
+      "filing_value": 12485000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": null,
+      "filing_row": "Capital expenditures of FPL",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF CASH FLOWS (millions) (table #37), row \"Capital expenditures of FPL\"",
+      "status": "GAP_DOCUMENTED",
+      "note": "Tool has no value: coverage reason NOT_TAGGED - No recognised XBRL tag for capital expenditure in any filing (looked at PaymentsToAcquirePropertyPlantAndEquipment, PaymentsToAcquireProductiveAssets, PaymentsForCapitalImprovements, PaymentsToAcquireOtherPropertyPlantAndEquipment)."
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 2.27,
+      "filing_row": "text: \"Dividends per share were $2.27 , $2.06 and $1.87 for the years ended December 31, 2025\"",
+      "where": "Item 8, MD&A text (prose (newest-first list))",
+      "status": "MATCH",
+      "filing_value": 2.27,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 95619000000,
+      "filing_row": "Other short-term debt = 608 + Current portion of long-term debt ($ 9 and $ 25 related to VIEs, respectively) = 3500 + Commercial paper = 1955 + Long-term debt ($ 190 and $ 436 related to VIEs, respectively) = 89556",
+      "where": "Item 8, CONSOLIDATED BALANCE SHEETS (millions, except par value) (table #36), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 95619000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 34,
+      "heading": "CONSOLIDATED STATEMENTS OF INCOME (millions, except per share a",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 28
+    },
+    "balance": {
+      "table_index": 36,
+      "heading": "CONSOLIDATED BALANCE SHEETS (millions, except par value)",
+      "years": [
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 56
+    },
+    "cashflow": {
+      "table_index": 37,
+      "heading": "CONSOLIDATED STATEMENTS OF CASH FLOWS (millions)",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 57
+    }
+  },
+  "notes": []
+}

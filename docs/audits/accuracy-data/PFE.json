@@ -6,7 +6,8 @@
     "period": "2025-12-31",
     "filed": "2026-02-26",
     "file": "10-k-0000078003-26-000026.htm",
-    "sha256": "87d48a0fdda3f17e11448e6ae3b3a9f633f4e086e5ea407519d868ed31c9589e"
+    "sha256": "87d48a0fdda3f17e11448e6ae3b3a9f633f4e086e5ea407519d868ed31c9589e",
+    "exhibits": []
   },
   "tool_period_end": "2025-12-31",
   "figures": [
@@ -44,7 +45,7 @@
       "key": "eps",
       "label": "Diluted EPS",
       "tool": 1.36,
-      "filing_row": "Income from continuing operations attributable to Pfizer Inc. common shareholders (under \"Earnings per common share--diluted :\")",
+      "filing_row": "Net income attributable to Pfizer Inc. common shareholders (under \"Earnings per common share--diluted :\")",
       "where": "Item 8, Consolidated Statements of Operations Pfizer Inc (table #114), header section",
       "status": "MATCH",
       "filing_value": 1.36,

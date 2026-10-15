@@ -156,8 +156,8 @@
       "label": "Share repurchases",
       "period": "FY ended 2025-12-31",
       "state": "NOT_AVAILABLE",
-      "reason": "NOT_TAGGED",
-      "detail": "Share repurchases appears on the 10-K cash-flow statement as \"Repurchase of and payments on debt\" (-701861) but no standard XBRL element carries it."
+      "reason": "NOT_DISCLOSED",
+      "detail": "Tagged as PaymentsForRepurchaseOfEquity only through 2022-12-31 (last reported value 0); not tagged for the fiscal year ended 2025-12-31. The primary 10-K cash-flow statement has no such row (notes were not searched), so it is treated as not disclosed."
     },
     {
       "key": "debt",
@@ -252,8 +252,8 @@
       "label": "Free cash flow (LTM)",
       "period": "n/a",
       "state": "NOT_AVAILABLE",
-      "reason": "DATA_LAG",
-      "detail": "Capital expenditure tag not found in XBRL, so FCF is not computed."
+      "reason": "NOT_TAGGED",
+      "detail": "Fiscal-year figure is not available: Inputs for free cash flow (operating cash flow and capex) are not both available."
     },
     {
       "key": "ltm.ebitda",
@@ -273,9 +273,8 @@
     "NOT_AVAILABLE": 6
   },
   "by_reason": {
-    "NOT_DISCLOSED": 2,
-    "NOT_TAGGED": 3,
-    "DATA_LAG": 1
+    "NOT_DISCLOSED": 3,
+    "NOT_TAGGED": 3
   },
   "silent_gaps": 0
 }

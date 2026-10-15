@@ -1,0 +1,130 @@
+{
+  "ticker": "TSLA",
+  "filing": {
+    "form": "10-K",
+    "accession": "0001628280-26-003952",
+    "period": "2025-12-31",
+    "filed": "2026-01-29",
+    "file": "10-k-0001628280-26-003952.htm",
+    "sha256": "6c5595e77a0f944135245ed0cf54be856bf1b607b02a8cc9f1eaaf899173e7fd",
+    "exhibits": []
+  },
+  "tool_period_end": "2025-12-31",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 94827000000,
+      "filing_row": "Total revenues",
+      "where": "Item 8, Consolidated Statements of Operations (in millions, except per (table #22), row \"Total revenues\"",
+      "status": "MATCH",
+      "filing_value": 94827000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 4355000000,
+      "filing_row": "Income from operations",
+      "where": "Item 8, Consolidated Statements of Operations (in millions, except per (table #22), row \"Income from operations\"",
+      "status": "MATCH",
+      "filing_value": 4355000000,
+      "delta": 0
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 3794000000,
+      "filing_row": "Net income attributable to common stockholders",
+      "where": "Item 8, Consolidated Statements of Operations (in millions, except per (table #22), row \"Net income attributable to common stockholders\"",
+      "status": "MATCH",
+      "filing_value": 3794000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 1.08,
+      "filing_row": "Diluted",
+      "where": "Item 8, Consolidated Statements of Operations (in millions, except per (table #22), row label",
+      "status": "MATCH",
+      "filing_value": 1.08,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 14747000000,
+      "filing_row": "Net cash provided by operating activities",
+      "where": "Item 8, Consolidated Statements of Cash Flows (in millions) (table #25), row \"Net cash provided by operating activities\"",
+      "status": "MATCH",
+      "filing_value": 14747000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": 8527000000,
+      "filing_row": "Purchases of property and equipment excluding finance leases, net of sales",
+      "where": "Item 8, Consolidated Statements of Cash Flows (in millions) (table #25), row \"Purchases of property and equipment excluding finance leases, net of sales\"",
+      "status": "MATCH",
+      "filing_value": -8527000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": null,
+      "filing_row": null,
+      "where": null,
+      "status": "EXPLAINED",
+      "filing_value": null,
+      "note": "Neither the tool nor the statements show a dividend per share; the filing states: \"never declared or paid cash dividends on our common stock.\""
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 8376000000,
+      "filing_row": "Current portion of debt and finance leases = 1640 + Debt and finance leases, net of current portion = 6736",
+      "where": "Item 8, Consolidated Balance Sheets (in millions, except per share data) (table #21), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 8376000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 22,
+      "heading": "Consolidated Statements of Operations (in millions, except per",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 38
+    },
+    "balance": {
+      "table_index": 21,
+      "heading": "Consolidated Balance Sheets (in millions, except per share data)",
+      "years": [
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 40
+    },
+    "cashflow": {
+      "table_index": 25,
+      "heading": "Consolidated Statements of Cash Flows (in millions)",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 46
+    }
+  },
+  "notes": []
+}

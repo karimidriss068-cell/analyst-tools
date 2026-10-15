@@ -53,4 +53,12 @@ test('note-reference column is dropped (XOM: "Earnings per share | 2 | 6.70 | 7.
   assert.deepEqual(S.valuesOf(['Earnings per share', '2', '6.70', '7.84', '8.89'], [2025, 2024, 2023]), [6.70, 7.84, 8.89]);
   assert.deepEqual(S.valuesOf(['Net income', '12', '40', '30'], [2025, 2024]), [40, 30]);
 });
+test('dividends per share from "of $5.94, $5.53 and $5.10 were declared in the years ended December 31, 2025" (CAT) and "were $2.27, $2.06 and $1.87 for the years ended ..." (NEE)', () => {
+  assert.equal(S.readDividendPerShare([], 'Dividends per share of common stock of $ 5.94 , $ 5.53 and $ 5.10 were declared in the years ended December 31, 2025, 2024 and 2023', 2025).value, 5.94);
+  assert.equal(S.readDividendPerShare([], '(a) Dividends per share were $ 2.27 , $ 2.06 and $ 1.87 for the years ended December 31, 2025, 2024 and 2023, respectively', 2025).value, 2.27);
+});
+test('diluted EPS: IBM-style section picks the "Total" row, and ignores the weighted share count (948,675,228)', () => {
+  const stmt = { table: { rows: [['Net income (1)', '10,593', '6,023'], ['Assuming dilution'], ['Continuing operations', 'H', '11.14', '6.42'], ['Total', 'H', '11.17', '6.43'], ['Basic'], ['Weighted-average number of common shares outstanding'], ['Assuming dilution', '948,675,228', '937,161,224']] }, years: [2025, 2024] };
+  assert.equal(S.readDilutedEps(stmt).value, 11.17);
+});
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

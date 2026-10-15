@@ -231,15 +231,15 @@
       "period": "n/a",
       "state": "NOT_AVAILABLE",
       "reason": "NOT_TAGGED",
-      "detail": "OperatingIncomeLoss is not tagged in XBRL for this company, so operating income, EBITDA and operating margin are not computed."
+      "detail": "Fiscal-year figure is not available: No recognised XBRL tag for operating income in any filing (looked at OperatingIncomeLoss)."
     },
     {
       "key": "ltm.netIncome",
       "label": "Net income (LTM)",
-      "period": "LTM = FY(2025-12-31) + YTD(2026-01-01..2026-06-30) - prior YTD [tag ProfitLoss used because preferred tag NetIncomeLoss has no current-year YTD in XBRL]",
+      "period": "LTM = FY(2025-12-31) + YTD(2026-01-01..2026-06-30) - prior YTD [tag NetIncomeLossAvailableToCommonStockholdersBasic used because preferred tag NetIncomeLoss has no current-year YTD in XBRL]",
       "state": "FOUND",
-      "value": 1310758000,
-      "tag": "ProfitLoss",
+      "value": 1267577000,
+      "tag": "NetIncomeLossAvailableToCommonStockholdersBasic",
       "formula": null,
       "accn": "0000726728-26-000048",
       "ltm": true
@@ -261,7 +261,7 @@
       "period": "n/a",
       "state": "NOT_AVAILABLE",
       "reason": "NOT_TAGGED",
-      "detail": "LTM could not be built from FY + YTD facts."
+      "detail": "Fiscal-year figure is not available: Inputs for ebitda (operating income and D&A) are not both available."
     }
   ],
   "counts": {

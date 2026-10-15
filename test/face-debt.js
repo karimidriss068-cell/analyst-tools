@@ -42,6 +42,27 @@ test('buildFin with face items uses ONLY the presented concepts (interest tags i
   assert.equal(face.v, 7520 + 6724); assert.equal(face.face, true); assert.ok(/presented on the income statement/.test(face.formula));
 });
 
+console.log('\nface revenue concept');
+const { faceRevenue } = require('../lib/memo/ixstatement');
+const isRow = (label, name, v) => `<tr><td>${label}</td><td><ix:nonFraction name="us-gaap:${name}" contextRef="c25" scale="6">${v}</ix:nonFraction></td></tr>`;
+const ctx25 = '<xbrli:context id="c25"><xbrli:entity/><xbrli:period><xbrli:startDate>2025-01-01</xbrli:startDate><xbrli:endDate>2025-12-31</xbrli:endDate></xbrli:period></xbrli:context>';
+const tail = [isRow('Income before income taxes', 'IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest', '20,000'), '<tr><td>Net income</td><td>1</td></tr><tr><td>Diluted earnings per share</td><td>1</td></tr>'].join('');
+test('NEE-style: one total "Operating revenues" row tagged Revenues (27,412) is the revenue, not the 25,800 contract-revenue disclosure', () => {
+  const html = `${ctx25}<table>${isRow('Operating revenues', 'Revenues', '27,412')}${isRow('Fuel, purchased power and interchange', 'FuelCosts', '5,000')}${tail}</table>`;
+  const r = faceRevenue(html); assert.equal(r.concept, 'Revenues'); assert.equal(r.value, 27412e6);
+});
+test('CVX-style: sales, then equity income and other income, then a mixed total -> sales row is the revenue (184,432), not 189,031', () => {
+  const html = `${ctx25}<table>${isRow('Sales and other operating revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', '184,432')}${isRow('Income from equity affiliates', 'EquityMethodInvestmentIncome', '3,000')}${isRow('Other income', 'NonoperatingIncome', '1,599')}${isRow('Total Revenues and Other Income', 'Revenues', '189,031')}${isRow('Purchased crude oil', 'CostOfGoodsAndServicesSold', '108,214')}${tail}</table>`;
+  const r = faceRevenue(html); assert.equal(r.concept, 'RevenueFromContractWithCustomerExcludingAssessedTax'); assert.equal(r.value, 184432e6); assert.equal(r.mixed_total, true);
+});
+test('buildFin puts the face revenue concept first in the chain', () => {
+  const FY = { start: '2025-01-01', end: '2025-12-31', fy: 2025, fp: 'FY', form: '10-K', filed: '2026-02-20', accn: 'acc' };
+  const U = v => ({ units: { USD: [{ ...FY, val: v }] } });
+  const facts = { facts: { 'us-gaap': { NetIncomeLoss: U(1), Revenues: U(27412), RevenueFromContractWithCustomerExcludingAssessedTax: U(25800) } } };
+  assert.equal(buildFin(facts, { sic: '4911' }, 1).years[0].revenue.v, 25800);
+  assert.equal(buildFin(facts, { sic: '4911' }, 1, { faceRevenueConcept: 'Revenues' }).years[0].revenue.v, 27412);
+});
+
 console.log('\ndebt concepts presented on the balance-sheet face (inline XBRL)');
 const { faceDebt } = require('../lib/memo/ixstatement');
 const ctxs = `<xbrli:context id="c25"><xbrli:entity/><xbrli:period><xbrli:instant>2025-12-31</xbrli:instant></xbrli:period></xbrli:context><xbrli:context id="c24"><xbrli:entity/><xbrli:period><xbrli:instant>2024-12-31</xbrli:instant></xbrli:period></xbrli:context>`;

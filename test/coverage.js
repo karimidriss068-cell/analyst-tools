@@ -35,11 +35,19 @@ test('item tagged only in older years -> NOT_TAGGED with the last period named',
   const r = rowOf(buildCoverage({ facts: { facts: { 'us-gaap': old } }, sub: subOf('3590'), ticker: 'T' }), 'buybacks');
   assert.equal(r.reason, 'NOT_TAGGED'); assert.ok(/2023-12-31/.test(r.detail));
 });
-test('a newer periodic report on EDGAR than the facts -> DATA_LAG', () => {
+test('a newer periodic report on EDGAR does not turn a missing fiscal-year item into DATA_LAG (reason is inherited)', () => {
   const sub = subOf('3590'); sub.filings.recent.form.unshift('10-Q'); sub.filings.recent.reportDate.unshift('2026-06-30'); sub.filings.recent.filingDate.unshift('2026-07-30'); sub.filings.recent.accessionNumber.unshift('q'); sub.filings.recent.primaryDocument.unshift('q.htm'); sub.filings.recent.items.unshift('');
   const c = buildCoverage({ facts: { facts: { 'us-gaap': industrial } }, sub, ticker: 'T' });
-  assert.equal(rowOf(c, 'ltm.operatingIncome').reason, 'DATA_LAG');     // LTM rows can be explained by a newer 10-Q
+  assert.equal(rowOf(c, 'operatingIncome').reason, 'NOT_TAGGED');
+  assert.equal(rowOf(c, 'ltm.operatingIncome').reason, 'NOT_TAGGED');   // LTM inherits the fiscal-year reason: a newer 10-Q is not what is missing
+  assert.match(rowOf(c, 'ltm.operatingIncome').detail, /Fiscal-year figure is not available/);
   assert.equal(rowOf(c, 'rd').reason, 'NOT_DISCLOSED');                // a complete fiscal year cannot be missing because of a newer 10-Q
+});
+test('debt repurchases are not share repurchases (PLD "Repurchase of and payments on debt")', () => {
+  const old = { ...industrial, PaymentsForRepurchaseOfCommonStock: { units: { USD: [{ ...FY, start: '2024-01-01', end: '2024-12-31', val: 0 }] } } };
+  const html = '<table><tr><td>Operating activities</td></tr><tr><td>Net cash provided by operating activities</td><td>1</td></tr><tr><td>Net cash used in investing activities</td><td>1</td></tr><tr><td>Net cash used in financing activities</td><td>1</td></tr><tr><td>Repurchase of and payments on debt</td><td>(701,861)</td></tr></table>';
+  const r = rowOf(buildCoverage({ facts: { facts: { 'us-gaap': old } }, sub: subOf('3590'), ticker: 'T', html }), 'buybacks');
+  assert.equal(r.reason, 'NOT_DISCLOSED');
 });
 test('10-K html with no repurchase row turns NOT_TAGGED into NOT_DISCLOSED (PFE case)', () => {
   const old = { ...industrial, PaymentsForRepurchaseOfCommonStock: { units: { USD: [{ ...FY, start: '2024-01-01', end: '2024-12-31', val: 0 }] } } };
