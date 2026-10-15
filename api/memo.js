@@ -4,8 +4,8 @@
 //   POST     /api/memo?stage=assemble       body {ticker, depth, modules, assumptions, sector}                  -> memo object (JSON)
 //   POST     /api/memo?stage=diff           body {memo|snapshot, prior}                                         -> quarterly-update diff (JSON)
 //   GET|POST /api/memo?stage=filing-diff&ticker=  -> YoY 10-K Item 1A + critical-accounting diff (JSON)
-//   POST     /api/memo?format=docx|pdf|xlsx|json|snapshot  body {memo, settings, prior?}                        -> download
-//   GET      /api/memo?ticker=&depth=&format=docx|pdf|xlsx|json|snapshot[&firm=&accent=&template=default|boutique&probs=25/50/25&wacc=&tg=&growth=&peers=&sector=auto|bank|reit|software|generic]  -> one-shot (runs every stage server-side)
+//   POST     /api/memo?format=docx|pdf|xlsx|html|json|snapshot  body {memo, settings, prior?}                        -> download
+//   GET      /api/memo?ticker=&depth=&format=docx|pdf|xlsx|json|snapshot[&firm=&accent=&template=director|default|boutique&probs=25/50/25&wacc=&tg=&growth=&peers=&sector=auto|bank|reit|software|generic]  -> one-shot (runs every stage server-side)
 //   GET      /api/memo?info=providers       -> data-provider registry (EDGAR working; licensed stubs NOT implemented)
 // Nothing is stored. Settings (firm name, logo, labels) arrive with each request and are used only to render that response.
 const { wrap, sendJson, sendFile, q, readBody, ApiError, DISCLAIMER, baseUrl } = require('../lib/http');
@@ -19,7 +19,7 @@ const sector = require('../lib/memo/sector');
 const { generateNarrative } = require('../lib/memo/narrative');
 const { generateStoryProse } = require('../lib/memo/story');
 
-const FORMATS = { docx: ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'docx'], pdf: ['application/pdf', 'pdf'], xlsx: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'xlsx'], json: ['application/json', 'json'], snapshot: ['application/json', 'snapshot.json'] };
+const FORMATS = { html: ['text/html; charset=utf-8', 'html'], docx: ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'docx'], pdf: ['application/pdf', 'pdf'], xlsx: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'xlsx'], json: ['application/json', 'json'], snapshot: ['application/json', 'snapshot.json'] };
 const MAX_BODY = 3.8 * 1024 * 1024;
 
 async function body(req) {
@@ -53,9 +53,9 @@ function assumptionsFromQuery(p) {
   return Object.keys(sc).length ? { scenarios: sc } : undefined;
 }
 
-async function runAllStages(ticker, depth, peers, provider, exclude = '', include = '') {
+async function runAllStages(ticker, depth, peers, provider, exclude = '', include = '', nm = null) {
   let ctx;
-  try { ctx = await makeCtx({ ticker, depth, peers, provider, exclude, include }); } catch (e) { if (e && e.code === 'provider_not_implemented') throw new ApiError(501, e.code, e.message); throw e; }
+  try { ctx = await makeCtx({ ticker, depth, peers, provider, exclude, include, nm }); } catch (e) { if (e && e.code === 'provider_not_implemented') throw new ApiError(501, e.code, e.message); throw e; }
   const modules = {};
   await Promise.all(STAGES.map(async st => { try { modules[st] = await runStage(st, ctx); } catch (e) { modules[st] = { module: st, ok: false, error: e.message }; } }));
   return modules;
@@ -76,6 +76,7 @@ async function render(res, format, memo, settingsIn, prior) {
   const D = require('../lib/memo/docmodel');
   const model = sector.injectDoc(D.build(memo, settings, { prior: prior || null }), memo);
   if (format === 'pdf') { const { renderPdf } = require('../lib/memo/render-pdf'); const r = await renderPdf(model, memo, settings); res.setHeader('X-Page-Count', String(r.pages)); return sendFile(res, Buffer.from(r.bytes), ctype, `${name}.${ext}`); }
+  if (format === 'html') { const { renderHtml } = require('../lib/memo/render-html'); return sendFile(res, Buffer.from(renderHtml(model, memo, settings)), ctype, `${name}.${ext}`); }
   const { renderDocx } = require('../lib/memo/render-docx');
   return sendFile(res, await renderDocx(model, memo, settings), ctype, `${name}.${ext}`);
 }
@@ -92,7 +93,7 @@ module.exports = wrap(async (req, res) => {
     const b = post ? await body(req) : {};
     const ticker = tickerOf(b.ticker || p.ticker), depth = depthOf(b.depth || p.depth);
     let ctx;
-    try { ctx = await makeCtx({ ticker, depth, peers: peersOf(b.peers || p.peers), exclude: peersOf(b.exclude || p.exclude), include: peersOf(b.include || p.include), provider: p.provider }); } catch (e) { if (e && e.code === 'provider_not_implemented') throw new ApiError(501, e.code, e.message); throw e; }
+    try { ctx = await makeCtx({ ticker, depth, peers: peersOf(b.peers || p.peers), exclude: peersOf(b.exclude || p.exclude), include: peersOf(b.include || p.include), nm: b.nm || p.nm || null, provider: p.provider }); } catch (e) { if (e && e.code === 'provider_not_implemented') throw new ApiError(501, e.code, e.message); throw e; }
     let out;
     try { out = await runStage(stage, ctx); } catch (e) { if (e instanceof ApiError) throw e; out = { module: stage, ok: false, error: e.message, counts: { verified: 0, total: 0, notfound: 0 }, numbers: [], checks: [], gaps: [], sources: [] }; }
     return sendJson(res, 200, { ...out, ticker, depth, disclaimer: DISCLAIMER });
@@ -126,7 +127,7 @@ module.exports = wrap(async (req, res) => {
   if (p.ticker) {
     // one-shot: run every stage server-side (use for share links / curl / API clients)
     const ticker = tickerOf(p.ticker), depth = depthOf(p.depth), fmt = (format || 'json').toLowerCase();
-    const modules = await runAllStages(ticker, depth, peersOf(p.peers), p.provider, peersOf(p.exclude), peersOf(p.include));
+    const modules = await runAllStages(ticker, depth, peersOf(p.peers), p.provider, peersOf(p.exclude), peersOf(p.include), p.nm || null);
     await addSector(modules, ticker, sectorOf(p.sector));
     const memo = assemble({ modules, depth, assumptions: assumptionsFromQuery(p), ticker });
     memo.narrative = await generateNarrative(memo);

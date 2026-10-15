@@ -41,3 +41,8 @@ See the MISSING rows and "Program-level gaps" in the traceability file. Next: Ph
 - F7: `lib/memo/release.js` parses the 8-K release (reconciliation, operational growth, guidance vintages, verbatim sentences).
 - Defect found by the browser test: `F.n1` was not a function, so `showResult` threw before the peer editor rendered; fixed to `F.n(x,1)`.
 - Evidence: `npm test` all suites pass; `node test/smoke-browser.js` PASS incl. peer toggle (LLY excluded, median 34.26 -> 34.27).
+
+## Phase 4 (13-section memo, tags) - see docs/audits/phase4.md
+- Director template (default), tagcheck gate, reason-coded not-found, Word/PDF/Excel/HTML outputs validated, NM limits editable, release parser run on 11 more tickers with unit guard and 10-Q cross-check.
+- Evidence: npm test 612/0; node test/smoke-phase4.js PASS (live JNJ).
+- Open: WMT/CVX release row choice; BAC/PLD layouts; peer mix is label-overlap only.

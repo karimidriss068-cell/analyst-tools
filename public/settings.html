@@ -20,8 +20,15 @@
   <p class="note">Appended to the footer/last page after the built-in “Not investment advice” statement, which can’t be removed.</p>
   <textarea id="disc" maxlength="1200" placeholder="e.g. Northwind Research is not a registered investment adviser…"></textarea>
   <label for="depth">Default depth</label><select id="depth"><option value="quick">Quick</option><option value="standard">Standard</option><option value="deep">Deep</option></select>
-  <label for="tmpl">Memo template</label><select id="tmpl"><option value="default">Default (current 13-section)</option><option value="boutique">Boutique (13-section institutional)</option></select>
+  <label for="tmpl">Memo template</label><select id="tmpl"><option value="director">Director review (13 sections, [F]/[E]/[O] tags)</option><option value="default">Classic (12 sections)</option><option value="boutique">Boutique (13-section institutional)</option></select>
   <p class="note" id="tmpl-desc"></p>
+  <h3 style="margin-top:18px">Peer multiples: &ldquo;not meaningful&rdquo; limits</h3>
+  <p class="note">A peer multiple above its limit (or zero or negative) is shown as NM and left out of the median and interquartile range. Defaults: EV/EBITDA 60x, P/E 80x, EV/Revenue 30x. Values must be between 1 and 1000; anything else falls back to the default. Applies the next time you run a memo or press Refresh valuation.</p>
+  <div class="inl" style="flex-wrap:wrap;gap:12px">
+    <label for="nm-ev">EV/EBITDA &gt; <input id="nm-ev" type="number" min="1" max="1000" step="1" style="width:80px"></label>
+    <label for="nm-pe">P/E &gt; <input id="nm-pe" type="number" min="1" max="1000" step="1" style="width:80px"></label>
+    <label for="nm-rev">EV/Revenue &gt; <input id="nm-rev" type="number" min="1" max="1000" step="1" style="width:80px"></label>
+  </div>
 </section></div>
 <section class="card"><h2>Saved peer sets</h2>
   <p class="note">Named peer lists, kept in this browser. Select one on the Memo, Watchlist or Compare pages.</p>
@@ -36,8 +43,8 @@
 <script>
 const $=AT.$,esc=AT.esc;AT.nav('/settings');
 let st=AT.settings.get();
-const TMPL_DESC={default:'Default section order: Thesis, Rec Framework, Business, Financial, Moat, Valuation, Management, Risks, Catalysts, WNTB, Gaps, Sources.',boutique:'Boutique 13-section: 1 Key Takeaways · 2 Company Overview · 3 Products/Services/Tech · 4 Market/Competitive · 5 Strategy/Growth · 6 Acquisition History · 7 Mgmt/Governance · 8 Historical Financial · 9 Operating Performance · 10 Capital Structure · 11 Investment Thesis · 12 Valuation · 13 Recent Developments. Empty sections render as [ANALYST TO COMPLETE] prompts.'};
-function fill(){$('firm').value=st.firm;$('analyst').value=st.analyst;$('accent').value=st.accent;$('accent-t').value=st.accent;$('r-under').value=st.ratings.under;$('r-fair').value=st.ratings.fair;$('r-over').value=st.ratings.over;$('disc').value=st.disclaimer;$('depth').value=st.depth||'standard';$('tmpl').value=st.template||'default';$('tmpl-desc').textContent=TMPL_DESC[st.template||'default']||'';preview()}
+const TMPL_DESC={director:'Director review: 1 Opening story · 2 Business · 3 Growth drivers · 4 Latest quarter · 5 Financial profile · 6 Cash flow & shareholder returns · 7 Peers · 8 Valuation · 9 Moat · 10 Management · 11 Risks · 12 Catalysts & what must happen · 13 Gaps, methodology & sources. Every number carries [F] fact, [E] estimate or [O] opinion.',default:'Default section order: Thesis, Rec Framework, Business, Financial, Moat, Valuation, Management, Risks, Catalysts, WNTB, Gaps, Sources.',boutique:'Boutique 13-section: 1 Key Takeaways · 2 Company Overview · 3 Products/Services/Tech · 4 Market/Competitive · 5 Strategy/Growth · 6 Acquisition History · 7 Mgmt/Governance · 8 Historical Financial · 9 Operating Performance · 10 Capital Structure · 11 Investment Thesis · 12 Valuation · 13 Recent Developments. Empty sections render as [ANALYST TO COMPLETE] prompts.'};
+function fill(){$('firm').value=st.firm;$('analyst').value=st.analyst;$('accent').value=st.accent;$('accent-t').value=st.accent;$('r-under').value=st.ratings.under;$('r-fair').value=st.ratings.fair;$('r-over').value=st.ratings.over;$('disc').value=st.disclaimer;$('depth').value=st.depth||'standard';$('tmpl').value=st.template||'director';const nmv=st.nm||AT.DEFAULT_SETTINGS.nm;$('nm-ev').value=nmv.ev_ebitda;$('nm-pe').value=nmv.pe;$('nm-rev').value=nmv.ev_rev;$('tmpl-desc').textContent=TMPL_DESC[st.template||'director']||'';preview()}
 function preview(){$('prev').style.borderBottomColor=$('accent').value;AT.applyAccent($('accent').value);$('prev-name').textContent=$('firm').value||'Research Memo';$('prev-logo').innerHTML=st.logo?'<img alt="logo" src="'+st.logo+'">':''}
 $('accent').oninput=()=>{$('accent-t').value=$('accent').value;preview()};$('accent-t').oninput=()=>{if(/^#[0-9a-f]{6}$/i.test($('accent-t').value)){$('accent').value=$('accent-t').value;preview()}};$('firm').oninput=preview;$('tmpl').oninput=()=>{$('tmpl-desc').textContent=TMPL_DESC[$('tmpl').value]||''};
 // logo: resize to <=360x120 PNG, verify <=200KB
@@ -47,7 +54,7 @@ $('logo').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(!/^image\
   if(out.length*0.75>200*1024){$('logomsg').innerHTML='<span class="err">Still over 200 KB after resizing; use a simpler image.</span>';return}
   st.logo=out;$('logomsg').textContent='Logo ready ('+c.width+'×'+c.height+', '+Math.round(out.length*0.75/1024)+' KB). Click Save.';preview()}catch(err){$('logomsg').innerHTML='<span class="err">Could not read that image.</span>'}};
 $('logo-clear').onclick=()=>{st.logo='';preview();$('logomsg').textContent='Logo removed (click Save).'};
-function collect(){return {...st,firm:$('firm').value.trim(),analyst:$('analyst').value.trim(),accent:/^#[0-9a-f]{6}$/i.test($('accent-t').value)?$('accent-t').value:AT.DEFAULT_SETTINGS.accent,ratings:{under:$('r-under').value.trim()||'Undervalued',fair:$('r-fair').value.trim()||'Fairly valued',over:$('r-over').value.trim()||'Overvalued'},disclaimer:$('disc').value.trim(),depth:$('depth').value,template:$('tmpl').value}}
+function collect(){return {...st,firm:$('firm').value.trim(),analyst:$('analyst').value.trim(),accent:/^#[0-9a-f]{6}$/i.test($('accent-t').value)?$('accent-t').value:AT.DEFAULT_SETTINGS.accent,ratings:{under:$('r-under').value.trim()||'Undervalued',fair:$('r-fair').value.trim()||'Fairly valued',over:$('r-over').value.trim()||'Overvalued'},disclaimer:$('disc').value.trim(),depth:$('depth').value,template:$('tmpl').value,nm:{ev_ebitda:+$('nm-ev').value||60,pe:+$('nm-pe').value||80,ev_rev:+$('nm-rev').value||30}}}
 $('save').onclick=()=>{st=collect();const ok=AT.settings.set(st);$('msg').innerHTML=ok?'<span class="ok">Saved in this browser.</span>':'<span class="err">Could not save (storage full or blocked).</span>';AT.nav&&document.getElementById('nav').remove();document.querySelector('footer').remove();AT.nav('/settings')};
 $('reset').onclick=()=>{AT.settings.clear();st=AT.settings.get();fill();$('msg').textContent='Reset.'};
 $('exp').onclick=()=>AT.downloadText(JSON.stringify(collect(),null,1),'analyst-tools-settings.json','application/json');

@@ -75,6 +75,10 @@
     </div>
     <div class="note" id="dlmsg"></div>
   </div>
+  <details class="disc" id="preview-box"><summary><b>Preview the 13-section memo</b> <span class="note">same content as the Word / PDF file; every number is tagged [F] fact · [E] estimate · [O] opinion</span></summary>
+    <p class="note" id="preview-msg">Opens the memo in this page. It is built by the server from the figures above; nothing is re-fetched.</p>
+    <iframe id="preview-frame" title="Memo preview" sandbox="allow-popups allow-popups-to-escape-sandbox" style="width:100%;height:78vh;border:1px solid var(--line,#ddd);background:#fff"></iframe>
+  </details>
   <h3>Valuation range</h3><p class="field-help">Bars show low–high value estimates. The red line is the current share price. <b>DCF</b> = discounted cash flow model using your assumptions.</p><div id="ff"></div>
   <div id="peer-editor" class="hide"></div>
   <div id="reverse-panel" class="hide"></div>
@@ -231,8 +235,8 @@ function showResult(){
    (m.gaps.length?'<details><summary>'+m.gaps.length+' open questions / data gaps</summary><ul>'+m.gaps.map(g=>'<li><b>'+esc(g.section)+':</b> '+esc(g.text)+'</li>').join('')+'</ul></details>':'')+
    (m.failed_modules&&m.failed_modules.length?'<p class="err">Modules that failed: '+esc(m.failed_modules.join(', '))+'</p>':'');
   if(m.model.available){setAssumptionInputs(m.model.assumptions);$('apply').disabled=false;$('atab').parentNode.style.opacity=1}else{$('amsg').textContent='DCF not available for this company: '+m.model.reason;$('apply').disabled=true}
-  const tmplKey=(AT.settings.get().template==='boutique'?'boutique':'default');
-  $('tmpl-note').innerHTML='Document template: <b>'+(tmplKey==='boutique'?'Boutique (13-section institutional)':'Default')+'</b> · change in <a href="/settings">Settings</a>. Applied to Word/PDF section order on download.';
+  const tmplKey=(['boutique','default'].includes(AT.settings.get().template)?AT.settings.get().template:'director');
+  $('tmpl-note').innerHTML='Document template: <b>'+(tmplKey==='boutique'?'Boutique (13-section institutional)':tmplKey==='default'?'Classic (12 sections)':'Director review (13 sections, [F]/[E]/[O] tags)')+'</b> · change in <a href="/settings">Settings</a>. Applied to Word/PDF section order on download.';
   $('share').value=shareUrl();renderNotes();if(S.prior)doDiff();
   showReversePanel();showPeerEditor();
 }
@@ -391,7 +395,7 @@ async function refreshValuation(){
     const rowsT=Array.from(document.querySelectorAll('#peer-toggle tr[data-tk]'));
     const exclude=rowsT.filter(r=>!r.querySelector('.peer-use').checked).map(r=>r.dataset.tk).join(',');
     const include=rowsT.filter(r=>r.querySelector('.peer-use').checked&&r.dataset.was==='0').map(r=>r.dataset.tk).join(',');
-    const res=await AT.api('/api/memo?stage=valuation',{method:'POST',body:{ticker:S.ticker,depth:S.depth,peers,exclude,include}});
+    const res=await AT.api('/api/memo?stage=valuation',{method:'POST',body:{ticker:S.ticker,depth:S.depth,peers,exclude,include,nm:AT.nmParam()}});
     S.modules.valuation=res;S.peers=peers;$('peers').value=peerTickers.join(', ');
     if(peerTickers.length){AT.peerSets.save(S.ticker+' peers',peerTickers);loadSets()}
     const a=readAssumptionsIfSet();
@@ -405,7 +409,7 @@ function football(f){const it=f.items.filter(i=>i.low!=null&&i.high!=null&&isFin
  it.forEach((i,k)=>{const y=14+k*30;s+='<text x="'+(L-8)+'" y="'+(y+14)+'" font-size="11" font-family="Inter,system-ui,sans-serif" text-anchor="end" fill="#07140f">'+esc(i.label.replace(' (peer IQR)','').replace(' (closes)',''))+'</text><rect x="'+sx(i.low)+'" y="'+y+'" width="'+Math.max(2,sx(i.high)-sx(i.low))+'" height="18" rx="1" fill="'+(i.kind==='dcf'?'#123524':i.kind==='market'?'#95a89d':'#b08d57')+'"/><text x="'+(sx(i.low))+'" y="'+(y+30-2)+'" font-size="9" fill="#566057">$'+i.low.toFixed(0)+'</text><text x="'+sx(i.high)+'" y="'+(y+28)+'" font-size="9" text-anchor="end" fill="#566057">$'+i.high.toFixed(0)+(i.high>hi?'+':'')+'</text>';if(i.mid!=null&&i.mid>=i.low&&i.mid<=i.high)s+='<line x1="'+sx(i.mid)+'" x2="'+sx(i.mid)+'" y1="'+y+'" y2="'+(y+18)+'" stroke="#f7f5ee" stroke-width="2"/>'});
  if(f.price)s+='<line x1="'+sx(f.price)+'" x2="'+sx(f.price)+'" y1="6" y2="'+(H-10)+'" stroke="#9b2226" stroke-dasharray="4 3"/><text x="'+sx(f.price)+'" y="'+(H-1)+'" font-size="10" text-anchor="middle" fill="#9b2226">price $'+f.price.toFixed(2)+'</text>';
  return s+'</svg><p class="note">Bars: low–high (white tick = base/median). DCF bars use PLACEHOLDER assumptions; multiples ranges use the peer set shown in the memo.</p>'}
-function shareUrl(){const p=new URLSearchParams({ticker:S.ticker,depth:S.depth});if(S.peers)p.set('peers',S.peers);if($('sector').value!=='auto')p.set('sector',$('sector').value);const tmpl=AT.settings.get().template;if(tmpl==='boutique')p.set('template','boutique');const m=S.memo;
+function shareUrl(){const p=new URLSearchParams({ticker:S.ticker,depth:S.depth});if(S.peers)p.set('peers',S.peers);if($('sector').value!=='auto')p.set('sector',$('sector').value);const tmpl=AT.settings.get().template;if(tmpl==='boutique'||tmpl==='default')p.set('template',tmpl);const m=S.memo;
  if(m&&m.model.available){const A=m.model.assumptions.scenarios,D=m.model.defaults.scenarios;const ch=['bear','base','bull'].some(k=>['growth','wacc','tg','prob','marginDelta'].some(f=>Math.abs((A[k][f]||0)-(D[k][f]||0))>1e-9));
   if(ch){p.set('probs',['bear','base','bull'].map(k=>Math.round(A[k].prob*1000)/10).join('/'));p.set('wacc',Math.round(A.base.wacc*1000)/10);p.set('tg',Math.round(A.base.tg*1000)/10);p.set('growth',Math.round(A.base.growth*1000)/10)}}
  if($('sh-firm').checked){const s=AT.settings.get();if(s.firm)p.set('firm',s.firm);if(s.accent)p.set('accent',s.accent)}
@@ -414,12 +418,22 @@ $('sh-firm').onchange=()=>{if(S.memo)$('share').value=shareUrl()};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('share').value);$('copy').textContent='Copied'}catch(e){$('share').select();document.execCommand('copy')}setTimeout(()=>$('copy').textContent='Copy',1500)};
 
 // downloads
-function reqSettings(){const s=AT.settings.forRequest();if(!s.firm&&P.firm)s.firm=P.firm;if((!AT.settings.get().accent||AT.settings.get().accent===AT.DEFAULT_SETTINGS.accent)&&P.accent)s.accent=P.accent;if(P.template==='boutique'||P.template==='default')s.template=P.template;return s}
+function reqSettings(){const s=AT.settings.forRequest();if(!s.firm&&P.firm)s.firm=P.firm;if((!AT.settings.get().accent||AT.settings.get().accent===AT.DEFAULT_SETTINGS.accent)&&P.accent)s.accent=P.accent;if(P.template==='boutique'||P.template==='default'||P.template==='director')s.template=P.template;return s}
 async function dl(fmt,btn){const old=btn.textContent;btn.disabled=true;btn.textContent='Rendering…';$('dlmsg').textContent='';try{const r=await AT.render(fmt,S.memo,{prior:S.prior,settings:reqSettings()});AT.save(r.blob,r.name)}catch(e){$('dlmsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}btn.disabled=false;btn.textContent=old}
 $('dl-docx').onclick=e=>dl('docx',e.target);$('dl-pdf').onclick=e=>dl('pdf',e.target);$('dl-xlsx').onclick=e=>dl('xlsx',e.target);$('dl-snap').onclick=e=>dl('snapshot',e.target);
 $('dl-zip').onclick=async e=>{const b=e.target;b.disabled=true;b.textContent='Building zip…';$('dlmsg').textContent='';try{const files=[];for(const f of ['docx','pdf','xlsx','snapshot','json']){const r=await AT.render(f,S.memo,{prior:S.prior,settings:reqSettings()});files.push({name:r.name,data:r.blob})}
  const n=AT.notes.get(S.ticker);if(n.length)files.push({name:S.ticker+'_reviewer_notes.md',data:notesMd()});files.push({name:'README.txt',data:'Analyst Tools memo bundle for '+S.ticker+' ('+S.memo.as_of+').\n.docx/.pdf = memo, .xlsx = interactive model (edit blue cells on Inputs), .snapshot.json = upload it next quarter on /memo or /watchlist to see what changed, _memo_*.json = full machine-readable memo.\nNot investment advice. Rule-based/templated; opinion sections are analyst-to-complete.\n'});
  AT.save(await AT.zip(files),S.ticker+'_'+S.memo.as_of+'_memo_bundle.zip')}catch(err){$('dlmsg').innerHTML='<span class="err">'+esc(err.message)+'</span>'}b.disabled=false;b.textContent='All files (.zip)'};
+
+// memo preview (13 sections, tagged): rendered on the server from the same document model as Word / PDF
+let previewKey=null;
+$('preview-box').addEventListener('toggle',async()=>{
+  const box=$('preview-box');if(!box.open||!S.memo)return;
+  const key=S.memo.generated_at+'|'+JSON.stringify(reqSettings().template||'');if(previewKey===key)return;
+  $('preview-msg').textContent='Building the preview\u2026';
+  try{const r=await AT.render('html',S.memo,{prior:S.prior,settings:reqSettings()});$('preview-frame').srcdoc=await r.blob.text();previewKey=key;$('preview-msg').textContent=''}
+  catch(e){$('preview-msg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}
+});
 
 // quarterly diff
 $('prior').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await AT.readFileText(f));S.prior=j.snapshot||j;if(S.memo)doDiff()}catch(err){$('diff').innerHTML='<p class="err">Not valid JSON: '+esc(err.message)+'</p>'}};

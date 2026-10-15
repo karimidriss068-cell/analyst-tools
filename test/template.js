@@ -21,6 +21,13 @@ test('default template exists and is not boutique', () => {
   assert.equal(TEMPLATES.default.boutique, false);
 });
 
+test('director template has exactly 13 sections numbered 1-13', () => {
+  const d = TEMPLATES.director;
+  assert.ok(d && d.director === true);
+  const nums = Object.values(d.sections).map(x => x.num).sort((a, b) => a - b);
+  assert.deepStrictEqual(nums, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
+});
+
 test('boutique template exists and is boutique', () => {
   assert.ok(TEMPLATES.boutique);
   assert.equal(TEMPLATES.boutique.boutique, true);
@@ -108,19 +115,19 @@ test('sanitizeSettings passes through "boutique"', () => {
   assert.equal(s.template, 'boutique');
 });
 
-test('sanitizeSettings defaults to "default" when missing', () => {
+test('sanitizeSettings defaults to "director" when missing', () => {
   const s = sanitizeSettings({});
-  assert.equal(s.template, 'default');
+  assert.equal(s.template, 'director');
 });
 
 test('sanitizeSettings rejects unknown template values', () => {
   const s = sanitizeSettings({ template: 'custom' });
-  assert.equal(s.template, 'default');
+  assert.equal(s.template, 'director');
 });
 
 test('sanitizeSettings rejects injection attempt', () => {
   const s = sanitizeSettings({ template: '<script>alert(1)</script>' });
-  assert.equal(s.template, 'default');
+  assert.equal(s.template, 'director');
 });
 
 // ---------------------------------------------------------------------------
@@ -298,10 +305,10 @@ test('boutique appendices keep risks/gaps as H2 (not renumbered body)', () => {
   assert.ok(h2.some(t => /Appendix B.*Gaps|Open Questions/i.test(t)));
 });
 
-test('unknown template settings fall back to default section order', () => {
+test('unknown template settings fall back to the director layout', () => {
   const r = build(fixtureMemo(), sanitizeSettings({ template: 'nope' }));
   const h1 = sectionH1s(r.blocks);
-  assert.ok(h1[0].startsWith('2. Thesis'));
+  assert.ok(h1[0].startsWith('1. Opening story'));
 });
 
 // ---------------------------------------------------------------------------

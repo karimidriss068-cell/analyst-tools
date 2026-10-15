@@ -20,13 +20,15 @@
   const jset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
 
   /* ---------- settings (firm branding) ---------- */
-  AT.DEFAULT_SETTINGS = { firm: '', analyst: '', accent: '#b08d57', logo: '', ratings: { under: 'Undervalued', fair: 'Fairly valued', over: 'Overvalued' }, disclaimer: '', depth: 'standard', template: 'default' };
+  AT.DEFAULT_SETTINGS = { firm: '', analyst: '', accent: '#b08d57', logo: '', ratings: { under: 'Undervalued', fair: 'Fairly valued', over: 'Overvalued' }, disclaimer: '', depth: 'standard', template: 'director', nm: { ev_ebitda: 60, pe: 80, ev_rev: 30 } };
+  // user-editable "not meaningful" limits for peer multiples (Settings); sent to the server as EV/EBITDA,P/E,EV/Revenue
+  AT.nmParam = () => { const n = AT.settings.get().nm || {}; const d = AT.DEFAULT_SETTINGS.nm; const v = (x, k) => (isFinite(Number(x)) && Number(x) >= 1 && Number(x) <= 1000 ? Number(x) : d[k]); return [v(n.ev_ebitda, 'ev_ebitda'), v(n.pe, 'pe'), v(n.ev_rev, 'ev_rev')].join(','); };
   AT.settings = {
     get() { const s = jget(LS.settings, {}); const o = { ...AT.DEFAULT_SETTINGS, ...s, ratings: { ...AT.DEFAULT_SETTINGS.ratings, ...(s.ratings || {}) } }; if (!/^#[0-9a-f]{6}$/i.test(o.accent) || o.accent.toLowerCase() === '#1f3a5f') o.accent = AT.DEFAULT_SETTINGS.accent; /* #1f3a5f was the pre-redesign default */ return o; },
     set(s) { return jset(LS.settings, s); },
     clear() { localStorage.removeItem(LS.settings); },
     // what is actually sent to the server with a render request (logo is a data URL, <=200 KB, sent per request, never stored)
-    forRequest(withLogo = true) { const s = AT.settings.get(); const o = { firm: s.firm, analyst: s.analyst, accent: s.accent, ratings: s.ratings, disclaimer: s.disclaimer, template: s.template === 'boutique' ? 'boutique' : 'default' }; if (withLogo && s.logo) o.logo = s.logo; return o; },
+    forRequest(withLogo = true) { const s = AT.settings.get(); const o = { firm: s.firm, analyst: s.analyst, accent: s.accent, ratings: s.ratings, disclaimer: s.disclaimer, template: ['default', 'boutique'].includes(s.template) ? s.template : 'director' }; if (withLogo && s.logo) o.logo = s.logo; return o; },
   };
   AT.peerSets = {
     get() { return jget(LS.peers, {}); },
@@ -127,7 +129,7 @@
       onStage && onStage(key, 'run');
       const t0 = Date.now(); let res = null, lastErr = null;
       for (let attempt = 0; attempt < 2 && !res; attempt++) {
-        try { res = await AT.api('/api/memo?stage=' + key, { method: 'POST', body: { ticker, depth, peers: peers || '' } }); } catch (e) { lastErr = e; if (e.status && e.status < 500 && e.status !== 429) break; }
+        try { res = await AT.api('/api/memo?stage=' + key, { method: 'POST', body: { ticker, depth, peers: peers || '', nm: AT.nmParam() } }); } catch (e) { lastErr = e; if (e.status && e.status < 500 && e.status !== 429) break; }
       }
       if (!res) { modules[key] = { module: key, ok: false, error: lastErr ? lastErr.message : 'failed' }; onStage && onStage(key, 'bad', { error: lastErr && lastErr.message, ms: Date.now() - t0 }); if (key === 'filings' && lastErr && lastErr.status === 404) throw lastErr; if (key === 'filings' && lastErr && lastErr.status === 400) throw lastErr; continue; }
       modules[key] = res; v += res.counts.verified; t += res.counts.total;
@@ -139,7 +141,7 @@
   AT.assemble = async function ({ ticker, depth, modules, assumptions, sector }) { const j = await AT.api('/api/memo?stage=assemble', { method: 'POST', body: { ticker, depth, modules, assumptions, sector: sector || 'auto' } }); return j.memo; };
 
   /* ---------- downloads ---------- */
-  const EXT = { docx: 'docx', pdf: 'pdf', xlsx: 'xlsx', json: 'json', snapshot: 'snapshot.json' };
+  const EXT = { docx: 'docx', pdf: 'pdf', xlsx: 'xlsx', json: 'json', snapshot: 'snapshot.json', html: 'html' };
   AT.render = async function (format, memo, { prior, settings } = {}) {
     const r = await AT.api('/api/memo?format=' + format, { method: 'POST', body: { memo, settings: settings || AT.settings.forRequest(), prior: prior || undefined }, raw: true, timeout: 70000 });
     if (!r.ok) { const j = await r.json().catch(() => null); throw new Error((j && j.error && j.error.message) || 'Render failed (HTTP ' + r.status + ')'); }
