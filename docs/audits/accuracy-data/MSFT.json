@@ -1,0 +1,129 @@
+{
+  "ticker": "MSFT",
+  "filing": {
+    "form": "10-K",
+    "accession": "0001193125-26-323660",
+    "period": "2026-06-30",
+    "filed": "2026-07-29",
+    "file": "10-k-0001193125-26-323660.htm",
+    "sha256": "a5ea7f35bff90cad0d9cab72c7848e7f294af801d928abccb2e9bef669a59fb7"
+  },
+  "tool_period_end": "2026-06-30",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 331839000000,
+      "filing_row": "Total revenue",
+      "where": "Item 8, income statement (table #24), row \"Total revenue\"",
+      "status": "MATCH",
+      "filing_value": 331839000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 155237000000,
+      "filing_row": "Operating income",
+      "where": "Item 8, income statement (table #24), row \"Operating income\"",
+      "status": "MATCH",
+      "filing_value": 155237000000,
+      "delta": 0
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 133749000000,
+      "filing_row": "Net income",
+      "where": "Item 8, income statement (table #24), row \"Net income\"",
+      "status": "MATCH",
+      "filing_value": 133749000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 17.95,
+      "filing_row": "Diluted",
+      "where": "Item 8, income statement (table #24), row label",
+      "status": "MATCH",
+      "filing_value": 17.95,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 182935000000,
+      "filing_row": "Net cash from operations",
+      "where": "Item 8, cashflow statement (table #27), row \"Net cash from operations\"",
+      "status": "MATCH",
+      "filing_value": 182935000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": 115948000000,
+      "filing_row": "Additions to property and equipment",
+      "where": "Item 8, cashflow statement (table #27), row \"Additions to property and equipment\"",
+      "status": "MATCH",
+      "filing_value": -115948000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 3.64,
+      "filing_row": "Cash dividends declared per common share",
+      "where": "Item 8, table #28 (table row)",
+      "status": "MATCH",
+      "filing_value": 3.64,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 40294000000,
+      "filing_row": "Current portion of long-term debt = 9227 + Long-term debt = 31067",
+      "where": "Item 8, balance sheet (table #26), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 40294000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 24,
+      "heading": null,
+      "years": [
+        2026,
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 25
+    },
+    "balance": {
+      "table_index": 26,
+      "heading": null,
+      "years": [
+        2026,
+        2025
+      ],
+      "scale": 1000000,
+      "rows": 41
+    },
+    "cashflow": {
+      "table_index": 27,
+      "heading": null,
+      "years": [
+        2026,
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 41
+    }
+  },
+  "notes": []
+}

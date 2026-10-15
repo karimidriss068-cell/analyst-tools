@@ -37,8 +37,9 @@ test('item tagged only in older years -> NOT_TAGGED with the last period named',
 });
 test('a newer periodic report on EDGAR than the facts -> DATA_LAG', () => {
   const sub = subOf('3590'); sub.filings.recent.form.unshift('10-Q'); sub.filings.recent.reportDate.unshift('2026-06-30'); sub.filings.recent.filingDate.unshift('2026-07-30'); sub.filings.recent.accessionNumber.unshift('q'); sub.filings.recent.primaryDocument.unshift('q.htm'); sub.filings.recent.items.unshift('');
-  const r = rowOf(buildCoverage({ facts: { facts: { 'us-gaap': industrial } }, sub, ticker: 'T' }), 'rd');
-  assert.equal(r.reason, 'DATA_LAG');
+  const c = buildCoverage({ facts: { facts: { 'us-gaap': industrial } }, sub, ticker: 'T' });
+  assert.equal(rowOf(c, 'ltm.operatingIncome').reason, 'DATA_LAG');     // LTM rows can be explained by a newer 10-Q
+  assert.equal(rowOf(c, 'rd').reason, 'NOT_DISCLOSED');                // a complete fiscal year cannot be missing because of a newer 10-Q
 });
 test('10-K html with no repurchase row turns NOT_TAGGED into NOT_DISCLOSED (PFE case)', () => {
   const old = { ...industrial, PaymentsForRepurchaseOfCommonStock: { units: { USD: [{ ...FY, start: '2024-01-01', end: '2024-12-31', val: 0 }] } } };

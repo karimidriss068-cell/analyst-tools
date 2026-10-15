@@ -1,0 +1,297 @@
+{
+  "ticker": "MSFT",
+  "name": "MICROSOFT CORP",
+  "sic": "7372",
+  "financial": false,
+  "fy_end": "2026-06-30",
+  "ltm_end": "2026-06-30",
+  "newest_period_on_edgar": "2026-06-30",
+  "rows": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "period": "FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 331839000000,
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "accn": "0001193125-26-323660",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "key": "grossProfit",
+      "label": "Gross profit",
+      "period": "FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 225465000000,
+      "tag": "GrossProfit",
+      "accn": "0001193125-26-323660",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "period": "FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 155237000000,
+      "tag": "OperatingIncomeLoss",
+      "accn": "0001193125-26-323660",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "key": "da",
+      "label": "Depreciation & amortization",
+      "period": "FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 34300000000,
+      "tag": "Depreciation",
+      "accn": "0001193125-26-323660",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "key": "ebitda",
+      "label": "EBITDA",
+      "period": "FY ended 2026-06-30",
+      "state": "DERIVED",
+      "value": 189537000000,
+      "formula": "operating income + depreciation & amortization",
+      "components": [
+        "OperatingIncomeLoss",
+        "Depreciation"
+      ],
+      "accn": "0001193125-26-323660"
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "period": "FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 133749000000,
+      "tag": "NetIncomeLoss",
+      "accn": "0001193125-26-323660",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "period": "FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 17.95,
+      "tag": "EarningsPerShareDiluted",
+      "accn": "0001193125-26-323660",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "period": "FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 182935000000,
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accn": "0001193125-26-323660",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "period": "FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 115948000000,
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+      "accn": "0001193125-26-323660",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "key": "fcf",
+      "label": "Free cash flow",
+      "period": "FY ended 2026-06-30",
+      "state": "DERIVED",
+      "value": 66987000000,
+      "formula": "operating cash flow - capital expenditure",
+      "components": [
+        "NetCashProvidedByUsedInOperatingActivities",
+        "PaymentsToAcquirePropertyPlantAndEquipment"
+      ],
+      "accn": "0001193125-26-323660"
+    },
+    {
+      "key": "rd",
+      "label": "R&D expense",
+      "period": "FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 35562000000,
+      "tag": "ResearchAndDevelopmentExpense",
+      "accn": "0001193125-26-323660",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "key": "sbc",
+      "label": "Share-based compensation",
+      "period": "FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 12405000000,
+      "tag": "ShareBasedCompensation",
+      "accn": "0001193125-26-323660",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "key": "dividends",
+      "label": "Dividends paid (cash flow)",
+      "period": "FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 26445000000,
+      "tag": "PaymentsOfDividendsCommonStock",
+      "accn": "0001193125-26-323660",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "period": "FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 3.64,
+      "tag": "CommonStockDividendsPerShareDeclared",
+      "accn": "0001193125-26-323660",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "key": "buybacks",
+      "label": "Share repurchases",
+      "period": "FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 22271000000,
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accn": "0001193125-26-323660",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "period": "FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 40294000000,
+      "tag": "LongTermDebtCurrent+LongTermDebtNoncurrent",
+      "accn": "0001193125-26-323660",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "key": "cash",
+      "label": "Cash & short-term investments",
+      "period": "FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 76843000000,
+      "tag": "CashCashEquivalentsAndShortTermInvestments",
+      "accn": "0001193125-26-323660",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "key": "assets",
+      "label": "Total assets",
+      "period": "FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 758376000000,
+      "tag": "Assets",
+      "accn": "0001193125-26-323660",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "key": "equity",
+      "label": "Shareholders' equity",
+      "period": "FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 442387000000,
+      "tag": "StockholdersEquity",
+      "accn": "0001193125-26-323660",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "key": "dilShares",
+      "label": "Diluted shares (weighted)",
+      "period": "FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 7453000000,
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "accn": "0001193125-26-323660",
+      "form": "10-K",
+      "filed": "2026-07-29"
+    },
+    {
+      "key": "ltm.revenue",
+      "label": "Revenue (LTM)",
+      "period": "Latest fiscal year (10-K), FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 331839000000,
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "formula": null,
+      "accn": "0001193125-26-323660",
+      "ltm": false
+    },
+    {
+      "key": "ltm.operatingIncome",
+      "label": "Operating income (LTM)",
+      "period": "Latest fiscal year (10-K), FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 155237000000,
+      "tag": "OperatingIncomeLoss",
+      "formula": null,
+      "accn": "0001193125-26-323660",
+      "ltm": false
+    },
+    {
+      "key": "ltm.netIncome",
+      "label": "Net income (LTM)",
+      "period": "Latest fiscal year (10-K), FY ended 2026-06-30",
+      "state": "FOUND",
+      "value": 133749000000,
+      "tag": "NetIncomeLoss",
+      "formula": null,
+      "accn": "0001193125-26-323660",
+      "ltm": false
+    },
+    {
+      "key": "ltm.fcf",
+      "label": "Free cash flow (LTM)",
+      "period": "Latest fiscal year (10-K), FY ended 2026-06-30",
+      "state": "DERIVED",
+      "value": 66987000000,
+      "tag": "OCF - capex",
+      "formula": "OCF - capex",
+      "accn": "0001193125-26-323660",
+      "ltm": false
+    },
+    {
+      "key": "ltm.ebitda",
+      "label": "EBITDA (LTM)",
+      "period": "Latest fiscal year (10-K), FY ended 2026-06-30",
+      "state": "DERIVED",
+      "value": 189537000000,
+      "tag": "OperatingIncomeLoss + D&A",
+      "formula": "operating income + D&A",
+      "accn": "0001193125-26-323660",
+      "ltm": false
+    }
+  ],
+  "counts": {
+    "FOUND": 21,
+    "DERIVED": 4,
+    "NOT_AVAILABLE": 0
+  },
+  "by_reason": {},
+  "silent_gaps": 0
+}

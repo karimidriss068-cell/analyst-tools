@@ -74,8 +74,8 @@
       "key": "dps",
       "label": "Dividends per share",
       "tool": 6.65,
-      "filing_row": "MD&A text: \"Dividends Cash dividends declared per common share totaled $ 6.65 in 2025\"",
-      "where": "Item 8, MD&A text (prose)",
+      "filing_row": "MD&A/notes text: \"Dividends Cash dividends declared per common share totaled $6.65 in 2025\"",
+      "where": "Item 8, MD&A text (prose (newest-first list))",
       "status": "MATCH",
       "filing_value": 6.65,
       "delta": 0

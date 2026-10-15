@@ -22,6 +22,12 @@ test('dividends per share from MD&A prose', () => {
   const r = S.readDividendPerShare([], 'Cash dividends declared per common share totaled $ 6.65 in 2025, $ 6.29 in 2024', 2025); assert.equal(r.value, 6.65);
   assert.equal(S.readDividendPerShare([], 'Cash dividends declared per common share totaled $ 6.65 in 2025', 2024), null);
 });
+test('dividends per share from a newest-first amount list (KO label, PEP prose)', () => {
+  const ko = S.readDividendPerShare([{ index: 27, rows: [['Dividends (per share - $ 2.04 , $ 1.94 and $ 1.84 in 2025, 2024 and 2023, respectively)', '(8,779)', '(8,359)']] }], '', 2025);
+  assert.equal(ko.value, 2.04);
+  const pep = S.readDividendPerShare([], '(a) Cash dividends declared per common share were $ 5.6225 , $ 5.3300 and $ 4.9450 for 2025, 2024 and 2023, respectively.', 2025);
+  assert.equal(pep.value, 5.6225);
+});
 test('diluted EPS under a header section (PFE style)', () => {
   const stmt = { table: { rows: [['Revenues'], ['Total revenues', '62,579', '63,627'], ['Earnings per common share--diluted :'], ['Net income attributable to Pfizer Inc. common shareholders', '1.36', '1.41'], ['Weighted-average shares--diluted', '5,713', '5,700']] }, years: [2025, 2024] };
   assert.equal(S.readDilutedEps(stmt).value, 1.36);

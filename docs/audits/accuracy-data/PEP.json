@@ -1,0 +1,129 @@
+{
+  "ticker": "PEP",
+  "filing": {
+    "form": "10-K",
+    "accession": "0000077476-26-000007",
+    "period": "2025-12-27",
+    "filed": "2026-02-03",
+    "file": "10-k-0000077476-26-000007.htm",
+    "sha256": "acac50cb43bbb86a62fd5bd01ac9fb233c7400087f1f4423c9f2876590d15da2"
+  },
+  "tool_period_end": "2025-12-27",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 93925000000,
+      "filing_row": "Net Revenue",
+      "where": "Item 8, Consolidated Statement of Income PepsiCo, Inc (table #26), row \"Net Revenue\"",
+      "status": "MATCH",
+      "filing_value": 93925000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 11498000000,
+      "filing_row": "Operating Profit",
+      "where": "Item 8, Consolidated Statement of Income PepsiCo, Inc (table #26), row \"Operating Profit\"",
+      "status": "MATCH",
+      "filing_value": 11498000000,
+      "delta": 0
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 8240000000,
+      "filing_row": "Net Income Attributable to PepsiCo",
+      "where": "Item 8, Consolidated Statement of Income PepsiCo, Inc (table #26), row \"Net Income Attributable to PepsiCo\"",
+      "status": "MATCH",
+      "filing_value": 8240000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 6,
+      "filing_row": "Diluted",
+      "where": "Item 8, Consolidated Statement of Income PepsiCo, Inc (table #26), row label",
+      "status": "MATCH",
+      "filing_value": 6,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 12087000000,
+      "filing_row": "Net Cash Provided by Operating Activities",
+      "where": "Item 8, Consolidated Statement of Cash Flows PepsiCo, Inc (table #30), row \"Net Cash Provided by Operating Activities\"",
+      "status": "MATCH",
+      "filing_value": 12087000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": 4415000000,
+      "filing_row": "Capital spending",
+      "where": "Item 8, Consolidated Statement of Cash Flows PepsiCo, Inc (table #30), row \"Capital spending\"",
+      "status": "MATCH",
+      "filing_value": -4415000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 5.6225,
+      "filing_row": "MD&A/notes text: \"dividends declared per common share were $5.6225 , $5.3300 and $4.9450 for 2025\"",
+      "where": "Item 8, MD&A text (prose (newest-first list))",
+      "status": "MATCH",
+      "filing_value": 5.6225,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 49182000000,
+      "filing_row": "Short-term debt obligations = 6861 + Long-Term Debt Obligations = 42321",
+      "where": "Item 8, Consolidated Balance Sheet PepsiCo, Inc (table #34), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 49182000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 26,
+      "heading": "Consolidated Statement of Income PepsiCo, Inc",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 20
+    },
+    "balance": {
+      "table_index": 34,
+      "heading": "Consolidated Balance Sheet PepsiCo, Inc",
+      "years": [
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 41
+    },
+    "cashflow": {
+      "table_index": 30,
+      "heading": "Consolidated Statement of Cash Flows PepsiCo, Inc",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 37
+    }
+  },
+  "notes": []
+}

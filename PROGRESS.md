@@ -13,7 +13,8 @@
   - Loose ends closed: re-downloaded refresh files = submissions.json + companyfacts.json (data.sec.gov sends no ETag/Last-Modified; now reused <=24h when no new filing); `--watchlist --limit 5` tested live (and a comment-parsing bug fixed); contrast: 12 findings -> 1 real (hero links, fixed) + 11 checker false positives (checker improved, now 0).
   - Tooling: `npm run coverage -- T` (FOUND/DERIVED/NOT AVAILABLE + reason code), `npm run verify -- T` (8 figures vs the 10-K's own statement tables), `docs/audits/accuracy.md`, `docs/audits/coverage/SUMMARY.md`.
   - Batch 1 JNJ PFE MRK LLY ABBV: DONE, 8/8 verified each (see accuracy.md). Bugs found by verification and fixed: total debt double counting / missing other current debt; derived operating income double counting interest when the issuer's "other" line already contains it (face-of-statement derivation); LLY capex tag; derived gross profit.
-  - Batch 2 KO PEP AAPL MSFT NVDA: next.
+  - Batch 2 KO PEP AAPL MSFT NVDA: DONE, 8/8 verified each. Found+fixed: KO loans & notes payable tag (NotesAndLoansPayable = commercial paper + other ST borrowings); independent-reader fixes (split PEP cash-flow statement, MD&A summary tables outranking statements, MSFT "net cash from operations", duplicate "Term debt" rows, DPS in label/prose lists). Coverage: KO R&D NOT_DISCLOSED (10-K states no amount).
+  - Batch 3 AMZN JPM BAC XOM CVX: next (banks need a sector-specific figure set).
 
 ## Decisions
 - Statuses in the memo register: VERIFIED / SOURCED / DERIVED / UNVERIFIED / FLAGGED / NOT_FOUND / MODEL / ASSUMPTION.
