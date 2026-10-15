@@ -33,6 +33,11 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     if (tiles.length < 4) throw new Error('expected result tiles, got ' + tiles.length);
     const body = await pg.textContent('body');
     for (const must of ['Valuation call', 'At a glance', 'Data as of']) if (!body.includes(must)) throw new Error('missing section text: ' + must);
+    // F2: growth drivers with readable names and contribution to growth
+    const drv = await pg.$$eval('#drivers table tr', rs => rs.map(r => r.textContent.replace(/\s+/g, ' ').trim()));
+    if (!drv.some(r => /DARZALEX/.test(r) && /pp/.test(r))) throw new Error('growth-driver table missing DARZALEX contribution: ' + drv.slice(0, 3).join(' / '));
+    if (drv.some(r => /DARZALEXMember|Member\b/.test(r))) throw new Error('raw XBRL member names leaked into the driver table');
+    console.log('  drivers rows:', drv.length - 1);
     await pg.click('#asof summary');
     const asof = await pg.$$eval('#asof table tr', rs => rs.length - 1);
     if (asof < 6) throw new Error('data-as-of table has too few rows: ' + asof);

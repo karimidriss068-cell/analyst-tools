@@ -76,3 +76,9 @@ input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px rgba(var(--gold-a),
 .hero .path-sec a{color:#dcc18c;text-decoration-color:rgba(220,193,140,.55)}
 .hero .path-sec a:hover{color:#f7f5ee}
 .depth-chips .chip b{margin-right:.7em}
+
+/* Phase 3: growth-driver tables must fit the result card (long product names wrap instead of pushing columns out of view) */
+#drivers .tw{overflow-x:auto}
+#drivers td.l,#drivers th.l{white-space:normal;max-width:240px;overflow-wrap:anywhere}
+#drivers th{white-space:normal;line-height:1.25}
+#drivers table{width:100%}
