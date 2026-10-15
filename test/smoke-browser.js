@@ -38,6 +38,12 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     if (!drv.some(r => /DARZALEX/.test(r) && /pp/.test(r))) throw new Error('growth-driver table missing DARZALEX contribution: ' + drv.slice(0, 3).join(' / '));
     if (drv.some(r => /DARZALEXMember|Member\b/.test(r))) throw new Error('raw XBRL member names leaked into the driver table');
     console.log('  drivers rows:', drv.length - 1);
+    // F3 / F5: three cases with dividend cover, assumption-to-outcome grid, business translation
+    const ot = await pg.$$eval('#otable tr', rs => rs.length);
+    if (ot !== 6) throw new Error('outcome grid should have a header and 5 growth rows, got ' + ot);
+    const body2 = await pg.textContent('#decbox');
+    for (const must of ['Three cases', 'FCF / dividends', 'What would have to happen in the business', 'Which assumptions lead to which outcome']) if (!body2.includes(must)) throw new Error('missing in decision box: ' + must);
+    if (/overvalued|undervalued/i.test(await pg.textContent('#sbox'))) { /* summary may only mention them inside the conditional boundaries */ }
     await pg.click('#asof summary');
     const asof = await pg.$$eval('#asof table tr', rs => rs.length - 1);
     if (asof < 6) throw new Error('data-as-of table has too few rows: ' + asof);

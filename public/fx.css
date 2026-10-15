@@ -82,3 +82,8 @@ input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px rgba(var(--gold-a),
 #drivers td.l,#drivers th.l{white-space:normal;max-width:240px;overflow-wrap:anywhere}
 #drivers th{white-space:normal;line-height:1.25}
 #drivers table{width:100%}
+
+/* assumption-to-outcome grid: five columns must fit the result card */
+#otable{font-size:12.5px}
+#otable th,#otable td{padding:6px 7px;white-space:nowrap}
+#otable td .note{font-size:11px}
