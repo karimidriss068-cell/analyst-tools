@@ -1,28 +1,58 @@
 # Known limits
 
-What this tool cannot do today, stated so nobody has to discover it. Each limit has a visible behaviour in the memo, not a silent gap.
+Plain-language list of what this tool cannot do or could not prove as of v0.4.0. The release audit (`npm run audit`, report in `docs/audits/release-audit.md`) produced **194 PASS, 0 FAIL, 3 NOT VERIFIED** on its final run. Every NOT VERIFIED and every limit that matters is listed here; nothing was moved from NOT VERIFIED to PASS.
 
-## Earnings-release layouts (8-K Item 2.02)
-The memo reads the newest earnings release for the latest quarter: headline sales / net income / EPS, GAAP-to-adjusted reconciliation, operational growth, guidance. Figures are only shown when they pass a cross-check against the 10-Q XBRL for the same period. Otherwise the memo says **"earnings release layout not recognized"** with a link to the 8-K and shows no release figures.
+## 1. Audit items that are NOT VERIFIED (and why)
 
-| Issuer | Release | What happens | Why |
-|---|---|---|---|
-| **BAC** (Bank of America) | 8-K filed 2026-10-14, Exhibit 99.1 | Layout not recognized; no figures shown | Exhibit 99.1 is a narrative press release with no HTML tables ("Net income of $3.5 billion", "Revenue of $11.6 billion, up 4%" appear only in running text). The tables are in other exhibits (99.2, 99.3) that this reader does not interpret as the headline table. |
-| **PLD** (Prologis) | 8-K filed 2026-10-15, Exhibit 99.1 | Layout not recognized; no figures shown | Exhibit 99.1 is a "Supplemental Information" package (company profile, leasing and capital-deployment schedules), not a results press release; there is no income-statement summary with sales, net income and EPS rows. REIT measures (Core FFO, same-store NOI) are not read. |
-| **WMT** (Walmart) | 8-K filed 2026-08-20 | Layout not recognized; figures suppressed | The row read as "sales" was a segment (U.S.) figure, which disagreed with the 10-Q total for the same quarter; the cross-check suppresses it rather than showing a wrong number. |
-| **CVX** (Chevron) | 8-K filed 2026-07-31 | Layout not recognized; figures suppressed | Sales and net income rows disagreed with the 10-Q XBRL (period or measure mismatch); suppressed. EPS matched but is not shown alone. |
-| JPM, MSFT | | Partial | Headline rows are read; the year-ago cross-check is NOT_FOUND because bank revenue concepts and fiscal Q4 are not in the 10-Q XBRL series used. |
+| Item | In plain language |
+|---|---|
+| **Excel formula results** | The Excel model contains live formulas (DCF, sensitivity, reverse DCF). The audit checks the file opens, has no stored error values and tags every row, but it has no spreadsheet engine, so it did **not** recalculate the formulas and compare results. Excel recalculates them when you open the file; if you change the blue input cells and a number looks off, tell us. |
+| **Word and Acrobat rendering** | There is no Microsoft Word or Adobe Acrobat on the machine that runs the audit. The Word file was unzipped and every XML part checked; the PDF was loaded and pages were turned into images and looked at. Nobody has opened the files in Word or Acrobat, so a layout oddity there would not have been seen. |
+| **Freshness of the accuracy snapshots** | The "eight figures vs the filing's own statements" check reads the 10-K files saved on 2026-10-15 by `npm run refresh`. A 10-K/A filed after that day would not be seen. The check does not re-download. |
 
-Rule: a release is never partially trusted. If sales or net income disagree with the 10-Q XBRL (current period or year-ago period), all headline figures for that release are withheld.
+## 2. Audit items that FAILED earlier and what happened
+- **F2 pipeline / upcoming opportunities (JNJ):** FAIL in the first audit run, because JNJ's 10-K Item 1 has no pipeline section. Fixed by quoting regulatory, approval and launch statements from the MD&A (a printed approvals table and event sentences) and from the newest earnings release, each linked to its filing. It now PASSES on JNJ. Caveat below.
+- Four register defects found by the audit (three percent values stored 100x too large, two figures without a source, `.env` not ignored) were fixed and the audit re-run; they are not open.
 
-## Peer revenue mix
-Mix similarity is a **label** overlap between disclosed business lines. When no label matches, the memo says "revenue mix not measured", not 0%, and the mix component is left out of the score (the other components are re-weighted). A product-level mix (e.g. branded drug names) can therefore not be compared with a category-level mix.
+## 3. Limits that are not audit items but you should know
 
-## AI commentary
-Off by default. See [docs/ai.md](ai.md). It cannot introduce numbers; it can only restate figures the code computed, and any sentence that does not is deleted.
+### Pipeline and "upcoming opportunities"
+The tool **quotes** what the filings say about approvals, submissions and launches. It does not build a forward pipeline calendar, probabilities of success or launch dates, and it never writes pipeline content itself. For an issuer whose MD&A and earnings release contain no such sentence, the memo says NOT FOUND with the reason. Only JNJ was checked live for this; other issuers were checked with fixtures, so coverage will vary.
 
-## Other
-- **Tag classification** is declared per section and heading and spot-tested; it is not inferred per number.
-- **Click-to-source** opens the exact filing document and names the section in the link title (for example "Item 8 financial statements"); it does not scroll to the line inside the filing.
-- **Daily AI spend cap** is stored in a file in the OS temp directory. On serverless hosts with an ephemeral filesystem the cap resets when the instance recycles; the per-minute rate limit is in-process.
-- Word and PDF were validated structurally and visually (rasterised pages), not in Microsoft Word / Acrobat.
+### Earnings-release layouts (8-K Item 2.02)
+Figures are shown only when sales and net income agree with the 10-Q XBRL for the same period. Otherwise all release figures are withheld and the memo says "earnings release layout not recognized" with the 8-K link.
+
+| Issuer | What happens | Why |
+|---|---|---|
+| **BAC** | Not recognized, no figures | The headline press release is narrative text without tables; the tables sit in other exhibits that are not read as the results table. |
+| **PLD** | Not recognized, no figures | The release is a "Supplemental Information" package, not a results press release; REIT measures (Core FFO, same-store NOI) are not read. |
+| **WMT** | Withheld by the cross-check | The row read as sales was a segment figure that disagreed with the 10-Q total. |
+| **CVX** | Withheld by the cross-check | Sales and net income rows disagreed with the 10-Q XBRL. |
+| JPM, MSFT | Headline rows read, year-ago cross-check "not found" | Bank revenue concepts and fiscal Q4 are not in the 10-Q XBRL series used for the check. |
+
+Of 14 issuers run, 8 were fully recognized, 4 partly, 2 not. Other issuers have not been tried.
+
+### Peers
+- Peer choice is a screen (SIC code plus a similarity score), not a judgement. Switch peers on or off.
+- Revenue-mix similarity compares business-line **labels**. When labels do not match it says "not measured" and leaves that component out; it cannot compare product-level and category-level mixes.
+- The default "not meaningful" limits (60x EV/EBITDA, 80x P/E, 30x EV/Revenue) were chosen by the authors, not validated across sectors. They are editable in Settings.
+
+### Numbers and sources
+- **[F] tags** link to the exact filing document and name the section in the link title; they do not scroll to the line.
+- **Tag classification** (fact / estimate / opinion) is declared per section and heading and spot-tested; it is not inferred per number, so a mis-declared block would still pass the build gate.
+- **Price** comes from a single delayed, unofficial free feed and is always UNVERIFIED.
+- **Valuation inputs** are placeholders until you set them. No over- or undervalued label is produced from placeholders.
+- **Free data lags:** SEC "companyfacts" can trail the newest 10-Q; the memo then carries a DATA LAG warning. The newest release is shown separately in section 4.
+- Companies that incorporate statements by reference (some use an EX-13 exhibit) are handled for the cases tested; others show NOT FOUND with a reason.
+- Only the latest fiscal year is hand-checked against the 10-K statements, for 25 companies; one company has one documented gap (NEE).
+
+### AI commentary
+Off by default. The real Anthropic request path has **never been run** (tests use a mock). When enabled, a validator removes any sentence with a number the code did not compute, but it cannot judge whether prose is true. The daily spend cap is stored in a file in the OS temp directory and resets on hosts with an ephemeral filesystem. Price defaults used for the estimate are placeholders. See `docs/ai.md`.
+
+### Deployment
+- The live site (analyst-tools.vercel.app) is **not** identical to `main`: 22 public files were changed by someone else after `main` was built. Nothing in this branch has been deployed. See `docs/deploy-preview-plan.md`.
+- Server-side files on the live site cannot be compared file by file.
+
+### Other
+- The Word/PDF/Excel layouts for very long memos (deep depth) are validated structurally; they have not been reviewed page by page by a person.
+- `test/comps.js` needs network access and is not part of `npm test`.

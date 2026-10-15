@@ -415,7 +415,17 @@ function defineTraceability() {
   row('F2', 'Contribution to total growth', ({ m }) => { const c = ((m.data.moat || {}).drivers || {}).contributions; const t = c && c.top_contributors && c.top_contributors[0]; return { ok: !!(t && typeof t.contribution_pp === 'number'), d: t ? `${t.label}: ${(t.contribution_pp * 100).toFixed(2)} pp of ${(c.total_growth * 100).toFixed(1)}% total growth` : 'none' }; });
   row('F2', 'Link to profit and cash flow', ({ m }) => { const e = ((m.data.moat || {}).drivers || {}).economics || []; return { ok: e.length > 0 && e.some(x => x.profit), d: `${e.length} segments with profit / capex / D&A` }; });
   row('F2', 'Competition', ({ m }) => { const p = (((m.data.moat || {}).drivers || {}).passages || {}).competition; return { ok: !!(p && p.text), d: p ? `10-K passage under "${p.heading}" (${p.text.length} chars)` : 'not extracted for this issuer' }; });
-  row('F2', 'Upcoming opportunities / pipeline', ({ m }) => { const p = (((m.data.moat || {}).drivers || {}).passages || {}).pipeline; return { ok: !!(p && p.text), d: p ? `10-K passage under "${p.heading}"` : 'no R&D / pipeline heading in this issuer\'s Item 1 (the discussion is in MD&A, which is not read); the memo shows NOT FOUND with the reason' }; });
+  row('F2', 'Upcoming opportunities / pipeline', ({ m, model }) => {
+    const dr = (m.data.moat || {}).drivers || {}, p = (dr.passages || {}).pipeline, md = dr.mdna || {}, rel = (m.latest_quarter || {}).pipeline || {};
+    const parts = [];
+    if (p && p.text) parts.push(`Item 1 "${p.heading}"`);
+    if (md.approvals) parts.push(`MD&A approvals table (${md.approvals.rows.length} rows)`);
+    if ((md.sentences || []).length) parts.push(`${md.sentences.length} MD&A event sentences`);
+    if ((rel.sentences || []).length) parts.push(`${rel.sentences.length} earnings-release sentences`);
+    const shown = model.blocks.some(b => b.k === 'h2' && /Pipeline, regulatory|Regulatory submissions/.test(b.t));
+    const nf = model.blocks.some(b => b.nf && /Pipeline, regulatory and launch passages/.test(txt(b.r)));
+    return { ok: parts.length > 0 && shown, d: parts.length ? 'quoted, with filing links: ' + parts.join('; ') : 'no pipeline, approval or launch passage found in Item 1, MD&A or the earnings release' + (nf ? '; memo says NOT FOUND with the reason' : '') };
+  });
   row('F3', '3-year cash-flow projection, editable', ({ m, b }) => ({ ok: !!(m.projection && m.projection.available && m.projection.rows.length === 3), d: `${m.projection && m.projection.rows ? m.projection.rows.length : 0} projected years; editable in #ptab` }));
   row('F3', 'Dividend sustainability (payout on earnings and FCF, coverage)', ({ m }) => { const r = m.decision.rows[0]; return { ok: !!(r.payout_earnings && r.payout_fcf) && ((m.cases && m.cases.sustainability) || []).length > 0, d: `payout ${(r.payout_earnings.v * 100).toFixed(1)}% of NI, ${(r.payout_fcf.v * 100).toFixed(1)}% of FCF; ${(m.cases.sustainability || []).length} case readings` }; });
   row('F3', 'Buybacks', ({ m }) => { const r = m.decision.rows[0]; return { ok: !!(r.buybacks && r.buybacks.v != null), d: r.buybacks ? `FY${r.fy} $${Math.round(r.buybacks.v / 1e6).toLocaleString()}M` : 'none' }; });

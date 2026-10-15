@@ -14,7 +14,7 @@ Evidence key: **T** = offline test (`npm test`, JNJ fixtures in `test/fixtures/j
 | F2 | Contribution to total growth | none | none | DARZALEX: 3.02 pp of 6.0% total growth | **PASS** |  |
 | F2 | Link to profit and cash flow | none (segment operating profit not extracted) | none | 2 segments with profit / capex / D&A | **PASS** |  |
 | F2 | Competition | none (only Item 1 opening sentences + risk headings) | none | 10-K passage under "Competition" (702 chars) | **PASS** |  |
-| F2 | Upcoming opportunities / pipeline | none | none | no R&D / pipeline heading in this issuer's Item 1 (the discussion is in MD&A, which is not read); the memo shows NOT FOUND with the reason | **FAIL** | see detail |
+| F2 | Upcoming opportunities / pipeline | none | none | quoted, with filing links: MD&A approvals table (14 rows); 4 MD&A event sentences; 2 earnings-release sentences | **PASS** |  |
 | F3 | 3-year cash-flow projection, editable | `model.js projection3`; `memo.html #ptab`; `assemble` | `test/decision.js` (T) | 3 projected years; editable in #ptab | **PASS** |  |
 | F3 | Dividend sustainability (payout on earnings and FCF, coverage) | `lib/memo/decision.js` | `test/decision.js` (T) | payout 46.2% of NI, 62.9% of FCF; 3 case readings | **PASS** |  |
 | F3 | Buybacks | `decision.js`; tag chain in `fin.js` | `test/decision.js` (T) | FY2025 $5,953M | **PASS** |  |

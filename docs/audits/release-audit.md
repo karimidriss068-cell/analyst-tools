@@ -1,8 +1,8 @@
 # Release audit
 
-Generated 2026-10-15 22:45:04 UTC by `npm run audit` (1.4 min). Branch `director-release`, commit 33b1e24.
+Generated 2026-10-15 23:34:47 UTC by `npm run audit` (1.5 min). Branch `director-release`, commit 3121f0f.
 
-**Result: FAIL** - 192 PASS, 1 FAIL, 3 NOT VERIFIED (196 checks).
+**Result: PASS** - 194 PASS, 0 FAIL, 3 NOT VERIFIED (197 checks).
 
 Three outcomes only. **NOT VERIFIED** means the audit could not establish the result; each carries the reason and is never counted as PASS.
 
@@ -10,20 +10,18 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 |---|---|---|---|
 | Tag gate (frozen memos) | 28 | 0 | 0 |
 | Number register (frozen memos) | 7 | 0 | 0 |
-| Unit and integration tests | 27 | 0 | 0 |
+| Unit and integration tests | 28 | 0 | 0 |
 | Exports (Word, PDF, Excel, HTML) | 36 | 0 | 2 |
 | Security | 12 | 0 | 0 |
 | Error cases | 13 | 0 | 0 |
 | Canaries (the gates must catch deliberate breakage) | 9 | 0 | 0 |
 | Browser (memo.html) | 20 | 0 | 0 |
-| Director traceability (F1-F7, live) | 33 | 1 | 0 |
+| Director traceability (F1-F7, live) | 34 | 0 | 0 |
 | Accuracy (figures vs the 10-K's own statements) | 7 | 0 | 1 |
 
 ## FAIL
 
-| Group | Check | Detail |
-|---|---|---|
-| Director traceability (F1-F7, live) | F2 Upcoming opportunities / pipeline | no R&D / pipeline heading in this issuer's Item 1 (the discussion is in MD&A, which is not read); the memo shows NOT FOUND with the reason |
+None.
 
 ## NOT VERIFIED
 
@@ -43,9 +41,9 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | cvx-quick.json / default | 252 numeric units, all tagged, every [F] a link |
 | cvx-quick.json / boutique | 258 numeric units, all tagged, every [F] a link |
 | cvx-quick.json has 13 sections | 13 sections |
-| jnj-deep.json / director | 565 numeric units, all tagged, every [F] a link |
-| jnj-deep.json / default | 529 numeric units, all tagged, every [F] a link |
-| jnj-deep.json / boutique | 535 numeric units, all tagged, every [F] a link |
+| jnj-deep.json / director | 569 numeric units, all tagged, every [F] a link |
+| jnj-deep.json / default | 533 numeric units, all tagged, every [F] a link |
+| jnj-deep.json / boutique | 539 numeric units, all tagged, every [F] a link |
 | jnj-deep.json has 13 sections | 13 sections |
 | jpm-quick.json / director | 179 numeric units, all tagged, every [F] a link |
 | jpm-quick.json / default | 157 numeric units, all tagged, every [F] a link |
@@ -55,13 +53,13 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | ko-quick.json / default | 257 numeric units, all tagged, every [F] a link |
 | ko-quick.json / boutique | 263 numeric units, all tagged, every [F] a link |
 | ko-quick.json has 13 sections | 13 sections |
-| o-quick.json / director | 255 numeric units, all tagged, every [F] a link |
-| o-quick.json / default | 227 numeric units, all tagged, every [F] a link |
-| o-quick.json / boutique | 232 numeric units, all tagged, every [F] a link |
+| o-quick.json / director | 256 numeric units, all tagged, every [F] a link |
+| o-quick.json / default | 228 numeric units, all tagged, every [F] a link |
+| o-quick.json / boutique | 233 numeric units, all tagged, every [F] a link |
 | o-quick.json has 13 sections | 13 sections |
-| wmt-quick.json / director | 293 numeric units, all tagged, every [F] a link |
-| wmt-quick.json / default | 258 numeric units, all tagged, every [F] a link |
-| wmt-quick.json / boutique | 264 numeric units, all tagged, every [F] a link |
+| wmt-quick.json / director | 297 numeric units, all tagged, every [F] a link |
+| wmt-quick.json / default | 262 numeric units, all tagged, every [F] a link |
+| wmt-quick.json / boutique | 268 numeric units, all tagged, every [F] a link |
 | wmt-quick.json has 13 sections | 13 sections |
 | xom-quick.json / director | 271 numeric units, all tagged, every [F] a link |
 | xom-quick.json / default | 237 numeric units, all tagged, every [F] a link |
@@ -101,6 +99,7 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | test/face-debt.js | 21 passed |
 | test/coverage.js | 9 passed |
 | test/drivers.js | 19 passed |
+| test/pipeline.js | 5 passed |
 | test/valuation-views.js | 28 passed |
 | test/release.js | 15 passed |
 | test/template.js | 33 passed |
@@ -121,10 +120,10 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | cvx-quick.pdf: loads, has pages | 11 pages |
 | cvx-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 287 numeric rows tagged |
 | cvx-quick.html: 13 numbered sections and every number in the rendered text is tagged | 176 KB |
-| jnj-deep.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 125 KB |
+| jnj-deep.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 127 KB |
 | jnj-deep.pdf: loads, has pages | 26 pages |
-| jnj-deep.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 564 numeric rows tagged |
-| jnj-deep.html: 13 numbered sections and every number in the rendered text is tagged | 334 KB |
+| jnj-deep.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 568 numeric rows tagged |
+| jnj-deep.html: 13 numbered sections and every number in the rendered text is tagged | 338 KB |
 | jpm-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 55 KB |
 | jpm-quick.pdf: loads, has pages | 9 pages |
 | jpm-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Model, Comps, Financials, Sector, Verification, Sources; 179 numeric rows tagged |
@@ -133,14 +132,14 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | ko-quick.pdf: loads, has pages | 11 pages |
 | ko-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 292 numeric rows tagged |
 | ko-quick.html: 13 numbered sections and every number in the rendered text is tagged | 181 KB |
-| o-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 67 KB |
+| o-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 68 KB |
 | o-quick.pdf: loads, has pages | 11 pages |
-| o-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Sector, Verification, Sources; 255 numeric rows tagged |
+| o-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Sector, Verification, Sources; 256 numeric rows tagged |
 | o-quick.html: 13 numbered sections and every number in the rendered text is tagged | 163 KB |
-| wmt-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 68 KB |
+| wmt-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 69 KB |
 | wmt-quick.pdf: loads, has pages | 10 pages |
-| wmt-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 293 numeric rows tagged |
-| wmt-quick.html: 13 numbered sections and every number in the rendered text is tagged | 178 KB |
+| wmt-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 297 numeric rows tagged |
+| wmt-quick.html: 13 numbered sections and every number in the rendered text is tagged | 180 KB |
 | xom-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 66 KB |
 | xom-quick.pdf: loads, has pages | 11 pages |
 | xom-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 271 numeric rows tagged |
@@ -157,15 +156,15 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 
 | Check | Evidence |
 |---|---|
-| tracked file names | 359 tracked files: no .env, key, archive or certificate files |
+| tracked file names | 367 tracked files: no .env, key, archive or certificate files |
 | tracked file contents | no key, token or private-key patterns |
 | no AlphaSense material | no tracked source or test file mentions it |
-| git history | 24 commits, all added lines scanned: no secret patterns |
+| git history | 25 commits, all added lines scanned: no secret patterns |
 | .gitignore | covers .env, node_modules, *.tgz |
 | API key name absent from browser code | 16 files in public/ do not reference it |
 | npm audit | info 0, low 0, moderate 2, high 0, critical 0; 167 dependencies |
 | npm audit: moderate/low findings | listed, not failing: exceljs, uuid |
-| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 123 ms |
+| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 124 ms |
 | SEC User-Agent with contact | "AnalystTools/0.1 (educational test app; contact karimidriss068@gmail.com)" on all 24 requests |
 | SEC 429 handling | sec_rate_limited after 3 tries with back-off 7.3s |
 | no SEC request bypasses the limiter | 6 other fetch call sites, none targets sec.gov |
@@ -194,8 +193,8 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 |---|---|
 | baseline is clean | unbroken JNJ memo: 0 tag violations, 0 register findings |
 | canary 1: untagged number | caught: 1 violation(s) |
-| canary 2: wrong value in the register | caught: lq.sales: display "$25.4B" does not equal value 27176.93 |
-| canary 3: SOURCED number without a source | caught: lq.sales: SOURCED number has no source |
+| canary 2: wrong value in the register | caught: seg.segment.jnj:InnovativeMedicineMember: display "$60.4B" does not equal value 64629.07000000001 |
+| canary 3: SOURCED number without a source | caught: gm.fy2025: SOURCED number has no source |
 | canary 4: [F] tag without a link | caught: 5 violation(s) |
 | canary 5: AI sentence with an invented number | caught: number "17.3%" does not match any computed value |
 | canary 6: a section heading removed | caught: sections now 1,2,3,4,5,6,8,9,10,11,12,13 |
@@ -215,8 +214,8 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | desktop.assumption_edit | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |
 | desktop.verification_panel | 164 numbers, 139 SEC links |
 | desktop.coverage_panel | 25 metrics; 19 found, 6 derived, 0 not available; silent gaps: 0. |
-| desktop.source_links | 41 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
-| desktop.word_download | JNJ_quick_memo_2026-10-15.docx 79 KB, zip header ok |
+| desktop.source_links | 45 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
+| desktop.word_download | JNJ_quick_memo_2026-10-15.docx 81 KB, zip header ok |
 | desktop.browser_errors | none |
 | mobile.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-15 |
 | mobile.no_horizontal_overflow | scrollWidth 390 at 390px |
@@ -224,7 +223,7 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | mobile.assumption_edit | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |
 | mobile.verification_panel | 164 numbers, 139 SEC links |
 | mobile.coverage_panel | 25 metrics; 19 found, 6 derived, 0 not available; silent gaps: 0. |
-| mobile.source_links | 41 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
+| mobile.source_links | 45 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
 | mobile.browser_errors | none |
 
 ### Director traceability (F1-F7, live)
@@ -238,6 +237,7 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | F2 Contribution to total growth | DARZALEX: 3.02 pp of 6.0% total growth |
 | F2 Link to profit and cash flow | 2 segments with profit / capex / D&A |
 | F2 Competition | 10-K passage under "Competition" (702 chars) |
+| F2 Upcoming opportunities / pipeline | quoted, with filing links: MD&A approvals table (14 rows); 4 MD&A event sentences; 2 earnings-release sentences |
 | F3 3-year cash-flow projection, editable | 3 projected years; editable in #ptab |
 | F3 Dividend sustainability (payout on earnings and FCF, coverage) | payout 46.2% of NI, 62.9% of FCF; 3 case readings |
 | F3 Buybacks | FY2025 $5,953M |

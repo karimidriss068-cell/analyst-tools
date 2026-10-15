@@ -1,0 +1,37 @@
+# Changelog
+
+## 0.4.0 - director-release (not deployed)
+
+Built in response to a Wall Street director's review of the JNJ memo. Seven review points (F1-F7) are implemented and re-checked by `npm run audit`.
+
+### Added
+- **13-section memo** (default template `director`): opening story, business, growth drivers, latest quarter, financial profile, cash flow and returns, peers, valuation, moat, management, risks, catalysts, gaps / methodology / sources. Classic (12) and boutique (13) layouts remain selectable.
+- **Tags on every number**: `[F]` fact, `[E]` estimate, `[O]` opinion. A test fails the build for any untagged number; every `[F]` is a link to its filing, with the section named in the link title.
+- **Not found is never blank**: `NOT FOUND [CODE]` with NOT_TAGGED, NOT_APPLICABLE_SECTOR, DATA_LAG, NOT_DISCLOSED, LAYOUT_NOT_RECOGNIZED or FETCH_FAILED.
+- **Growth drivers (F2)**: readable product names, contribution to total growth, segment profit / capex / D&A, verbatim competition passage, and pipeline / regulatory / launch statements quoted from the MD&A (including the printed approvals table) and the latest earnings release.
+- **Cash flow and returns (F3)**: free cash flow, dividends and buybacks with payout ratios, share count and net debt trends, ROIC vs a labelled cost of capital, editable 3-year projection, three cases with dividend cover.
+- **Valuation (F5)**: no over- or undervalued label unless you set growth, WACC and terminal growth; assumption-to-outcome grid; plain-words reverse DCF.
+- **Peers (F6)**: similarity score with a visible "why this peer", automatic exclusion below 0.35, include / exclude toggles, median and interquartile range, "not meaningful" limits (editable in Settings), revenue mix "not measured" when labels do not match.
+- **Latest quarter (F7)**: reported vs adjusted with the company's own reconciliation, reported vs operational growth, guidance changes quoted, cross-checked against the 10-Q XBRL; figures that disagree are withheld.
+- **Verification log and coverage report** inside the memo page; coverage also in section 13.
+- **Optional AI commentary** behind a provider interface (`lib/ai/`): off by default; needs `AI_NARRATIVE=on` and `ANTHROPIC_API_KEY`; input / output token caps, daily spend cap, rate limit, kill switch; every sentence validated against computed numbers and tagged `[O]` or `[E]`.
+- **HTML export** (`format=html`) and an in-page "Preview the 13-section memo".
+- **Excel**: `Memo` sheet (every row tagged) and a Tag column on `Verification`.
+- **Refresh pipeline**: `npm run refresh` (snapshots, conditional fetches), tag registry, coverage report (`npm run coverage`), independent accuracy check (`npm run verify`).
+- **`npm run audit`**: tests, browser tests (desktop and 390 px), tag gate and register checks, export validation, security scan, error cases, canaries, F1-F7 re-check. Writes `docs/audits/release-audit.md`.
+
+### Fixed
+- Operating profit, dividends, ROIC and R&D for JNJ (the director's four complaints): see `docs/before-after-jnj.md`.
+- R&D intensity read from a sub-line (0.1%) instead of total R&D.
+- Percent values stored 100x too large in three register entries; two figures without a source; `.env` not ignored.
+- Debt, revenue and operating-income readers for issuers that present them differently on the statement face (HD, KO, XOM, CAT, IBM and others; see `docs/audits/accuracy.md`).
+- Peer table showed extreme multiples in statistics; mobile result view was 883 px wide.
+
+### Changed
+- Default memo template is now `director`.
+- The legacy live narrative paths (`generateNarrative`, story prose) were removed; the only AI path is `lib/ai/`.
+- `scripts/build-dist.js` no longer sweeps `docs/`, `snapshots/` or `config/` into a deployment.
+- Version 0.3.0 -> 0.4.0.
+
+### Known limits
+See `docs/known-limits.md`. Not deployed; see `docs/deploy-preview-plan.md`.

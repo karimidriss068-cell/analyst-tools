@@ -1,6 +1,32 @@
 # Analyst Tools
 
-Live: https://analyst-tools.vercel.app — one Vercel Hobby project, free public data only (SEC EDGAR XBRL + keyless price feed), no paid APIs, **no LLM**.
+<!-- AUDIT-RESULT -->
+**Audit result (v0.4.0): pending**
+<!-- /AUDIT-RESULT -->
+
+## What changed in v0.4.0 (branch `director-release`, not deployed)
+
+A Wall Street director's review of the JNJ memo drove seven changes (F1-F7). The memo now has **13 sections**; **every number is tagged** `[F]` fact (a link to its filing), `[E]` estimate or `[O]` opinion; anything missing says `NOT FOUND [reason code]`. It adds growth drivers with contribution to growth and quoted pipeline statements, cash flow and shareholder returns, valuation with an assumption-to-outcome grid, peers with a visible "why", and a latest-quarter section (reported vs adjusted, guidance) cross-checked to the 10-Q. A verification log and a coverage report are in the memo page. Optional AI commentary exists but is **off by default** and can only restate numbers the code computed.
+
+* Before / after for JNJ (dividends, operating profit, ROIC, R&D): [docs/before-after-jnj.md](docs/before-after-jnj.md)
+* Sample memos (JNJ, JPM, XOM in Word, PDF, Excel): `docs/samples/`
+* Everything that is not proven: [docs/known-limits.md](docs/known-limits.md)
+* Changelog: [CHANGELOG.md](CHANGELOG.md) · AI settings: [docs/ai.md](docs/ai.md) · Preview deployment plan: [docs/deploy-preview-plan.md](docs/deploy-preview-plan.md)
+
+### Run the audit
+```bash
+npm install
+npm test                    # unit + integration tests, offline
+npm run audit               # everything below; needs network (SEC EDGAR) and Chromium
+npm run audit -- --offline  # no live calls; live checks are reported NOT VERIFIED
+npm run audit -- --only gates   # tag gate + number-register checks on the frozen memos
+npx playwright install chromium # once, for the browser tests
+```
+`npm run audit` writes `docs/audits/release-audit.md` (PASS / FAIL / NOT VERIFIED, each NOT VERIFIED with its reason), re-checks every F1-F7 row in `docs/audits/director-traceability.md` against a live JNJ memo, re-runs the eight-figure check against the 10-K statements, runs deliberate-breakage canaries, and exits 1 if anything fails.
+
+---
+
+Live (v0.3.0, last deployed): https://analyst-tools.vercel.app — one Vercel Hobby project, free public data only (SEC EDGAR XBRL + keyless price feed), no paid APIs. No LLM is called unless a server owner turns the optional commentary on (`docs/ai.md`).
 
 * `/memo` one-click investment memo (Word + PDF + Excel + JSON snapshot), staged API with live module checklist, verification log
 * `/watchlist` batch + quarterly update, `/compare`, `/settings` (branding, localStorage only), `/docs`, `/how-it-works`

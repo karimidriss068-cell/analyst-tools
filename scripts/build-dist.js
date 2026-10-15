@@ -9,7 +9,7 @@ const esbuild = require('esbuild');
 const { minify: hmin } = require('html-minifier-terser');
 fs.rmSync(dist, { recursive: true, force: true });
 const files = [];
-(function walk(d) { for (const n of fs.readdirSync(d)) { const p = path.join(d, n), rel = path.relative(root, p); if ((d === root && ['node_modules', 'test', 'scripts', 'gpt', 'samples'].includes(n)) || ['STATUS.md', 'package-lock.json', 'README.md'].includes(n) || n.startsWith('.')) continue; fs.statSync(p).isDirectory() ? walk(p) : files.push(rel); } })(root);
+(function walk(d) { for (const n of fs.readdirSync(d)) { const p = path.join(d, n), rel = path.relative(root, p); if ((d === root && ['node_modules', 'test', 'scripts', 'gpt', 'samples', 'docs', 'snapshots', 'config'].includes(n)) || ['STATUS.md', 'package-lock.json', 'README.md', 'CHANGELOG.md', 'PROGRESS.md', 'CLAUDE-ALIGNMENT-BRIEF.md'].includes(n) || n.startsWith('.')) continue; fs.statSync(p).isDirectory() ? walk(p) : files.push(rel); } })(root);
 (async () => {
   for (const f of files.sort()) {
     const src = path.join(root, f), out = path.join(dist, f); fs.mkdirSync(path.dirname(out), { recursive: true });
