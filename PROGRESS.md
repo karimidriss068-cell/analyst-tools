@@ -9,7 +9,11 @@
 ## Phase status
 - Playwright setup: DONE (dev dependency, Chromium headless shell, scripts ported, `npm run test:browser`).
 - Phase 1: DONE pending your review. Refresh CLI + snapshots + what's-new (`lib/refresh/*`, `scripts/refresh.js`), freshness banner + per-section as-of (`lib/memo/freshness.js`), tag registry (`lib/registry/metrics.js`, 44 metrics, 180 unit tests).
-- Phase 2: not started.
+- Phase 2 (zero silent gaps), in batches of 5 from the golden set:
+  - Loose ends closed: re-downloaded refresh files = submissions.json + companyfacts.json (data.sec.gov sends no ETag/Last-Modified; now reused <=24h when no new filing); `--watchlist --limit 5` tested live (and a comment-parsing bug fixed); contrast: 12 findings -> 1 real (hero links, fixed) + 11 checker false positives (checker improved, now 0).
+  - Tooling: `npm run coverage -- T` (FOUND/DERIVED/NOT AVAILABLE + reason code), `npm run verify -- T` (8 figures vs the 10-K's own statement tables), `docs/audits/accuracy.md`, `docs/audits/coverage/SUMMARY.md`.
+  - Batch 1 JNJ PFE MRK LLY ABBV: DONE, 8/8 verified each (see accuracy.md). Bugs found by verification and fixed: total debt double counting / missing other current debt; derived operating income double counting interest when the issuer's "other" line already contains it (face-of-statement derivation); LLY capex tag; derived gross profit.
+  - Batch 2 KO PEP AAPL MSFT NVDA: next.
 
 ## Decisions
 - Statuses in the memo register: VERIFIED / SOURCED / DERIVED / UNVERIFIED / FLAGGED / NOT_FOUND / MODEL / ASSUMPTION.

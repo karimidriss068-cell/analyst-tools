@@ -1,0 +1,129 @@
+{
+  "ticker": "JNJ",
+  "filing": {
+    "form": "10-K",
+    "accession": "0000200406-26-000016",
+    "period": "2025-12-28",
+    "filed": "2026-02-11",
+    "file": "10-k-0000200406-26-000016.htm",
+    "sha256": "5e6c2a78857d2aa2666e59ad18a632b8d8f8df3e12fdc5f3935ed3347c25d1c6"
+  },
+  "tool_period_end": "2025-12-28",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 94193000000,
+      "filing_row": "Sales to customers",
+      "where": "Item 8, consolidated statements of earnings (Dollars and Shares in Mill (table #75), row \"Sales to customers\"",
+      "status": "MATCH",
+      "filing_value": 94193000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 25287000000,
+      "filing_row": "Sales to customers 94193 less Cost of products sold 30256, Selling, marketing and administrative expenses 23676, Research and development expense 14665, In-process research and development impairments 81, Restructuring 228",
+      "where": "Item 8, income statement: no operating-income line is presented",
+      "status": "EXPLAINED",
+      "note": "Filing does not present operating income. Independent build from the statement's own rows: Sales to customers 94193 less Cost of products sold 30256, Selling, marketing and administrative expenses 23676, Research and development expense 14665, In-process research and development impairments 81, Restructuring 228 = 25,287 (millions). Tool value is DERIVED (Operating income (derived) = pretax income - non-operating items presented on the income statement (Interest income; Interest expense, net of portion capitalized (Note 4); Other (income) expense, net) = 32,581 - (7,294) = 25,287 USD m). Pre-tax income row \"Earnings before provision for taxes on income\" 32581 vs tool 32581 -> MATCH.",
+      "filing_value": 25287000000
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 26804000000,
+      "filing_row": "Net earnings",
+      "where": "Item 8, consolidated statements of earnings (Dollars and Shares in Mill (table #75), row \"Net earnings\"",
+      "status": "MATCH",
+      "filing_value": 26804000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 11.03,
+      "filing_row": "Continuing operations - diluted",
+      "where": "Item 8, consolidated statements of earnings (Dollars and Shares in Mill (table #75), row label",
+      "status": "MATCH",
+      "filing_value": 11.03,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 24530000000,
+      "filing_row": "Net cash flows from operating activities",
+      "where": "Item 8, Consolidated Financial Statements 46 Johnson & Johnson and subsidiaries c (table #81), row \"Net cash flows from operating activities\"",
+      "status": "MATCH",
+      "filing_value": 24530000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": 4832000000,
+      "filing_row": "Additions to property, plant and equipment",
+      "where": "Item 8, Consolidated Financial Statements 46 Johnson & Johnson and subsidiaries c (table #81), row \"Additions to property, plant and equipment\"",
+      "status": "MATCH",
+      "filing_value": -4832000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 5.14,
+      "filing_row": "Cash dividends paid ($ 5.14 per share)",
+      "where": "Item 8, table #79 (amount in equity-statement label)",
+      "status": "MATCH",
+      "filing_value": 5.14,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 47933000000,
+      "filing_row": "Loans and notes payable (Note 7) = 8495 + Long-term debt (Note 7) = 39438",
+      "where": "Item 8, consolidated balance sheets At December 28, 2025 and December 29, 2 (table #73), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 47933000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 75,
+      "heading": "consolidated statements of earnings (Dollars and Shares in Mill",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 26
+    },
+    "balance": {
+      "table_index": 73,
+      "heading": "consolidated balance sheets At December 28, 2025 and December 29, 2",
+      "years": [
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 39
+    },
+    "cashflow": {
+      "table_index": 81,
+      "heading": "Consolidated Financial Statements 46 Johnson & Johnson and subsidiaries c",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 38
+    }
+  },
+  "notes": []
+}

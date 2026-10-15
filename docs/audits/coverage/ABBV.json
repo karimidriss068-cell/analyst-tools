@@ -1,0 +1,299 @@
+{
+  "ticker": "ABBV",
+  "name": "AbbVie Inc.",
+  "sic": "2834",
+  "financial": false,
+  "fy_end": "2025-12-31",
+  "ltm_end": "2026-06-30",
+  "newest_period_on_edgar": "2026-06-30",
+  "rows": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 61160000000,
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "accn": "0001551152-26-000008",
+      "form": "10-K",
+      "filed": "2026-02-20"
+    },
+    {
+      "key": "grossProfit",
+      "label": "Gross profit",
+      "period": "FY ended 2025-12-31",
+      "state": "DERIVED",
+      "value": 42956000000,
+      "formula": "Gross profit (derived) = revenue - cost of goods sold = 61,160 - 18,204 USD m (cost of goods sold tag CostOfGoodsAndServicesSold; any separately presented amortization is not included)",
+      "components": [
+        "+Revenue (RevenueFromContractWithCustomerExcludingAssessedTax)",
+        "-Cost of goods sold (CostOfGoodsAndServicesSold)"
+      ],
+      "accn": "0001551152-26-000008"
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 15075000000,
+      "tag": "OperatingIncomeLoss",
+      "accn": "0001551152-26-000008",
+      "form": "10-K",
+      "filed": "2026-02-20"
+    },
+    {
+      "key": "da",
+      "label": "Depreciation & amortization",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 762000000,
+      "tag": "Depreciation",
+      "accn": "0001551152-26-000008",
+      "form": "10-K",
+      "filed": "2026-02-20"
+    },
+    {
+      "key": "ebitda",
+      "label": "EBITDA",
+      "period": "FY ended 2025-12-31",
+      "state": "DERIVED",
+      "value": 15837000000,
+      "formula": "operating income + depreciation & amortization",
+      "components": [
+        "OperatingIncomeLoss",
+        "Depreciation"
+      ],
+      "accn": "0001551152-26-000008"
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 4226000000,
+      "tag": "NetIncomeLoss",
+      "accn": "0001551152-26-000008",
+      "form": "10-K",
+      "filed": "2026-02-20"
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 2.36,
+      "tag": "EarningsPerShareDiluted",
+      "accn": "0001551152-26-000008",
+      "form": "10-K",
+      "filed": "2026-02-20"
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 19030000000,
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accn": "0001551152-26-000008",
+      "form": "10-K",
+      "filed": "2026-02-20"
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 1214000000,
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+      "accn": "0001551152-26-000008",
+      "form": "10-K",
+      "filed": "2026-02-20"
+    },
+    {
+      "key": "fcf",
+      "label": "Free cash flow",
+      "period": "FY ended 2025-12-31",
+      "state": "DERIVED",
+      "value": 17816000000,
+      "formula": "operating cash flow - capital expenditure",
+      "components": [
+        "NetCashProvidedByUsedInOperatingActivities",
+        "PaymentsToAcquirePropertyPlantAndEquipment"
+      ],
+      "accn": "0001551152-26-000008"
+    },
+    {
+      "key": "rd",
+      "label": "R&D expense",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 9096000000,
+      "tag": "ResearchAndDevelopmentExpenseExcludingAcquiredInProcessCost",
+      "accn": "0001551152-26-000008",
+      "form": "10-K",
+      "filed": "2026-02-20"
+    },
+    {
+      "key": "sbc",
+      "label": "Share-based compensation",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 955000000,
+      "tag": "ShareBasedCompensation",
+      "accn": "0001551152-26-000008",
+      "form": "10-K",
+      "filed": "2026-02-20"
+    },
+    {
+      "key": "dividends",
+      "label": "Dividends paid (cash flow)",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 11657000000,
+      "tag": "PaymentsOfDividends",
+      "accn": "0001551152-26-000008",
+      "form": "10-K",
+      "filed": "2026-02-20"
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 6.65,
+      "tag": "CommonStockDividendsPerShareDeclared",
+      "accn": "0001551152-26-000008",
+      "form": "10-K",
+      "filed": "2026-02-20"
+    },
+    {
+      "key": "buybacks",
+      "label": "Share repurchases",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 980000000,
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accn": "0001551152-26-000008",
+      "form": "10-K",
+      "filed": "2026-02-20"
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 67496000000,
+      "tag": "LongTermDebtAndCapitalLeaseObligationsCurrent+ShortTermBorrowings+LongTermDebtAndCapitalLeaseObligations",
+      "accn": "0001551152-26-000008",
+      "form": "10-K",
+      "filed": "2026-02-20"
+    },
+    {
+      "key": "cash",
+      "label": "Cash & short-term investments",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 5257000000,
+      "tag": "CashAndCashEquivalentsAtCarryingValue+ShortTermInvestments",
+      "accn": "0001551152-26-000008",
+      "form": "10-K",
+      "filed": "2026-02-20"
+    },
+    {
+      "key": "assets",
+      "label": "Total assets",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 133960000000,
+      "tag": "Assets",
+      "accn": "0001551152-26-000008",
+      "form": "10-K",
+      "filed": "2026-02-20"
+    },
+    {
+      "key": "equity",
+      "label": "Shareholders' equity",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": -3270000000,
+      "tag": "StockholdersEquity",
+      "accn": "0001551152-26-000008",
+      "form": "10-K",
+      "filed": "2026-02-20"
+    },
+    {
+      "key": "dilShares",
+      "label": "Diluted shares (weighted)",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 1773000000,
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "accn": "0001551152-26-000008",
+      "form": "10-K",
+      "filed": "2026-02-20"
+    },
+    {
+      "key": "ltm.revenue",
+      "label": "Revenue (LTM)",
+      "period": "LTM = FY(2025-12-31) + YTD(2026-01-01..2026-06-30) - prior YTD [tag Revenues used because preferred tag RevenueFromContractWithCustomerExcludingAssessedTax has no current-year YTD in XBRL]",
+      "state": "FOUND",
+      "value": 64386000000,
+      "tag": "Revenues",
+      "formula": null,
+      "accn": "0001551152-26-000026",
+      "ltm": true
+    },
+    {
+      "key": "ltm.operatingIncome",
+      "label": "Operating income (LTM)",
+      "period": "LTM = FY(2025-12-31) + YTD(2026-01-01..2026-06-30) - prior YTD",
+      "state": "FOUND",
+      "value": 16870000000,
+      "tag": "OperatingIncomeLoss",
+      "formula": null,
+      "accn": "0001551152-26-000026",
+      "ltm": true
+    },
+    {
+      "key": "ltm.netIncome",
+      "label": "Net income (LTM)",
+      "period": "LTM = FY(2025-12-31) + YTD(2026-01-01..2026-06-30) - prior YTD",
+      "state": "FOUND",
+      "value": 6310000000,
+      "tag": "NetIncomeLoss",
+      "formula": null,
+      "accn": "0001551152-26-000026",
+      "ltm": true
+    },
+    {
+      "key": "ltm.fcf",
+      "label": "Free cash flow (LTM)",
+      "period": "LTM = FY(2025-12-31) + YTD(2026-01-01..2026-06-30) - prior YTD",
+      "state": "DERIVED",
+      "value": 18210000000,
+      "tag": "OCF - capex",
+      "formula": "OCF - capex",
+      "accn": "0001551152-26-000026",
+      "ltm": true
+    },
+    {
+      "key": "ltm.ebitda",
+      "label": "EBITDA (LTM)",
+      "period": "LTM = FY(2025-12-31) + YTD(2026-01-01..2026-06-30) - prior YTD",
+      "state": "DERIVED",
+      "value": 17647000000,
+      "tag": "OperatingIncomeLoss + D&A",
+      "formula": "operating income + D&A",
+      "accn": "0001551152-26-000026",
+      "ltm": true
+    }
+  ],
+  "counts": {
+    "FOUND": 20,
+    "DERIVED": 5,
+    "NOT_AVAILABLE": 0
+  },
+  "by_reason": {},
+  "silent_gaps": 0
+}

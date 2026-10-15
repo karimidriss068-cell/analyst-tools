@@ -1,0 +1,129 @@
+{
+  "ticker": "MRK",
+  "filing": {
+    "form": "10-K",
+    "accession": "0000310158-26-000063",
+    "period": "2025-12-31",
+    "filed": "2026-02-24",
+    "file": "10-k-0000310158-26-000063.htm",
+    "sha256": "4b4906e6256eae492c1697d0b63b33668ab0eb9f6d10eff34ebef44caadbdc57"
+  },
+  "tool_period_end": "2025-12-31",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 65011000000,
+      "filing_row": "Sales",
+      "where": "Item 8, Consolidated Statement of Income Merck & Co (table #44), row \"Sales\"",
+      "status": "MATCH",
+      "filing_value": 65011000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 21218000000,
+      "filing_row": "Sales 65011 less Cost of sales 16382, Selling, general and administrative 10733, Research and development 15789, Restructuring costs 889",
+      "where": "Item 8, income statement: no operating-income line is presented",
+      "status": "EXPLAINED",
+      "note": "Filing does not present operating income. Independent build from the statement's own rows: Sales 65011 less Cost of sales 16382, Selling, general and administrative 10733, Research and development 15789, Restructuring costs 889 = 21,218 (millions). Tool value is DERIVED (Operating income (derived) = pretax income - non-operating items presented on the income statement (Other (income) expense, net) = 21,067 - (-151) = 21,218 USD m). Pre-tax income row \"Income Before Taxes\" 21067 vs tool 21067 -> MATCH.",
+      "filing_value": 21218000000
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 18254000000,
+      "filing_row": "Net Income Attributable to Merck & Co., Inc.",
+      "where": "Item 8, Consolidated Statement of Income Merck & Co (table #44), row \"Net Income Attributable to Merck & Co., Inc.\"",
+      "status": "MATCH",
+      "filing_value": 18254000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 7.28,
+      "filing_row": "Earnings per Common Share Assuming Dilution Attributable to Merck & Co., Inc. Common Shareholders",
+      "where": "Item 8, Consolidated Statement of Income Merck & Co (table #44), row label",
+      "status": "MATCH",
+      "filing_value": 7.28,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 16472000000,
+      "filing_row": "Net Cash Provided by Operating Activities",
+      "where": "Item 8, Consolidated Statement of Cash Flows Merck & Co (table #48), row \"Net Cash Provided by Operating Activities\"",
+      "status": "MATCH",
+      "filing_value": 16472000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": 4112000000,
+      "filing_row": "Capital expenditures",
+      "where": "Item 8, Consolidated Statement of Cash Flows Merck & Co (table #48), row \"Capital expenditures\"",
+      "status": "MATCH",
+      "filing_value": -4112000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 3.28,
+      "filing_row": "Cash dividends declared on common stock ($ 3.28 per share)",
+      "where": "Item 8, table #47 (amount in equity-statement label)",
+      "status": "MATCH",
+      "filing_value": 3.28,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 49339000000,
+      "filing_row": "Loans payable and current portion of long-term debt = 2589 + Long-Term Debt = 46750",
+      "where": "Item 8, Consolidated Balance Sheet Merck & Co (table #46), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 49339000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 44,
+      "heading": "Consolidated Statement of Income Merck & Co",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 16
+    },
+    "balance": {
+      "table_index": 46,
+      "heading": "Consolidated Balance Sheet Merck & Co",
+      "years": [
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 44
+    },
+    "cashflow": {
+      "table_index": 48,
+      "heading": "Consolidated Statement of Cash Flows Merck & Co",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 47
+    }
+  },
+  "notes": []
+}

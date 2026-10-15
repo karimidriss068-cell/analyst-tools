@@ -3,7 +3,7 @@
 const assert = require('assert');
 const fs = require('fs'), os = require('os'), path = require('path');
 const { createFetcher, SecHttpError } = require('../lib/refresh/fetcher');
-const { takeSnapshot, whatsNew, exhibitsFromIndex } = require('../lib/refresh/snapshot');
+const { takeSnapshot, whatsNew, exhibitsFromIndex, parseWatchlist } = require('../lib/refresh/snapshot');
 const fx = path.join(__dirname, 'fixtures/jnj');
 const queue = []; const test = (n, fn) => queue.push([n, fn]);
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'refresh-'));
@@ -102,6 +102,28 @@ test("what's new: a filing that appeared since the last snapshot is reported", a
   assert.equal(m.whats_new.first_snapshot, false);
   assert.deepEqual(m.whats_new.new_filings.map(x => x.accession), [newest]);
   assert.equal(m.whats_new.new_filings[0].form, r.form[0]);
+});
+test('companyfacts is reused (no download) when no new filing and the copy is fresh; re-downloaded when a filing appeared', async () => {
+  const out = tmp(), cache = tmp(); let factsHits = 0;
+  const base = fakeSec();
+  const counting = async url => { if (/companyfacts/.test(url)) factsHits++; return base(url); };
+  let t = Date.parse('2026-10-15T12:00:00Z');
+  const mk = () => createFetcher({ userAgent: UA, cacheDir: cache, fetchImpl: counting, sleep: noSleep().sleep, minIntervalMs: 0, now: () => t });
+  await takeSnapshot({ ticker: 'JNJ', fetcher: mk(), outDir: out, now: () => new Date(t) });
+  t += 3600e3;
+  const m2 = await takeSnapshot({ ticker: 'JNJ', fetcher: mk(), outDir: out, now: () => new Date(t) });
+  assert.equal(factsHits, 1, 'second run must not re-download companyfacts');
+  assert.equal(m2.files.find(f => f.name === 'companyfacts.json').reused_no_new_filings, true);
+  t += 30 * 3600e3; // older than 24 h -> download again
+  await takeSnapshot({ ticker: 'JNJ', fetcher: mk(), outDir: out, now: () => new Date(t) });
+  assert.equal(factsHits, 2);
+});
+test('watchlist parser ignores comment lines (regression: comment words were fetched as tickers)', () => {
+  const real = fs.readFileSync(path.join(__dirname, '../config/watchlist.txt'), 'utf8');
+  const l = parseWatchlist(real);
+  assert.equal(l.length, 25); assert.deepEqual(l.slice(0, 5), ['JNJ', 'PFE', 'MRK', 'LLY', 'ABBV']);
+  assert.ok(!l.includes('RUN') && !l.includes('BY') && !l.includes('NPM'));
+  assert.deepEqual(parseWatchlist('# c\nAAPL, msft # trailing\n\n  brk-b'), ['AAPL', 'MSFT', 'BRK-B']);
 });
 test('whatsNew: nothing new when the accession list is unchanged', () => {
   const prev = { taken_at: 'x', known_accessions: ['a', 'b'], companyfacts_sha256: 'h' };

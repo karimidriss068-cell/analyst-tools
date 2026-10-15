@@ -71,3 +71,8 @@ input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px rgba(var(--gold-a),
 /* When WebGL is skipped (save-data / low-mem mobile), keep a soft CSS glow */
 .hero.fx-css-only:after,.phead.fx-css-only:after{height:2px;background:linear-gradient(90deg,transparent,rgba(var(--neon-a),.7),rgba(var(--gold-a),.9),rgba(var(--neon-a),.7),transparent);box-shadow:0 0 24px rgba(var(--neon-a),.45)}
 .hero.fx-css-only{background:radial-gradient(900px 420px at 88% -10%,rgba(var(--gold-a),.28),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(27,74,53,.95),transparent 65%),radial-gradient(500px 320px at 70% 40%,rgba(var(--neon-a),.08),transparent 70%),linear-gradient(160deg,#07140f 0%,#0d2a1f 58%,#0a1f16 100%)}
+
+/* a11y (Phase 2 triage): hero secondary links were dark gold on dark green (2.48:1); chip label ran into its description */
+.hero .path-sec a{color:#dcc18c;text-decoration-color:rgba(220,193,140,.55)}
+.hero .path-sec a:hover{color:#f7f5ee}
+.depth-chips .chip b{margin-right:.7em}

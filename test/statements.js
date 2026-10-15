@@ -1,0 +1,38 @@
+'use strict';
+// Independent statement reader: reads JNJ FY2025 10-K HTML tables (no XBRL facts). Run: node test/statements.js
+const assert = require('assert');
+const fs = require('fs'), path = require('path');
+const S = require('../lib/audit/statements');
+const html = fs.readFileSync(path.join(__dirname, 'fixtures/jnj/10k/main.htm'), 'utf8');
+let pass = 0, fail = 0; const test = (n, fn) => { try { fn(); console.log('  PASS', n); pass++; } catch (e) { console.error('  FAIL', n, '-', e.message); fail++; } };
+const { statements: st } = S.findStatements(html);
+test('number parser: parentheses negative, dash zero, commas and $', () => {
+  assert.equal(S.parseNum('(1,234.5)'), -1234.5); assert.equal(S.parseNum('$ 25,399'), 25399); assert.equal(S.parseNum('—'), 0); assert.equal(S.parseNum('abc'), null);
+});
+test('finds the three primary statements', () => { assert.ok(st.income && st.balance && st.cashflow, Object.keys(st).join()); });
+test('income statement: scale millions, latest year 2025 first', () => { assert.equal(st.income.scale, 1e6); assert.equal(Math.max(...st.income.years), 2025); });
+test('reads sales to customers from the table (94,193)', () => assert.equal(S.readRow(st.income, [/^sales to customers$/i]).value, 94193));
+test('reads net earnings from the table (26,804)', () => assert.equal(S.readRow(st.income, [/^net earnings$/i]).value, 26804));
+test('reads cash dividends paid from the cash-flow table (12,381 as an outflow)', () => { const r = S.readRow(st.cashflow, [/dividends to shareholders|cash dividends|dividends paid/i]); assert.equal(Math.abs(r.value), 12381); });
+test('reports which table and heading a figure came from', () => { const d = S.describe(st.income); assert.ok(d.table_index >= 0 && /statements? of earnings|income/i.test(d.heading || ''), JSON.stringify(d)); });
+test('dividends per share from the equity-statement label: JNJ 5.14 (last row = latest year)', () => {
+  const r = S.readDividendPerShare(S.tables(html), null, 2025); assert.equal(r.value, 5.14);
+});
+test('dividends per share from MD&A prose', () => {
+  const r = S.readDividendPerShare([], 'Cash dividends declared per common share totaled $ 6.65 in 2025, $ 6.29 in 2024', 2025); assert.equal(r.value, 6.65);
+  assert.equal(S.readDividendPerShare([], 'Cash dividends declared per common share totaled $ 6.65 in 2025', 2024), null);
+});
+test('diluted EPS under a header section (PFE style)', () => {
+  const stmt = { table: { rows: [['Revenues'], ['Total revenues', '62,579', '63,627'], ['Earnings per common share--diluted :'], ['Net income attributable to Pfizer Inc. common shareholders', '1.36', '1.41'], ['Weighted-average shares--diluted', '5,713', '5,700']] }, years: [2025, 2024] };
+  assert.equal(S.readDilutedEps(stmt).value, 1.36);
+});
+test('operating income row-build skips subtotals, interest/other lines and unlabeled totals (LLY style)', () => {
+  const stmt = { table: { rows: [['Revenue', '65,179'], ['Cost of sales', '11,052'], ['Research and development', '13,337'], ['Marketing, selling, and administrative', '11,094'], ['Acquired in-process research and development', '2,910'], ['Asset impairment, restructuring, and other special charges', '484'], ['Other-net, (income) expense', '571'], ['39,448'], ['Income before income taxes', '25,731']] }, years: null };
+  const rb = S.operatingIncomeRowBuild(stmt, [/^revenue$/i], [/before income taxes/i]);
+  assert.equal(rb.value, 26302);
+});
+test('footnote markers and "(Note 7)" suffixes do not defeat label matching', () => {
+  assert.equal(S.normLabel('Loans and notes payable (Note 7)'), 'Loans and notes payable');
+  assert.equal(S.normLabel('Cost of sales (a), (b)'), 'Cost of sales');
+});
+console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

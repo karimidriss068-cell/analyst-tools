@@ -5,14 +5,15 @@
 // env: SEC_USER_AGENT="Your Name you@example.com" (required, SEC rule), SNAPSHOT_DIR (default ./snapshots), SEC_CACHE_DIR (default ./.cache/sec)
 const fs = require('fs'), path = require('path');
 const { createFetcher } = require('../lib/refresh/fetcher');
-const { takeSnapshot } = require('../lib/refresh/snapshot');
+const { takeSnapshot, parseWatchlist } = require('../lib/refresh/snapshot');
 (async () => {
   const args = process.argv.slice(2);
   let tickers = args.filter(a => !a.startsWith('--'));
   if (args.includes('--watchlist')) {
     const f = path.join(__dirname, '..', 'config', 'watchlist.txt');
-    tickers = tickers.concat(fs.readFileSync(f, 'utf8').split(/\s+/).filter(x => x && !x.startsWith('#')));
+    tickers = tickers.concat(parseWatchlist(fs.readFileSync(process.env.WATCHLIST_FILE || f, 'utf8')));
   }
+  const li = args.indexOf('--limit'); if (li >= 0 && args[li + 1]) { const n = Number(args[li + 1]); tickers = tickers.filter(x => x !== args[li + 1]).slice(0, n); }
   if (!tickers.length) { console.error('usage: npm run refresh -- TICKER [TICKER...] | --watchlist'); process.exit(2); }
   const ua = process.env.SEC_USER_AGENT || 'AnalystTools/0.4 (educational test app; contact karimidriss068@gmail.com)';
   const root = path.join(__dirname, '..');

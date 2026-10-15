@@ -1,0 +1,129 @@
+{
+  "ticker": "ABBV",
+  "filing": {
+    "form": "10-K",
+    "accession": "0001551152-26-000008",
+    "period": "2025-12-31",
+    "filed": "2026-02-20",
+    "file": "10-k-0001551152-26-000008.htm",
+    "sha256": "fd69830b16258e5db9377f96dcbfc25c18f9dc4b096dca5c36aaf810353432a8"
+  },
+  "tool_period_end": "2025-12-31",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 61160000000,
+      "filing_row": "Net revenues",
+      "where": "Item 8, Consolidated Statements of Earnings (table #94), row \"Net revenues\"",
+      "status": "MATCH",
+      "filing_value": 61160000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 15075000000,
+      "filing_row": "Operating earnings",
+      "where": "Item 8, Consolidated Statements of Earnings (table #94), row \"Operating earnings\"",
+      "status": "MATCH",
+      "filing_value": 15075000000,
+      "delta": 0
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 4226000000,
+      "filing_row": "Net earnings attributable to AbbVie Inc.",
+      "where": "Item 8, Consolidated Statements of Earnings (table #94), row \"Net earnings attributable to AbbVie Inc.\"",
+      "status": "MATCH",
+      "filing_value": 4226000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 2.36,
+      "filing_row": "Diluted earnings per share attributable to AbbVie Inc.",
+      "where": "Item 8, Consolidated Statements of Earnings (table #94), row label",
+      "status": "MATCH",
+      "filing_value": 2.36,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 19030000000,
+      "filing_row": "Cash flows from operating activities",
+      "where": "Item 8, Consolidated Statements of Cash Flows (table #102), row \"Cash flows from operating activities\"",
+      "status": "MATCH",
+      "filing_value": 19030000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": 1214000000,
+      "filing_row": "Acquisitions of property and equipment",
+      "where": "Item 8, Consolidated Statements of Cash Flows (table #102), row \"Acquisitions of property and equipment\"",
+      "status": "MATCH",
+      "filing_value": -1214000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 6.65,
+      "filing_row": "MD&A text: \"Dividends Cash dividends declared per common share totaled $ 6.65 in 2025\"",
+      "where": "Item 8, MD&A text (prose)",
+      "status": "MATCH",
+      "filing_value": 6.65,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 67496000000,
+      "filing_row": "Short-term borrowings = 2499 + Current portion of long-term debt and finance lease obligations = 6056 + Long-term debt and finance lease obligations = 58941",
+      "where": "Item 8, Consolidated Balance Sheets (table #98), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 67496000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 94,
+      "heading": "Consolidated Statements of Earnings",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 22
+    },
+    "balance": {
+      "table_index": 98,
+      "heading": "Consolidated Balance Sheets",
+      "years": [
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 35
+    },
+    "cashflow": {
+      "table_index": 102,
+      "heading": "Consolidated Statements of Cash Flows",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 48
+    }
+  },
+  "notes": []
+}
