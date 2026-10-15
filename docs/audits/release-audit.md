@@ -1,0 +1,291 @@
+# Release audit
+
+Generated 2026-10-15 22:45:04 UTC by `npm run audit` (1.4 min). Branch `director-release`, commit 33b1e24.
+
+**Result: FAIL** - 192 PASS, 1 FAIL, 3 NOT VERIFIED (196 checks).
+
+Three outcomes only. **NOT VERIFIED** means the audit could not establish the result; each carries the reason and is never counted as PASS.
+
+| Group | PASS | FAIL | NOT VERIFIED |
+|---|---|---|---|
+| Tag gate (frozen memos) | 28 | 0 | 0 |
+| Number register (frozen memos) | 7 | 0 | 0 |
+| Unit and integration tests | 27 | 0 | 0 |
+| Exports (Word, PDF, Excel, HTML) | 36 | 0 | 2 |
+| Security | 12 | 0 | 0 |
+| Error cases | 13 | 0 | 0 |
+| Canaries (the gates must catch deliberate breakage) | 9 | 0 | 0 |
+| Browser (memo.html) | 20 | 0 | 0 |
+| Director traceability (F1-F7, live) | 33 | 1 | 0 |
+| Accuracy (figures vs the 10-K's own statements) | 7 | 0 | 1 |
+
+## FAIL
+
+| Group | Check | Detail |
+|---|---|---|
+| Director traceability (F1-F7, live) | F2 Upcoming opportunities / pipeline | no R&D / pipeline heading in this issuer's Item 1 (the discussion is in MD&A, which is not read); the memo shows NOT FOUND with the reason |
+
+## NOT VERIFIED
+
+| Group | Check | Reason |
+|---|---|---|
+| Exports (Word, PDF, Excel, HTML) | Excel formula results | formulas are recalculated by Excel on open (fullCalcOnLoad); this audit has no spreadsheet engine, so computed formula values were not independently evaluated |
+| Exports (Word, PDF, Excel, HTML) | Word / Acrobat rendering | no Microsoft Word or Acrobat in this environment; files were validated structurally (zip, XML parts, relationships, pdf-lib load) and the PDF pages were rasterised, not opened in the vendor applications |
+| Accuracy (figures vs the 10-K's own statements) | snapshot freshness | figures are read from the 10-K snapshot taken by `npm run refresh` on 2026-10-15 (not re-downloaded by this audit); the 10-K itself is static, but a 10-K/A filed later would not be seen |
+
+## PASS
+
+### Tag gate (frozen memos)
+
+| Check | Evidence |
+|---|---|
+| cvx-quick.json / director | 287 numeric units, all tagged, every [F] a link |
+| cvx-quick.json / default | 252 numeric units, all tagged, every [F] a link |
+| cvx-quick.json / boutique | 258 numeric units, all tagged, every [F] a link |
+| cvx-quick.json has 13 sections | 13 sections |
+| jnj-deep.json / director | 565 numeric units, all tagged, every [F] a link |
+| jnj-deep.json / default | 529 numeric units, all tagged, every [F] a link |
+| jnj-deep.json / boutique | 535 numeric units, all tagged, every [F] a link |
+| jnj-deep.json has 13 sections | 13 sections |
+| jpm-quick.json / director | 179 numeric units, all tagged, every [F] a link |
+| jpm-quick.json / default | 157 numeric units, all tagged, every [F] a link |
+| jpm-quick.json / boutique | 162 numeric units, all tagged, every [F] a link |
+| jpm-quick.json has 13 sections | 13 sections |
+| ko-quick.json / director | 292 numeric units, all tagged, every [F] a link |
+| ko-quick.json / default | 257 numeric units, all tagged, every [F] a link |
+| ko-quick.json / boutique | 263 numeric units, all tagged, every [F] a link |
+| ko-quick.json has 13 sections | 13 sections |
+| o-quick.json / director | 255 numeric units, all tagged, every [F] a link |
+| o-quick.json / default | 227 numeric units, all tagged, every [F] a link |
+| o-quick.json / boutique | 232 numeric units, all tagged, every [F] a link |
+| o-quick.json has 13 sections | 13 sections |
+| wmt-quick.json / director | 293 numeric units, all tagged, every [F] a link |
+| wmt-quick.json / default | 258 numeric units, all tagged, every [F] a link |
+| wmt-quick.json / boutique | 264 numeric units, all tagged, every [F] a link |
+| wmt-quick.json has 13 sections | 13 sections |
+| xom-quick.json / director | 271 numeric units, all tagged, every [F] a link |
+| xom-quick.json / default | 237 numeric units, all tagged, every [F] a link |
+| xom-quick.json / boutique | 243 numeric units, all tagged, every [F] a link |
+| xom-quick.json has 13 sections | 13 sections |
+
+### Number register (frozen memos)
+
+| Check | Evidence |
+|---|---|
+| cvx-quick.json | 148 numbers: status, source, display = value, counts reconcile |
+| jnj-deep.json | 207 numbers: status, source, display = value, counts reconcile |
+| jpm-quick.json | 101 numbers: status, source, display = value, counts reconcile |
+| ko-quick.json | 146 numbers: status, source, display = value, counts reconcile |
+| o-quick.json | 128 numbers: status, source, display = value, counts reconcile |
+| wmt-quick.json | 145 numbers: status, source, display = value, counts reconcile |
+| xom-quick.json | 135 numbers: status, source, display = value, counts reconcile |
+
+### Unit and integration tests
+
+| Check | Evidence |
+|---|---|
+| test/peers.js | 7 passed |
+| test/jnj-phase1.js | 13 passed |
+| test/plausibility.js | 11 passed |
+| test/peerstats.js | 18 passed |
+| test/valuation-labels.js | 8 passed |
+| test/decision.js | 14 passed |
+| test/quarter.js | 12 passed |
+| test/segments.js | 12 passed |
+| test/story.js | 13 passed |
+| test/registry.js | 184 passed |
+| test/refresh.js | 17 passed |
+| test/freshness.js | 6 passed |
+| test/statements.js | 18 passed |
+| test/gaps-fixes.js | 5 passed |
+| test/face-debt.js | 21 passed |
+| test/coverage.js | 9 passed |
+| test/drivers.js | 19 passed |
+| test/valuation-views.js | 28 passed |
+| test/release.js | 15 passed |
+| test/template.js | 33 passed |
+| test/tags.js | 57 passed |
+| test/ai.js | 26 passed |
+| test/render-validate.js | 29 passed |
+| test/diff.js | 22 passed |
+| test/narrative.js | 22 passed |
+| test/earnings_quality.js | 25 passed |
+| test/filing-diff.js | 15 passed |
+
+### Exports (Word, PDF, Excel, HTML)
+
+| Check | Evidence |
+|---|---|
+| well-formedness checker rejects unclosed, mismatched and bad-entity XML |  |
+| cvx-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 67 KB |
+| cvx-quick.pdf: loads, has pages | 11 pages |
+| cvx-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 287 numeric rows tagged |
+| cvx-quick.html: 13 numbered sections and every number in the rendered text is tagged | 176 KB |
+| jnj-deep.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 125 KB |
+| jnj-deep.pdf: loads, has pages | 26 pages |
+| jnj-deep.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 564 numeric rows tagged |
+| jnj-deep.html: 13 numbered sections and every number in the rendered text is tagged | 334 KB |
+| jpm-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 55 KB |
+| jpm-quick.pdf: loads, has pages | 9 pages |
+| jpm-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Model, Comps, Financials, Sector, Verification, Sources; 179 numeric rows tagged |
+| jpm-quick.html: 13 numbered sections and every number in the rendered text is tagged | 133 KB |
+| ko-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 70 KB |
+| ko-quick.pdf: loads, has pages | 11 pages |
+| ko-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 292 numeric rows tagged |
+| ko-quick.html: 13 numbered sections and every number in the rendered text is tagged | 181 KB |
+| o-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 67 KB |
+| o-quick.pdf: loads, has pages | 11 pages |
+| o-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Sector, Verification, Sources; 255 numeric rows tagged |
+| o-quick.html: 13 numbered sections and every number in the rendered text is tagged | 163 KB |
+| wmt-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 68 KB |
+| wmt-quick.pdf: loads, has pages | 10 pages |
+| wmt-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 293 numeric rows tagged |
+| wmt-quick.html: 13 numbered sections and every number in the rendered text is tagged | 178 KB |
+| xom-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 66 KB |
+| xom-quick.pdf: loads, has pages | 11 pages |
+| xom-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 271 numeric rows tagged |
+| xom-quick.html: 13 numbered sections and every number in the rendered text is tagged | 169 KB |
+| jpm-quick.xlsx: no error cells | 18 formulas, 0 error values stored |
+| cvx-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
+| wmt-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
+| ko-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
+| xom-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
+| jnj-deep.xlsx: no error cells | 919 formulas, 0 error values stored |
+| o-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
+
+### Security
+
+| Check | Evidence |
+|---|---|
+| tracked file names | 359 tracked files: no .env, key, archive or certificate files |
+| tracked file contents | no key, token or private-key patterns |
+| no AlphaSense material | no tracked source or test file mentions it |
+| git history | 24 commits, all added lines scanned: no secret patterns |
+| .gitignore | covers .env, node_modules, *.tgz |
+| API key name absent from browser code | 16 files in public/ do not reference it |
+| npm audit | info 0, low 0, moderate 2, high 0, critical 0; 167 dependencies |
+| npm audit: moderate/low findings | listed, not failing: exceljs, uuid |
+| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 123 ms |
+| SEC User-Agent with contact | "AnalystTools/0.1 (educational test app; contact karimidriss068@gmail.com)" on all 24 requests |
+| SEC 429 handling | sec_rate_limited after 3 tries with back-off 7.3s |
+| no SEC request bypasses the limiter | 6 other fetch call sites, none targets sec.gov |
+
+### Error cases
+
+| Check | Evidence |
+|---|---|
+| unknown ticker | HTTP 404 unknown_ticker: Ticker "ZZZZQ" was not found in SEC EDGAR's company_tickers.json (US-listed SEC  |
+| bad depth | HTTP 400 bad_depth |
+| missing ticker | HTTP 400 bad_ticker |
+| hostile ticker string | HTTP 400 bad_ticker |
+| render with a malformed memo | HTTP 400 bad_memo |
+| bad NM limits via API | garbage limits fall back to 60/80/30: {"ev_to_ebitda":60,"pe_ratio":80,"ev_to_revenue":30} |
+| bad NM limits (unit) | {"ev_to_ebitda":60,"pe_ratio":80,"ev_to_revenue":30} |
+| settings: empty object | all four formats render; defaults applied |
+| settings: null | all four formats render; defaults applied |
+| settings: hostile values | all four formats render; defaults applied |
+| SEC unreachable (simulated): fetch layer | 502 sec_unreachable: Could not reach SEC EDGAR: getaddrinfo ENOTFOUND www.sec.gov |
+| SEC unreachable (simulated): API response | HTTP 502 sec_unreachable |
+| ticker with no filings | clean refusal: HTTP 422 no_financials: The financial-statements module failed, so a memo cannot be assembled for NOFIL. |
+
+### Canaries (the gates must catch deliberate breakage)
+
+| Check | Evidence |
+|---|---|
+| baseline is clean | unbroken JNJ memo: 0 tag violations, 0 register findings |
+| canary 1: untagged number | caught: 1 violation(s) |
+| canary 2: wrong value in the register | caught: lq.sales: display "$25.4B" does not equal value 27176.93 |
+| canary 3: SOURCED number without a source | caught: lq.sales: SOURCED number has no source |
+| canary 4: [F] tag without a link | caught: 5 violation(s) |
+| canary 5: AI sentence with an invented number | caught: number "17.3%" does not match any computed value |
+| canary 6: a section heading removed | caught: sections now 1,2,3,4,5,6,8,9,10,11,12,13 |
+| canary 7: implausible release scale | caught: rows shown 0 |
+| canary 8: the audit command itself exits non-zero when broken | caught: --break untagged -> exit 1, --break value -> exit 1, --break source -> exit 1 |
+
+### Browser (memo.html)
+
+| Check | Evidence |
+|---|---|
+| test/smoke-browser.js | JNJ flow, drivers, release tables, peer toggle (desktop) |
+| test/smoke-phase4.js | settings NM limits -> memo -> 13-section tagged preview |
+| test/smoke-phase5.js | click-to-source, verification, coverage, AI off/on (mock) |
+| desktop.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-15 |
+| desktop.no_horizontal_overflow | scrollWidth 1280 at 1280px |
+| desktop.peer_toggle | excluded LLY: included 3 -> 2 |
+| desktop.assumption_edit | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |
+| desktop.verification_panel | 164 numbers, 139 SEC links |
+| desktop.coverage_panel | 25 metrics; 19 found, 6 derived, 0 not available; silent gaps: 0. |
+| desktop.source_links | 41 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
+| desktop.word_download | JNJ_quick_memo_2026-10-15.docx 79 KB, zip header ok |
+| desktop.browser_errors | none |
+| mobile.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-15 |
+| mobile.no_horizontal_overflow | scrollWidth 390 at 390px |
+| mobile.peer_toggle | excluded LLY: included 3 -> 2 |
+| mobile.assumption_edit | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |
+| mobile.verification_panel | 164 numbers, 139 SEC links |
+| mobile.coverage_panel | 25 metrics; 19 found, 6 derived, 0 not available; silent gaps: 0. |
+| mobile.source_links | 41 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
+| mobile.browser_errors | none |
+
+### Director traceability (F1-F7, live)
+
+| Check | Evidence |
+|---|---|
+| F1 What's going well | 5 items, e.g. Innovative Medicine / Oncology: revenue $25.4B, +22.1% vs prior year, 26.9% of revenue. |
+| F1 What's getting worse | 5 items, e.g. STELARA (Immunology): revenue $6.1B, -41.3%, 6.5% of revenue. |
+| F1 Key debate / what drives the stock | 3 items, e.g. The share price implies 13.2% annual growth for years 1-5, against a 5.6% revenue CAGR over the last 3 fiscal years (this uses PLACEHOLDER WACC and terminal growth, so treat the gap as a question, not a conclusion). |
+| F2 Major drugs / device businesses with growth | 5 contributors: DARZALEX, TREMFYA, CARVYKTI |
+| F2 Contribution to total growth | DARZALEX: 3.02 pp of 6.0% total growth |
+| F2 Link to profit and cash flow | 2 segments with profit / capex / D&A |
+| F2 Competition | 10-K passage under "Competition" (702 chars) |
+| F3 3-year cash-flow projection, editable | 3 projected years; editable in #ptab |
+| F3 Dividend sustainability (payout on earnings and FCF, coverage) | payout 46.2% of NI, 62.9% of FCF; 3 case readings |
+| F3 Buybacks | FY2025 $5,953M |
+| F3 Share count falling? | -9.1% FY2021-FY2025 |
+| F3 Debt rising/falling | net debt change $25.7B FY2021-FY2025 |
+| F3 ROIC vs cost of capital, formula shown | ROIC 19.0% vs 9.0% (placeholder) |
+| F4 Dividends found | $12,381M, PaymentsOfOrdinaryDividends |
+| F4 Operating profit | $25,287M (derived) |
+| F4 ROIC present | 19.0% |
+| F4 R&D not too low | $14,665M = 15.6% of revenue |
+| F5 No over/undervalued label on placeholders | call=null; placeholders=true |
+| F5 Which assumptions lead to which outcome | 5x5 grid at WACC 9.0% |
+| F5 Plain-words reverse DCF | At $253.28 the price implies 13.2% a year for 5 years (then fading to 2.5% by year 10) at a 9.0% discount rate (PLACEHOL |
+| F5 Editable assumptions kept | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |
+| F6 Extreme valuations handled | P/E: n=3, 2 negative, 2 extreme excluded; limits {"ev_to_ebitda":60,"pe_ratio":80,"ev_to_revenue":30}; median+IQR |
+| F6 Outliers listed and toggleable | excluded LLY: included 3 -> 2 |
+| F6 Similar business mix and growth | 8 peers scored; mix measured for 1, "not measured" for the rest |
+| F6 Visible "why this peer" | 7 included peers each with 4+ reasons |
+| F7 What changed in latest quarter | sales MATCH, eps MATCH |
+| F7 Banner when newer results exist | Newer results exist: the Q3 2026 earnings release was filed on 2026-10-13 (8-K 0000200406-26-000189), after th |
+| F7 Reported vs adjusted, GAAP-to-adjusted gap | 9 reconciling items; reported + items = adjusted: true |
+| F7 Segment growth reported vs operational | 6 rows with reported and operational growth |
+| F7 Guidance raised/lowered/reiterated, quoted | 5 guidance rows, 2 quoted statements |
+| F7 Does it change the outlook | Guidance table: 5 of 5 items raised, 0 lowered, 0 unchanged versus July 29, 2026. |
+| Keep Sources shown | 14 section source lines; 0 [F] without a link |
+| Keep Honest "not found" | coverage silent gaps 0; 0 not-found lines, all coded |
+
+### Accuracy (figures vs the 10-K's own statements)
+
+| Check | Evidence |
+|---|---|
+| JNJ | JNJ 8/8 match/explained |
+| AAPL | AAPL 8/8 match/explained |
+| KO | KO 8/8 match/explained |
+| JPM | JPM 8/8 match/explained |
+| HD | HD 8/8 match/explained |
+| CVX | CVX 8/8 match/explained |
+| WMT | WMT 8/8 match/explained |
+
+## How this audit can fail
+
+Canary checks run the same gate functions the real checks use on deliberately broken copies of a frozen memo (an untagged number, a wrong value, a missing source, an unlinked [F], an invented AI number, a dropped section, an implausible release scale). A canary PASSES only if the gate caught the breakage. The last canary runs this audit as a subprocess with `--break untagged|value|source` and requires exit code 1.
+
+Run: `npm run audit` (full, needs network), `npm run audit -- --offline`, `npm run audit -- --only gates`.
+
+## Scope notes
+
+- Live checks use SEC EDGAR through the local server on this machine at the time of the run; they describe that run, not a guarantee for other tickers or dates.
+- Browser tests are Chromium via Playwright (desktop 1280 px and mobile 390 px).
+- Frozen memos: cvx-quick, jnj-deep, jpm-quick, ko-quick, o-quick, wmt-quick, xom-quick.
+

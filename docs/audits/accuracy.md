@@ -358,3 +358,13 @@ USD figures MATCH when equal after the statement's own rounding (+/- 0.51 of the
 | Dividends per share | 4.00 | 4.00 | Item 8, table #188 (table row with year columns); Dividends paid per common share (dollars) | MATCH |
 | Total debt | 43,537m | 43,537m | Item 8, CONSOLIDATED BALANCE SHEET (table #177), debt rows summed; Notes and loans payable = 9296 + Long-term debt = 34241 | MATCH |
 
+## Re-run log
+
+Each row is one run of `npm run verify` (the release audit re-runs it). Figures come from the 10-K snapshot named in the last column and are compared with the 10-K's own statement tables.
+
+| When | Result per ticker (matched/total) | Snapshot |
+|---|---|---|
+| 2026-10-15 22:45 UTC | JNJ 8/8, AAPL 8/8, KO 8/8, JPM 8/8, HD 8/8, CVX 8/8, WMT 8/8 | 2026-10-15T13-10-33-804Z, 2026-10-15T13-20-34-757Z, 2026-10-15T13-20-32-395Z, 2026-10-15T13-23-09-095Z, 2026-10-15T13-30-44-519Z, 2026-10-15T13-23-15-179Z, 2026-10-15T13-30-45-472Z |
+| 2026-10-15 22:42 UTC | JNJ 8/8, AAPL 8/8, KO 8/8, JPM 8/8, HD 8/8, CVX 8/8, WMT 8/8 | 2026-10-15T13-10-33-804Z, 2026-10-15T13-20-34-757Z, 2026-10-15T13-20-32-395Z, 2026-10-15T13-23-09-095Z, 2026-10-15T13-30-44-519Z, 2026-10-15T13-23-15-179Z, 2026-10-15T13-30-45-472Z |
+| 2026-10-15 22:37 UTC | AAPL 8/8, JNJ 8/8, KO 8/8, JPM 8/8, HD 8/8, CVX 8/8, WMT 8/8 | 2026-10-15T13-20-34-757Z, 2026-10-15T13-10-33-804Z, 2026-10-15T13-20-32-395Z, 2026-10-15T13-23-09-095Z, 2026-10-15T13-30-44-519Z, 2026-10-15T13-23-15-179Z, 2026-10-15T13-30-45-472Z |
+

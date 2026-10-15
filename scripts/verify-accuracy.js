@@ -206,7 +206,7 @@ function readFilingFinancial(html, toolFin) {
 }
 
 function render() {
-  const files = fs.readdirSync(dataDir).filter(f => f.endsWith('.json')).sort();
+  const files = fs.readdirSync(dataDir).filter(f => f.endsWith('.json') && !f.startsWith('_')).sort();
   const L = ['# Accuracy audit (independent verification)', '',
     'Method: the tool\'s figure (companyfacts-based pipeline, latest fiscal year) is compared with the number printed in the **10-K\'s own financial-statement tables**, read from the filing HTML by `lib/audit/statements.js` (no XBRL facts used).',
     'USD figures MATCH when equal after the statement\'s own rounding (+/- 0.51 of the presentation unit); per-share figures when equal to the cent. `EXPLAINED` = the filing does not present the line and the tool value is DERIVED with an independently checked input. A ticker is reported **VERIFIED** only if every figure is MATCH or EXPLAINED, or is a DOCUMENTED GAP (the tool has no value and the coverage report lists it with a reason code; the filing does present the item). Industrial companies: revenue, operating income, net income, diluted EPS, operating cash flow, capex, dividends per share, total debt. REITs: capital expenditure is replaced by total assets. Financial companies (banks/insurers, where revenue/operating income/capex are not meaningful): net interest income, net income, diluted EPS, total assets, total deposits, shareholders\' equity, dividends per share, long-term debt.', ''];
@@ -229,7 +229,10 @@ function render() {
     body.push('');
     if (d.notes && d.notes.length) body.push(...d.notes.map(n => '> ' + n), '');
   }
+  let runs = []; try { runs = JSON.parse(fs.readFileSync(path.join(dataDir, '_runs.json'), 'utf8')); } catch (e) { /* none yet */ }
+  const runRows = runs.slice().reverse().slice(0, 12).map(r => `| ${r.at.slice(0, 16).replace('T', ' ')} UTC | ${r.results.map(x => `${x.ticker} ${x.matched}/${x.total}${x.gap ? '+' + x.gap + 'gap' : ''}`).join(', ')} | ${[...new Set(r.results.map(x => x.snapshot))].join(', ')} |`);
   L.push('## Summary', '', '| Ticker | Filing | Period | Matched | Status |', '|---|---|---|---|---|', ...sum, '', ...body);
+  if (runRows.length) L.push('## Re-run log', '', 'Each row is one run of `npm run verify` (the release audit re-runs it). Figures come from the 10-K snapshot named in the last column and are compared with the 10-K\'s own statement tables.', '', '| When | Result per ticker (matched/total) | Snapshot |', '|---|---|---|', ...runRows, '');
   fs.writeFileSync(path.join(root, 'docs', 'audits', 'accuracy.md'), L.join('\n') + '\n');
 }
 
@@ -237,6 +240,7 @@ if (require.main === module) {
   const tickers = process.argv.slice(2).filter(a => !a.startsWith('--')).map(s => s.toUpperCase());
   if (!tickers.length && !process.argv.includes('--render')) { console.error('usage: npm run verify -- TICKER [...]  (needs a snapshot from `npm run refresh`)'); process.exit(2); }
   let bad = 0;
+  const runLog = [];
   for (const t of tickers) {
     let ptr; try { ptr = JSON.parse(fs.readFileSync(path.join(snapDir, t, 'LATEST.json'), 'utf8')); } catch (e) { console.error(`${t}: no snapshot`); bad++; continue; }
     const man = JSON.parse(fs.readFileSync(path.join(ptr.dir, 'manifest.json'), 'utf8'));
@@ -266,7 +270,12 @@ if (require.main === module) {
     const g = rec.figures.filter(x => x.status === 'MATCH' || x.status === 'EXPLAINED').length;
     const gd = rec.figures.filter(x => x.status === 'GAP_DOCUMENTED').length;
     console.log(`${t.padEnd(5)} ${g}/${rec.figures.length} match/explained${gd ? ' + ' + gd + ' documented gap' : ''}` + rec.figures.filter(x => !['MATCH', 'EXPLAINED', 'GAP_DOCUMENTED'].includes(x.status)).map(x => `\n      ${x.label}: ${x.status} tool=${x.tool} filing=${x.filing_value} (${x.where || 'not found'})`).join(''));
+    runLog.push({ ticker: t, matched: g, gap: gd, total: rec.figures.length, snapshot: path.basename(ptr.dir), accession: k.accession });
     if (g + gd < rec.figures.length) bad++;
+  }
+  if (runLog.length) { // append to the re-run log shown at the bottom of accuracy.md
+    const lp = path.join(dataDir, '_runs.json'); let prev = []; try { prev = JSON.parse(fs.readFileSync(lp, 'utf8')); } catch (e) { /* first run */ }
+    prev.push({ at: new Date().toISOString(), results: runLog }); fs.writeFileSync(lp, JSON.stringify(prev.slice(-30), null, 1));
   }
   render();
   process.exit(bad ? 1 : 0);

@@ -13,3 +13,6 @@ node_modules/
 # local data pulled by npm run refresh
 snapshots/
 .cache/
+.env
+.env.*
+!.env.example

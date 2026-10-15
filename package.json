@@ -20,6 +20,7 @@
     "shots:memo": "node scripts/shots-memo.js http://localhost:3939 docs/audits/screenshots JNJ quick",
     "refresh": "node scripts/refresh.js",
     "coverage": "node scripts/coverage.js",
-    "verify": "node scripts/verify-accuracy.js"
+    "verify": "node scripts/verify-accuracy.js",
+    "audit": "node scripts/release-audit.js"
   }
 }
