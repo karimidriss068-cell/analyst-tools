@@ -38,12 +38,33 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     if (!drv.some(r => /DARZALEX/.test(r) && /pp/.test(r))) throw new Error('growth-driver table missing DARZALEX contribution: ' + drv.slice(0, 3).join(' / '));
     if (drv.some(r => /DARZALEXMember|Member\b/.test(r))) throw new Error('raw XBRL member names leaked into the driver table');
     console.log('  drivers rows:', drv.length - 1);
+    // F7: reported vs adjusted with the company's reconciliation, operational growth, guidance changes
+    const rec = await pg.$$eval('#recon tr', rs => rs.map(r => r.textContent.replace(/\s+/g, ' ').trim()));
+    if (rec.length < 5 || !rec.some(r => /Adjusted Net Earnings/i.test(r))) throw new Error('reconciliation table missing: ' + rec.join(' / '));
+    const opg = await pg.$$eval('#opgrowth tr', rs => rs.length);
+    const gd = await pg.$$eval('#guidance tr', rs => rs.map(r => r.textContent.replace(/\s+/g, ' ').trim()));
+    if (opg < 4) throw new Error('operational growth table too short: ' + opg);
+    if (!gd.some(r => /RAISED/.test(r))) throw new Error('guidance table lacks a RAISED row: ' + gd.join(' / '));
+    console.log('  recon rows:', rec.length - 1, '| operational-growth rows:', opg - 1, '| guidance rows:', gd.length - 1);
     // F3 / F5: three cases with dividend cover, assumption-to-outcome grid, business translation
     const ot = await pg.$$eval('#otable tr', rs => rs.length);
     if (ot !== 6) throw new Error('outcome grid should have a header and 5 growth rows, got ' + ot);
     const body2 = await pg.textContent('#decbox');
     for (const must of ['Three cases', 'FCF / dividends', 'What would have to happen in the business', 'Which assumptions lead to which outcome']) if (!body2.includes(must)) throw new Error('missing in decision box: ' + must);
     if (/overvalued|undervalued/i.test(await pg.textContent('#sbox'))) { /* summary may only mention them inside the conditional boundaries */ }
+    // F6: peers with a visible "why", and a working include/exclude toggle that changes the statistics
+    const peerRows = await pg.$$eval('#peer-toggle tr[data-tk]', rs => rs.map(r => ({ tk: r.dataset.tk, on: r.querySelector('.peer-use').checked, txt: r.textContent.replace(/\s+/g, ' ').trim() })));
+    if (peerRows.length < 3) throw new Error('peer toggle table has too few peers: ' + peerRows.length);
+    if (!peerRows.filter(r => r.on).every(r => /Why:/.test(r.txt))) throw new Error('an included peer shows no "why": ' + JSON.stringify(peerRows.find(r => r.on && !/Why:/.test(r.txt))));
+    const medianBefore = await pg.evaluate(() => (S.memo.data.val.peer_stats.ev_to_ebitda || {}).median);
+    const victim = peerRows.find(r => r.on).tk;
+    await pg.click(`#peer-toggle tr[data-tk="${victim}"] .peer-use`);
+    await pg.click('#peer-refresh');
+    await pg.waitForFunction(v => { const r = document.querySelector(`#peer-toggle tr[data-tk="${v}"]`); return r && !r.querySelector('.peer-use').checked && /Excluded by you/.test(r.textContent); }, victim, { timeout: 240000 });
+    const medianAfter = await pg.evaluate(() => (S.memo.data.val.peer_stats.ev_to_ebitda || {}).median);
+    const nIncl = await pg.evaluate(() => S.memo.data.val.peers.filter(p => p.included !== false).length);
+    console.log('  peers:', peerRows.length, '| excluded', victim, '| EV/EBITDA median', medianBefore, '->', medianAfter, '| included now', nIncl);
+    if (medianBefore === medianAfter && peerRows.filter(r => r.on).length > 2) throw new Error('excluding a peer did not change the peer statistics');
     await pg.click('#asof summary');
     const asof = await pg.$$eval('#asof table tr', rs => rs.length - 1);
     if (asof < 6) throw new Error('data-as-of table has too few rows: ' + asof);

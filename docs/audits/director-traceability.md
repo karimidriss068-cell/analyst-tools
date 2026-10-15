@@ -32,15 +32,15 @@ Evidence key: **T** = offline test (`npm test`, JNJ fixtures in `test/fixtures/j
 | F5 | Plain-words reverse DCF | `model.js reverseSummary` | `test/decision.js` (T) | L: "implies 13.3% growth years 1-5" | PARTIAL | no "for Y years / business would need to..." (revenue, margin, FCF in $) |
 | F5 | Editable assumptions kept | `memo.html #atab` | none automated | - | PARTIAL | no B |
 | F6 | Extreme valuations handled | `peerstats.js` NM thresholds, median/IQR | `test/peerstats.js` (T) | L: JNJ P/E n=3, 2 NM extreme | PARTIAL | thresholds (60x/80x/30x) are my choice, not validated across sectors |
-| F6 | Outliers listed and toggleable | `peer-toggle` table in `memo.html`; `exclude`/`include` params | `test/peerstats.js` (logic only) | - | PARTIAL | UI never driven in a browser; API toggle path not run live |
-| F6 | Similar business mix and growth | `peerstats.similarity` (margin, growth, size, SIC) | `test/peerstats.js` (T, synthetic) | L: LLY .60, MRK .74, ABBV .94, BMY .92, ABT .83 | PARTIAL | No segment mix; auto-exclusion never fired on real peers |
-| F6 | Visible "why this peer" | similarity score + reason on exclusion | (T) | L (scores only) | PARTIAL | included peers show only "Included"; no component breakdown in UI |
+| F6 | Outliers listed and toggleable | `peer-toggle` table in `memo.html`; `exclude`/`include` params | `test/peerstats.js`; `test/smoke-browser.js` (unticks a peer, Refresh valuation, asserts row state and statistics) | L: JNJ LLY excluded, EV/EBITDA median 34.26 -> 34.27, included 3 -> 2 | DONE (browser-driven) | toggle path ran against live data once |
+| F6 | Similar business mix and growth | `peerstats.similarity` (sic, size, growth, margin, R&D, gross margin, revenue mix) | `test/peerstats.js` (18) | L: scores shown; mix only at deep depth | PARTIAL | revenue-mix enrichment is deep-only and NOT exercised live |
+| F6 | Visible "why this peer" | `peerstats.why()`; `memo.html` peer table column | `test/peerstats.js`; smoke asserts every included peer shows "Why:" | L (browser) | DONE | |
 | F7 | What changed in latest quarter | `lib/memo/quarter.js`; `stageFilings` | `test/quarter.js` (T, JNJ Q3-26 8-K) | L: sales +5.9% YoY, +0.4% QoQ, NI -95.9%, MATCH vs 10-Q | PARTIAL | sales/NI/EPS only; parser keyed to one release layout |
 | F7 | Banner when newer results exist | `quarter.buildPanel`; docmodel; `memo.html` | (T) | L: banner for 8-K filed 2026-10-13 | PARTIAL | Banner only; financials still lag (not updated for the new quarter) |
-| F7 | Reported vs adjusted, GAAP-to-adjusted gap | none | none | none | MISSING | |
-| F7 | Segment growth reported vs operational | none | none | none | MISSING | |
-| F7 | Guidance raised/lowered/reiterated, quoted | none | none | none | MISSING | |
-| F7 | Does it change the outlook | none | none | none | MISSING | |
+| F7 | Reported vs adjusted, GAAP-to-adjusted gap | `lib/memo/release.js` reconciliation, `#recon` box | `test/release.js` (15); smoke asserts recon rows | L: JNJ items sum equals reported-vs-adjusted gap | DONE | parser verified on JNJ, ABBV, MSFT layouts only |
+| F7 | Segment growth reported vs operational | `release.growthRows`, `#opgrowth` | `test/release.js`; smoke asserts >=4 rows | L: JNJ 6 rows | DONE | |
+| F7 | Guidance raised/lowered/reiterated, quoted | `release.guidanceTables`, `guidanceSentences`, `#guidance` | `test/release.js`; smoke asserts RAISED row | L: JNJ 5/5 RAISED vs prior vintage | DONE | |
+| F7 | Does it change the outlook | `summarizeDetail.outlook` | `test/release.js` | L | PARTIAL | statement of change only; financials themselves still lag the quarter (disclosed) |
 | Keep | Sources shown | numbers register, Sources list, `ctx.src` | `test/template.js` (T) | L | PARTIAL | not click-through in app/DOCX (Phase 5) |
 | Keep | Honest "not found" | NOT_FOUND/FLAGGED/DERIVED statuses | (T) | L: 0 not found for JNJ | PARTIAL | no reason-code taxonomy yet (Phase 2) |
 

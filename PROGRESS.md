@@ -35,3 +35,9 @@ See the MISSING rows and "Program-level gaps" in the traceability file. Next: Ph
 ## Environment notes
 - SEC fetches from this machine are slow/intermittent (10-90 s); prefer fixtures for tests.
 - No secrets in repo; `ANTHROPIC_API_KEY` is optional and must never be committed.
+
+## Phase 3 batch C (F6/F7)
+- Peer table shows "Why:" per included peer; revenue-mix similarity is deep-depth only.
+- F7: `lib/memo/release.js` parses the 8-K release (reconciliation, operational growth, guidance vintages, verbatim sentences).
+- Defect found by the browser test: `F.n1` was not a function, so `showResult` threw before the peer editor rendered; fixed to `F.n(x,1)`.
+- Evidence: `npm test` all suites pass; `node test/smoke-browser.js` PASS incl. peer toggle (LLY excluded, median 34.26 -> 34.27).
