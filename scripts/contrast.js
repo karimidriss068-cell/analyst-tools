@@ -1,12 +1,12 @@
 // Rough WCAG AA contrast check of rendered text (solid backgrounds only; gradient/image backgrounds approximated by their base colour).
-const puppeteer = require('puppeteer-core'); const base = process.argv[2];
+const { chromium } = require('playwright'); const base = process.argv[2];
 const pages = ['', 'memo', 'tools', 'watchlist', 'compare', 'settings', 'docs', 'how-it-works', 'privacy', 'accuracy'];
 (async () => {
-  const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'], headless: 'new' });
+  const b = await chromium.launch();
   let bad = 0;
   for (const p of pages) {
-    const pg = await b.newPage(); await pg.setViewport({ width: 1440, height: 900 });
-    await pg.goto(base + '/' + p, { waitUntil: 'networkidle0' });
+    const pg = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+    await pg.goto(base + '/' + p, { waitUntil: 'networkidle' });
     await pg.evaluate(() => document.querySelectorAll('.rv').forEach(e => e.classList.add('in'))); await new Promise(r => setTimeout(r, 1200));
     const res = await pg.evaluate(() => {
       const parse = c => { const m = c.match(/[\d.]+/g).map(Number); return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 }; };
