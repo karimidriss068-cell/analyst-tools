@@ -68,13 +68,15 @@ const jnjMix = mixFrom('jnj/10k/main.htm', '2025-12-28'), abbvMix = mixFrom('abb
 test('mix overlap: JNJ (Oncology/Immunology/Neuroscience ...) shares real business lines with ABBV, none with MSFT', () => {
   const a = P.mixSimilarity(jnjMix, abbvMix), m = P.mixSimilarity(jnjMix, msftMix);
   assert.ok(a.overlap > 0.1 && a.shared.some(s => /immunology/i.test(s.label)) && a.shared.some(s => /oncology/i.test(s.label)), JSON.stringify(a.shared.slice(0, 3)));
-  assert.equal(m.overlap, 0);
+  assert.equal(m.overlap, null); assert.equal(m.measured, false); // no shared label = not measured, never 0%
 });
-test('mix is part of the similarity score: same financials but a different revenue mix ranks lower', () => {
+test('mix is part of the similarity score: a measured overlap ranks above an unmeasured one; unmeasured says so and is not scored as 0', () => {
   const t = row('JNJ', { mix: jnjMix, rd_intensity_pct: 16, gross_margin_pct: 68, operating_margin_pct: 27, revenue_growth_yoy_pct: 6 });
   const p1 = row('ABBV', { mix: abbvMix, rd_intensity_pct: 17, gross_margin_pct: 70, operating_margin_pct: 26, revenue_growth_yoy_pct: 7 });
   const p2 = row('MSFTX', { mix: msftMix, rd_intensity_pct: 17, gross_margin_pct: 70, operating_margin_pct: 26, revenue_growth_yoy_pct: 7 });
-  assert.ok(P.similarity(t, p1).score > P.similarity(t, p2).score + 0.05, P.similarity(t, p1).score + ' vs ' + P.similarity(t, p2).score);
+  const s1 = P.similarity(t, p1), s2 = P.similarity(t, p2);
+  assert.ok(s1.components.mix > 0.1 && s2.components.mix === undefined, 'mix component only when measured');
+  assert.ok(P.why(t, p2, s2).some(x => /not measured/.test(x)) && !P.why(t, p2, s2).some(x => /overlap 0%/.test(x)));
 });
 test('R&D intensity and gross margin enter the score (a 2% R&D generic vs a 16% R&D innovator)', () => {
   const t = row('JNJ', { rd_intensity_pct: 16, gross_margin_pct: 68 });

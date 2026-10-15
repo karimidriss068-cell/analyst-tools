@@ -16,8 +16,7 @@ const { diffSnapshots } = require('../lib/memo/diff');
 const { compare10Ks } = require('../lib/memo/filing-diff');
 const { listProviders } = require('../lib/providers');
 const sector = require('../lib/memo/sector');
-const { generateNarrative } = require('../lib/memo/narrative');
-const { generateStoryProse } = require('../lib/memo/story');
+const aiNarrative = require('../lib/ai/narrative');
 
 const FORMATS = { html: ['text/html; charset=utf-8', 'html'], docx: ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'docx'], pdf: ['application/pdf', 'pdf'], xlsx: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'xlsx'], json: ['application/json', 'json'], snapshot: ['application/json', 'snapshot.json'] };
 const MAX_BODY = 3.8 * 1024 * 1024;
@@ -106,8 +105,7 @@ module.exports = wrap(async (req, res) => {
     delete b.modules.sector;
     await addSector(b.modules, tk, sc);
     const memo = assemble({ modules: b.modules, depth: depthOf(b.depth), assumptions: b.assumptions, ticker: tk });
-    memo.narrative = await generateNarrative(memo);
-    memo.story_prose = await generateStoryProse(memo);
+    memo.ai = await aiNarrative.generate(memo);
     return sendJson(res, 200, { ok: true, memo, disclaimer: DISCLAIMER });
   }
   if (stage === 'diff') {
@@ -130,8 +128,7 @@ module.exports = wrap(async (req, res) => {
     const modules = await runAllStages(ticker, depth, peersOf(p.peers), p.provider, peersOf(p.exclude), peersOf(p.include), p.nm || null);
     await addSector(modules, ticker, sectorOf(p.sector));
     const memo = assemble({ modules, depth, assumptions: assumptionsFromQuery(p), ticker });
-    memo.narrative = await generateNarrative(memo);
-    memo.story_prose = await generateStoryProse(memo);
+    memo.ai = await aiNarrative.generate(memo);
     if (fmt === 'summary') {
       const qs = new URLSearchParams({ ticker, depth }); if (p.peers) qs.set('peers', peersOf(p.peers)); for (const k of ['probs', 'wacc', 'tg', 'growth', 'sector', 'firm', 'accent', 'template', 'analyst']) if (p[k] != null && p[k] !== '') qs.set(k, p[k]);
       const dl = f => `${baseUrl(req)}/api/memo?${qs}&format=${f}`;

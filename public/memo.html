@@ -83,6 +83,17 @@
   <div id="peer-editor" class="hide"></div>
   <div id="reverse-panel" class="hide"></div>
   <h3>Verification</h3><p class="field-help">How many figures we independently cross-checked. Full log is the last page of Word/PDF and the Excel “Verification” sheet.</p><div id="ver"></div>
+  <details class="disc" id="vlog-box"><summary><b>Verification log</b> <span class="note">every number in the memo, its source filing, status and how it was checked</span></summary>
+    <div class="inl" style="margin:8px 0"><label for="vlog-f" class="note">Show</label>
+      <select id="vlog-f"><option value="all">All numbers</option><option value="VERIFIED">Verified</option><option value="SOURCED">Sourced only</option><option value="DERIVED">Derived</option><option value="UNVERIFIED">Unverified</option><option value="NOT_FOUND">Not found</option><option value="MODEL">Model / assumptions</option></select>
+      <span class="note" id="vlog-n"></span></div>
+    <div class="tw" id="vlog-t"></div>
+    <h4>Cross-checks</h4><div class="tw" id="vlog-c"></div>
+  </details>
+  <details class="disc" id="cov-box"><summary><b>Coverage report</b> <span class="note">every metric is found, derived, or not available with a reason code</span></summary>
+    <div class="tw" id="cov-t"></div><p class="note" id="cov-n"></p>
+  </details>
+  <p class="note" id="ai-status"></p>
   <h3>Share link</h3>
   <div class="inl"><input id="share" readonly style="flex:1;min-width:220px"><button class="sec" id="copy" style="margin:0">Copy</button></div>
   <div class="inl" style="margin-top:6px"><label><input type="checkbox" id="sh-firm"> include firm name &amp; accent colour in the link (never the logo)</label></div>
@@ -238,7 +249,23 @@ function showResult(){
   const tmplKey=(['boutique','default'].includes(AT.settings.get().template)?AT.settings.get().template:'director');
   $('tmpl-note').innerHTML='Document template: <b>'+(tmplKey==='boutique'?'Boutique (13-section institutional)':tmplKey==='default'?'Classic (12 sections)':'Director review (13 sections, [F]/[E]/[O] tags)')+'</b> · change in <a href="/settings">Settings</a>. Applied to Word/PDF section order on download.';
   $('share').value=shareUrl();renderNotes();if(S.prior)doDiff();
-  showReversePanel();showPeerEditor();
+  showReversePanel();showPeerEditor();showAuditPanels();
+}
+function showAuditPanels(){
+  const m=S.memo,rows=m.numbers||[];
+  const link=n=>{const s=n.src;return s&&s.url?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer" title="'+esc((s.form||s.kind||'')+(s.filed?' filed '+s.filed:'')+(s.accn?' ('+s.accn+')':''))+'">'+esc((s.form||s.kind||'source')+(s.filed?' '+s.filed:''))+'</a>':'<span class="note">-</span>'};
+  const draw=()=>{const f=$('vlog-f').value;const sel=rows.filter(n=>f==='all'||n.status===f||(f==='MODEL'&&n.status==='ASSUMPTION'));
+    $('vlog-n').textContent=sel.length+' of '+rows.length+' numbers';
+    $('vlog-t').innerHTML='<table><tr><th class="l">Item</th><th>Value</th><th class="l">Source filing</th><th class="l">As of</th><th>Status</th><th class="l">How checked</th></tr>'+sel.map(n=>'<tr data-status="'+esc(n.status)+'"><td class="l">'+esc(n.label)+'</td><td>'+esc(n.display)+'</td><td class="l">'+link(n)+'</td><td class="l">'+esc((n.src&&n.src.asOf)||'')+'</td><td>'+esc(n.status==='NOT_FOUND'?'NOT FOUND':n.status)+'</td><td class="l" style="white-space:normal;font-size:12px">'+esc(String(n.method||'').slice(0,160))+'</td></tr>').join('')+'</table>'};
+  $('vlog-f').onchange=draw;draw();
+  $('vlog-c').innerHTML='<table><tr><th class="l">Check</th><th>Result</th><th class="l">Detail</th></tr>'+(m.checks||[]).map(c=>'<tr><td class="l">'+esc(c.label)+'</td><td>'+esc(c.status==='NOT_FOUND'?'NOT FOUND':c.status)+'</td><td class="l" style="white-space:normal;font-size:12px">'+esc(String(c.detail||'').slice(0,200))+'</td></tr>').join('')+'</table>';
+  const cov=m.data&&m.data.fin&&m.data.fin.coverage;
+  if(cov&&Array.isArray(cov.rows)){
+    const v=r=>r.value==null?'-':(Math.abs(r.value)>=1e5?F.usdm(r.value/1e6):String(r.value));
+    $('cov-t').innerHTML='<table><tr><th class="l">Metric</th><th class="l">Period</th><th>Value</th><th>State</th><th class="l">Tag / formula / reason</th></tr>'+cov.rows.map(r=>'<tr data-state="'+esc(r.state)+'"><td class="l">'+esc(r.label)+'</td><td class="l">'+esc(r.period||'')+'</td><td>'+esc(v(r))+'</td><td>'+esc(r.state==='NOT_AVAILABLE'?'NOT AVAILABLE ['+r.reason+']':r.state)+'</td><td class="l" style="white-space:normal;font-size:12px">'+esc(r.state==='NOT_AVAILABLE'?String(r.detail||'').slice(0,160):(r.formula||r.tag||''))+'</td></tr>').join('')+'</table>';
+    $('cov-n').textContent=cov.counts.FOUND+' found, '+cov.counts.DERIVED+' derived, '+cov.counts.NOT_AVAILABLE+' not available; silent gaps: '+(cov.silent_gaps||[]).length+'.';
+  }else{$('cov-t').innerHTML='';$('cov-n').textContent='Coverage report not available for this memo ('+((cov&&cov.error)||'not computed')+').'}
+  const ai=m.ai;$('ai-status').textContent='AI commentary: '+(ai?(ai.state==='done'?'on ('+ai.provider+'); '+ai.sentences.length+' sentence(s) kept, '+ai.rejected.length+' rejected by the validator.':'off. '+ai.reason):'off (this memo was built before the AI setting existed).');
 }
 function showReversePanel(){
   const rp=$('reverse-panel');
