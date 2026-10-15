@@ -1,0 +1,298 @@
+{
+  "ticker": "WMT",
+  "name": "Walmart Inc.",
+  "sic": "5331",
+  "financial": false,
+  "fy_end": "2026-01-31",
+  "ltm_end": "2026-07-31",
+  "newest_period_on_edgar": "2026-07-31",
+  "rows": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "period": "FY ended 2026-01-31",
+      "state": "FOUND",
+      "value": 706413000000,
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "accn": "0000104169-26-000055",
+      "form": "10-K",
+      "filed": "2026-03-13"
+    },
+    {
+      "key": "grossProfit",
+      "label": "Gross profit",
+      "period": "FY ended 2026-01-31",
+      "state": "DERIVED",
+      "value": 171018000000,
+      "formula": "Gross profit (derived) = revenue - cost of goods sold = 706,413 - 535,395 USD m (cost of goods sold tag CostOfRevenue; any separately presented amortization is not included)",
+      "components": [
+        "+Revenue (RevenueFromContractWithCustomerExcludingAssessedTax)",
+        "-Cost of goods sold (CostOfRevenue)"
+      ],
+      "accn": "0000104169-26-000055"
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "period": "FY ended 2026-01-31",
+      "state": "FOUND",
+      "value": 29825000000,
+      "tag": "OperatingIncomeLoss",
+      "accn": "0000104169-26-000055",
+      "form": "10-K",
+      "filed": "2026-03-13"
+    },
+    {
+      "key": "da",
+      "label": "Depreciation & amortization",
+      "period": "FY ended 2026-01-31",
+      "state": "FOUND",
+      "value": 14203000000,
+      "tag": "DepreciationAmortizationAndAccretionNet",
+      "accn": "0000104169-26-000055",
+      "form": "10-K",
+      "filed": "2026-03-13"
+    },
+    {
+      "key": "ebitda",
+      "label": "EBITDA",
+      "period": "FY ended 2026-01-31",
+      "state": "DERIVED",
+      "value": 44028000000,
+      "formula": "operating income + depreciation & amortization",
+      "components": [
+        "OperatingIncomeLoss",
+        "DepreciationAmortizationAndAccretionNet"
+      ],
+      "accn": "0000104169-26-000055"
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "period": "FY ended 2026-01-31",
+      "state": "FOUND",
+      "value": 21893000000,
+      "tag": "NetIncomeLoss",
+      "accn": "0000104169-26-000055",
+      "form": "10-K",
+      "filed": "2026-03-13"
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "period": "FY ended 2026-01-31",
+      "state": "FOUND",
+      "value": 2.73,
+      "tag": "EarningsPerShareDiluted",
+      "accn": "0000104169-26-000055",
+      "form": "10-K",
+      "filed": "2026-03-13"
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "period": "FY ended 2026-01-31",
+      "state": "FOUND",
+      "value": 41565000000,
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accn": "0000104169-26-000055",
+      "form": "10-K",
+      "filed": "2026-03-13"
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "period": "FY ended 2026-01-31",
+      "state": "FOUND",
+      "value": 26642000000,
+      "tag": "PaymentsToAcquirePropertyPlantAndEquipment",
+      "accn": "0000104169-26-000055",
+      "form": "10-K",
+      "filed": "2026-03-13"
+    },
+    {
+      "key": "fcf",
+      "label": "Free cash flow",
+      "period": "FY ended 2026-01-31",
+      "state": "DERIVED",
+      "value": 14923000000,
+      "formula": "operating cash flow - capital expenditure",
+      "components": [
+        "NetCashProvidedByUsedInOperatingActivities",
+        "PaymentsToAcquirePropertyPlantAndEquipment"
+      ],
+      "accn": "0000104169-26-000055"
+    },
+    {
+      "key": "rd",
+      "label": "R&D expense",
+      "period": "FY ended 2026-01-31",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_DISCLOSED",
+      "detail": "No XBRL element for r&d expense exists in any filing of this company; it does not appear to report this item. The primary 10-K income statement has no such row (notes were not searched), so it is treated as not disclosed."
+    },
+    {
+      "key": "sbc",
+      "label": "Share-based compensation",
+      "period": "FY ended 2026-01-31",
+      "state": "FOUND",
+      "value": 3603000000,
+      "tag": "AllocatedShareBasedCompensationExpense",
+      "accn": "0000104169-26-000055",
+      "form": "10-K",
+      "filed": "2026-03-13"
+    },
+    {
+      "key": "dividends",
+      "label": "Dividends paid (cash flow)",
+      "period": "FY ended 2026-01-31",
+      "state": "FOUND",
+      "value": 7507000000,
+      "tag": "PaymentsOfDividendsCommonStock",
+      "accn": "0000104169-26-000055",
+      "form": "10-K",
+      "filed": "2026-03-13"
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "period": "FY ended 2026-01-31",
+      "state": "FOUND",
+      "value": 0.94,
+      "tag": "CommonStockDividendsPerShareDeclared",
+      "accn": "0000104169-26-000055",
+      "form": "10-K",
+      "filed": "2026-03-13"
+    },
+    {
+      "key": "buybacks",
+      "label": "Share repurchases",
+      "period": "FY ended 2026-01-31",
+      "state": "FOUND",
+      "value": 8088000000,
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accn": "0000104169-26-000055",
+      "form": "10-K",
+      "filed": "2026-03-13"
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "period": "FY ended 2026-01-31",
+      "state": "FOUND",
+      "value": 44762000000,
+      "tag": "LongTermDebtCurrent+ShortTermBorrowings+LongTermDebtNoncurrent",
+      "accn": "0000104169-26-000055",
+      "form": "10-K",
+      "filed": "2026-03-13"
+    },
+    {
+      "key": "cash",
+      "label": "Cash & short-term investments",
+      "period": "FY ended 2026-01-31",
+      "state": "FOUND",
+      "value": 10727000000,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "accn": "0000104169-26-000055",
+      "form": "10-K",
+      "filed": "2026-03-13"
+    },
+    {
+      "key": "assets",
+      "label": "Total assets",
+      "period": "FY ended 2026-01-31",
+      "state": "FOUND",
+      "value": 284668000000,
+      "tag": "Assets",
+      "accn": "0000104169-26-000055",
+      "form": "10-K",
+      "filed": "2026-03-13"
+    },
+    {
+      "key": "equity",
+      "label": "Shareholders' equity",
+      "period": "FY ended 2026-01-31",
+      "state": "FOUND",
+      "value": 99617000000,
+      "tag": "StockholdersEquity",
+      "accn": "0000104169-26-000055",
+      "form": "10-K",
+      "filed": "2026-03-13"
+    },
+    {
+      "key": "dilShares",
+      "label": "Diluted shares (weighted)",
+      "period": "FY ended 2026-01-31",
+      "state": "FOUND",
+      "value": 8022000000,
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "accn": "0000104169-26-000055",
+      "form": "10-K",
+      "filed": "2026-03-13"
+    },
+    {
+      "key": "ltm.revenue",
+      "label": "Revenue (LTM)",
+      "period": "LTM = FY(2026-01-31) + YTD(2026-02-01..2026-07-31) - prior YTD",
+      "state": "FOUND",
+      "value": 728466000000,
+      "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+      "formula": null,
+      "accn": "0000104169-26-000154",
+      "ltm": true
+    },
+    {
+      "key": "ltm.operatingIncome",
+      "label": "Operating income (LTM)",
+      "period": "LTM = FY(2026-01-31) + YTD(2026-02-01..2026-07-31) - prior YTD",
+      "state": "FOUND",
+      "value": 32280000000,
+      "tag": "OperatingIncomeLoss",
+      "formula": null,
+      "accn": "0000104169-26-000154",
+      "ltm": true
+    },
+    {
+      "key": "ltm.netIncome",
+      "label": "Net income (LTM)",
+      "period": "LTM = FY(2026-01-31) + YTD(2026-02-01..2026-07-31) - prior YTD",
+      "state": "FOUND",
+      "value": 22076000000,
+      "tag": "NetIncomeLoss",
+      "formula": null,
+      "accn": "0000104169-26-000154",
+      "ltm": true
+    },
+    {
+      "key": "ltm.fcf",
+      "label": "Free cash flow (LTM)",
+      "period": "LTM = FY(2026-01-31) + YTD(2026-02-01..2026-07-31) - prior YTD",
+      "state": "DERIVED",
+      "value": 13509000000,
+      "tag": "OCF - capex",
+      "formula": "OCF - capex",
+      "accn": "0000104169-26-000154",
+      "ltm": true
+    },
+    {
+      "key": "ltm.ebitda",
+      "label": "EBITDA (LTM)",
+      "period": "LTM = FY(2026-01-31) + YTD(2026-02-01..2026-07-31) - prior YTD",
+      "state": "DERIVED",
+      "value": 47373000000,
+      "tag": "OperatingIncomeLoss + D&A",
+      "formula": "operating income + D&A",
+      "accn": "0000104169-26-000154",
+      "ltm": true
+    }
+  ],
+  "counts": {
+    "FOUND": 19,
+    "DERIVED": 5,
+    "NOT_AVAILABLE": 1
+  },
+  "by_reason": {
+    "NOT_DISCLOSED": 1
+  },
+  "silent_gaps": 0
+}

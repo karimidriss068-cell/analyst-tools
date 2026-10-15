@@ -1,0 +1,129 @@
+{
+  "ticker": "O",
+  "filing": {
+    "form": "10-K",
+    "accession": "0000726728-26-000011",
+    "period": "2025-12-31",
+    "filed": "2026-02-25",
+    "file": "10-k-0000726728-26-000011.htm",
+    "sha256": "f1ece299069d33624203984e13475ce7948dfc05376b3016f411c680ea501d10"
+  },
+  "tool_period_end": "2025-12-31",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 5749377000,
+      "filing_row": "Total revenue",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF INCOME AND COMPREHENSIVE INCOME (in (table #35), row \"Total revenue\"",
+      "status": "MATCH",
+      "filing_value": 5749377000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": null,
+      "filing_row": "Total revenue 5749377 less Depreciation and amortization 2524200, Property (including reimbursements) 428800, General and administrative 202554, Provisions for impairment 471335, Merger, transaction, and other costs, net 24214",
+      "where": "Item 8, income statement: no operating-income line is presented",
+      "status": "EXPLAINED",
+      "note": "The filing presents no operating-income line and the tool reports none (NOT_TAGGED in the coverage table: no pre-tax / non-operating structure to derive it from). Not a numeric disagreement.",
+      "filing_value": null
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 1058590000,
+      "filing_row": "Net income attributable to the Company",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF INCOME AND COMPREHENSIVE INCOME (in (table #35), row \"Net income attributable to the Company\"",
+      "status": "MATCH",
+      "filing_value": 1058590000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 1.17,
+      "filing_row": "Net income, basic and diluted",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF INCOME AND COMPREHENSIVE INCOME (in (table #35), row label",
+      "status": "MATCH",
+      "filing_value": 1.17,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 3994754000,
+      "filing_row": "Net cash provided by operating activities",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF CASH FLOWS (in thousands) (table #37), row \"Net cash provided by operating activities\"",
+      "status": "MATCH",
+      "filing_value": 3994754000,
+      "delta": 0
+    },
+    {
+      "key": "assets",
+      "label": "Total assets",
+      "tool": 72795612000,
+      "filing_row": "Total assets",
+      "where": "Item 8, CONSOLIDATED BALANCE SHEETS (in thousands, except per share amounts (table #34), row \"Total assets\"",
+      "status": "MATCH",
+      "filing_value": 72795612000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 3.217,
+      "filing_row": "MD&A text: \"dividends paid per share during the year ended December 31, 2025 totaled $3.2170\"",
+      "where": "Item 8, MD&A text (prose)",
+      "status": "MATCH",
+      "filing_value": 3.217,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 28794737000,
+      "filing_row": "Revolving credit facilities and commercial paper = 2023414 + Term loans, net = 1701615 + Mortgages payable, net = 37761 + Notes payable, net = 25031947",
+      "where": "Item 8, CONSOLIDATED BALANCE SHEETS (in thousands, except per share amounts (table #34), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 28794737000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 35,
+      "heading": "CONSOLIDATED STATEMENTS OF INCOME AND COMPREHENSIVE INCOME (in",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000,
+      "rows": 37
+    },
+    "balance": {
+      "table_index": 34,
+      "heading": "CONSOLIDATED BALANCE SHEETS (in thousands, except per share amounts",
+      "years": [
+        2025,
+        2024
+      ],
+      "scale": 1000,
+      "rows": 35
+    },
+    "cashflow": {
+      "table_index": 37,
+      "heading": "CONSOLIDATED STATEMENTS OF CASH FLOWS (in thousands)",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000,
+      "rows": 57
+    }
+  },
+  "notes": []
+}

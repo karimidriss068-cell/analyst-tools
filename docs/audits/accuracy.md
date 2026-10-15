@@ -1,7 +1,7 @@
 # Accuracy audit (independent verification)
 
 Method: the tool's figure (companyfacts-based pipeline, latest fiscal year) is compared with the number printed in the **10-K's own financial-statement tables**, read from the filing HTML by `lib/audit/statements.js` (no XBRL facts used).
-USD figures MATCH when equal after the statement's own rounding (+/- 0.51 of the presentation unit); per-share figures when equal to the cent. `EXPLAINED` = the filing does not present the line and the tool value is DERIVED with an independently checked input. A ticker is reported **VERIFIED** only if all 8 figures are MATCH or EXPLAINED. Industrial companies: revenue, operating income, net income, diluted EPS, operating cash flow, capex, dividends per share, total debt. Financial companies (banks/insurers, where revenue/operating income/capex are not meaningful): net interest income, net income, diluted EPS, total assets, total deposits, shareholders' equity, dividends per share, long-term debt.
+USD figures MATCH when equal after the statement's own rounding (+/- 0.51 of the presentation unit); per-share figures when equal to the cent. `EXPLAINED` = the filing does not present the line and the tool value is DERIVED with an independently checked input. A ticker is reported **VERIFIED** only if all 8 figures are MATCH or EXPLAINED. Industrial companies: revenue, operating income, net income, diluted EPS, operating cash flow, capex, dividends per share, total debt. REITs: capital expenditure is replaced by total assets. Financial companies (banks/insurers, where revenue/operating income/capex are not meaningful): net interest income, net income, diluted EPS, total assets, total deposits, shareholders' equity, dividends per share, long-term debt.
 
 ## Summary
 
@@ -12,6 +12,7 @@ USD figures MATCH when equal after the statement's own rounding (+/- 0.51 of the
 | AMZN | 10-K 0001018724-26-000004 | 2025-12-31 | 8/8 | VERIFIED |
 | BAC | 10-K 0000070858-26-000157 | 2025-12-31 | 8/8 | VERIFIED |
 | CVX | 10-K 0000093410-26-000078 | 2025-12-31 | 8/8 | VERIFIED |
+| HD | 10-K 0001628280-26-019436 | 2026-02-01 | 8/8 | VERIFIED |
 | JNJ | 10-K 0000200406-26-000016 | 2025-12-28 | 8/8 | VERIFIED |
 | JPM | 10-K 0001628280-26-008131 | 2025-12-31 | 8/8 | VERIFIED |
 | KO | 10-K 0001628280-26-010047 | 2025-12-31 | 8/8 | VERIFIED |
@@ -19,8 +20,12 @@ USD figures MATCH when equal after the statement's own rounding (+/- 0.51 of the
 | MRK | 10-K 0000310158-26-000063 | 2025-12-31 | 8/8 | VERIFIED |
 | MSFT | 10-K 0001193125-26-323660 | 2026-06-30 | 8/8 | VERIFIED |
 | NVDA | 10-K 0001045810-26-000021 | 2026-01-25 | 8/8 | VERIFIED |
+| O | 10-K 0000726728-26-000011 | 2025-12-31 | 8/8 | VERIFIED |
 | PEP | 10-K 0000077476-26-000007 | 2025-12-27 | 8/8 | VERIFIED |
 | PFE | 10-K 0000078003-26-000026 | 2025-12-31 | 8/8 | VERIFIED |
+| PLD | 10-K 0001193125-26-051453 | 2025-12-31 | 8/8 | VERIFIED |
+| UNH | 10-K 0000731766-26-000062 | 2025-12-31 | 8/8 | VERIFIED |
+| WMT | 10-K 0000104169-26-000055 | 2026-01-31 | 8/8 | VERIFIED |
 | XOM | 10-K 0000034088-26-000045 | 2025-12-31 | 8/8 | VERIFIED |
 
 ## AAPL — 10-K for the year ended 2025-09-27 (accession 0000320193-25-000079)
@@ -87,6 +92,19 @@ USD figures MATCH when equal after the statement's own rounding (+/- 0.51 of the
 | Capital expenditure | 17,347m | -17,347m | Item 8, Consolidated Statement of Cash Flows Financial Table of Conten (table #158), row "Capital expenditures"; Capital expenditures | MATCH |
 | Dividends per share | 6.84 | 6.84 | Item 8, table #160 (amount in equity-statement label); Cash dividends ($ 6.84 per share) | MATCH |
 | Total debt | 40,758m | 40,758m | Item 8, Consolidated Balance Sheet Financial Table of Contents Millions of (table #156), debt rows summed; Short-term debt = 977 + Long-term debt 1 = 39781 | MATCH |
+
+## HD — 10-K for the year ended 2026-02-01 (accession 0001628280-26-019436)
+
+| Figure | Tool value | Filing value | Where in the filing | Result |
+|---|---|---|---|---|
+| Revenue | 164,683m | 164,683m | Item 8, CONSOLIDATED STATEMENTS OF EARNINGS (table #61), row "Net sales"; Net sales | MATCH |
+| Operating income | 20,890m | 20,890m | Item 8, CONSOLIDATED STATEMENTS OF EARNINGS (table #61), row "Operating income"; Operating income | MATCH |
+| Net income | 14,156m | 14,156m | Item 8, CONSOLIDATED STATEMENTS OF EARNINGS (table #61), row "Net earnings"; Net earnings | MATCH |
+| Diluted EPS | 14.23 | 14.23 | Item 8, CONSOLIDATED STATEMENTS OF EARNINGS (table #61), row label; Diluted earnings per share | MATCH |
+| Operating cash flow | 16,325m | 16,325m | Item 8, CONSOLIDATED STATEMENTS OF CASH FLOWS (table #67), row "Net cash provided by operating activities"; Net cash provided by operating activities | MATCH |
+| Capital expenditure | 3,679m | -3,679m | Item 8, CONSOLIDATED STATEMENTS OF CASH FLOWS (table #67), row "Capital expenditures"; Capital expenditures | MATCH |
+| Dividends per share | 9.20 | 9.20 | Item 8, table #119 (table row with year columns); Cash dividends per share | MATCH |
+| Total debt | 55,772m | 55,772m | Item 8, CONSOLIDATED BALANCE SHEETS (table #59), debt rows summed; Current installments of long-term debt = 4967 + Short-term debt = 4464 + Long-term debt, excluding current installments  | MATCH |
 
 ## JNJ — 10-K for the year ended 2025-12-28 (accession 0000200406-26-000016)
 
@@ -179,6 +197,19 @@ USD figures MATCH when equal after the statement's own rounding (+/- 0.51 of the
 | Dividends per share | 0.04 | 0.04 | Item 8, table #23 (amount in equity-statement label); Cash dividends declared and paid ($ 0.04 per common share) | MATCH |
 | Total debt | 8,468m | 8,468m | Item 8, Consolidated Balance Sheets (In millions, except par value) (table #22), debt rows summed; Short-term debt = 999 + Long-term debt = 7469 | MATCH |
 
+## O — 10-K for the year ended 2025-12-31 (accession 0000726728-26-000011)
+
+| Figure | Tool value | Filing value | Where in the filing | Result |
+|---|---|---|---|---|
+| Revenue | 5,749m | 5,749m | Item 8, CONSOLIDATED STATEMENTS OF INCOME AND COMPREHENSIVE INCOME (in (table #35), row "Total revenue"; Total revenue | MATCH |
+| Operating income | — | — | Item 8, income statement: no operating-income line is presented; Total revenue 5749377 less Depreciation and amortization 2524200, Property (including reimbursements) 428800, General an | EXPLAINED — The filing presents no operating-income line and the tool reports none (NOT_TAGGED in the coverage table: no pre-tax / non-operating structure to derive it from). Not a numeric disagreement. |
+| Net income | 1,059m | 1,059m | Item 8, CONSOLIDATED STATEMENTS OF INCOME AND COMPREHENSIVE INCOME (in (table #35), row "Net income attributable to the Company"; Net income attributable to the Company | MATCH |
+| Diluted EPS | 1.17 | 1.17 | Item 8, CONSOLIDATED STATEMENTS OF INCOME AND COMPREHENSIVE INCOME (in (table #35), row label; Net income, basic and diluted | MATCH |
+| Operating cash flow | 3,995m | 3,995m | Item 8, CONSOLIDATED STATEMENTS OF CASH FLOWS (in thousands) (table #37), row "Net cash provided by operating activities"; Net cash provided by operating activities | MATCH |
+| Total assets | 72,796m | 72,796m | Item 8, CONSOLIDATED BALANCE SHEETS (in thousands, except per share amounts (table #34), row "Total assets"; Total assets | MATCH |
+| Dividends per share | 3.22 | 3.22 | Item 8, MD&A text (prose); MD&A text: "dividends paid per share during the year ended December 31, 2025 totaled $3.2170" | MATCH |
+| Total debt | 28,795m | 28,795m | Item 8, CONSOLIDATED BALANCE SHEETS (in thousands, except per share amounts (table #34), debt rows summed; Revolving credit facilities and commercial paper = 2023414 + Term loans, net = 1701615 + Mortgages payable, net = 37761  | MATCH |
+
 ## PEP — 10-K for the year ended 2025-12-27 (accession 0000077476-26-000007)
 
 | Figure | Tool value | Filing value | Where in the filing | Result |
@@ -204,6 +235,45 @@ USD figures MATCH when equal after the statement's own rounding (+/- 0.51 of the
 | Capital expenditure | 2,629m | -2,629m | Item 8, Consolidated Statements of Cash Flows Pfizer Inc (table #122), row "Purchases of property, plant and equipment"; Purchases of property, plant and equipment | MATCH |
 | Dividends per share | 1.72 | 1.72 | Item 8, table #120 (amount in equity-statement label); Cash dividends declared, per share: $ 1.72 | MATCH |
 | Total debt | 64,795m | 64,795m | Item 8, Consolidated Balance Sheets Pfizer Inc (table #118), debt rows summed; Short-term borrowings, including current portion of long-term debt: 2025-$ 2,997 ; 2024-$ 3,747 = 3154 + Long-term debt  | MATCH |
+
+## PLD — 10-K for the year ended 2025-12-31 (accession 0001193125-26-051453)
+
+| Figure | Tool value | Filing value | Where in the filing | Result |
+|---|---|---|---|---|
+| Revenue | 8,790m | 8,790m | Item 8, Consolidated Financial Statements (table #47), row "Total revenues"; Total revenues | MATCH |
+| Operating income | 4,358m | 4,358m | Item 8, Consolidated Financial Statements (table #47), row "Operating income"; Operating income | MATCH |
+| Net income | 3,328m | 3,328m | Item 8, Consolidated Financial Statements (table #47), row "Net earnings attributable to controlling interests"; Net earnings attributable to controlling interests | MATCH |
+| Diluted EPS | 3.56 | 3.56 | Item 8, Consolidated Financial Statements (table #47), row label; Net earnings per share attributable to common stockholders - Diluted | MATCH |
+| Operating cash flow | 5,008m | 5,008m | Item 8, Consolidated Financial Statements (table #55), row "Net cash provided by (used in) operating activities"; Net cash provided by (used in) operating activities | MATCH |
+| Total assets | 98,724m | 98,724m | Item 8, balance statement (table #46), row "Total assets"; Total assets | MATCH |
+| Dividends per share | 4.04 | 4.04 | Item 8, table #49 (amount in equity-statement label); Dividends ($ 4.04 per common share) and other distributions | MATCH |
+| Total debt | 35,037m | 35,037m | Item 8, balance sheet (table #46), debt rows summed; Debt = 35037073 | MATCH |
+
+## UNH — 10-K for the year ended 2025-12-31 (accession 0000731766-26-000062)
+
+| Figure | Tool value | Filing value | Where in the filing | Result |
+|---|---|---|---|---|
+| Revenue | 447,567m | 447,567m | Item 8, Consolidated Statements of Operations (table #22), row "Total revenues"; Total revenues | MATCH |
+| Operating income | 18,964m | 18,964m | Item 8, Consolidated Statements of Operations (table #22), row "Earnings from operations"; Earnings from operations | MATCH |
+| Net income | 12,056m | 12,056m | Item 8, Consolidated Statements of Operations (table #22), row "Net earnings attributable to UnitedHealth Group common shareholders"; Net earnings attributable to UnitedHealth Group common shareholders | MATCH |
+| Diluted EPS | 13.23 | 13.23 | Item 8, Consolidated Statements of Operations (table #22), row label; Diluted | MATCH |
+| Operating cash flow | 19,697m | 19,697m | Item 8, Consolidated Statements of Cash Flows (table #25), row "Cash flows from operating activities"; Cash flows from operating activities | MATCH |
+| Capital expenditure | 3,622m | -3,622m | Item 8, Consolidated Statements of Cash Flows (table #25), row "Purchases of property, equipment and capitalized software"; Purchases of property, equipment and capitalized software | MATCH |
+| Dividends per share | 8.73 | 8.73 | Item 8, table #24 (amount in equity-statement label); Cash dividends paid on common shares ($ 8.73 per share) | MATCH |
+| Total debt | 78,389m | 78,389m | Item 8, Consolidated Balance Sheets (table #21), debt rows summed; Short-term borrowings and current maturities of long-term debt = 6069 + Long-term debt, less current maturities = 72320 | MATCH |
+
+## WMT — 10-K for the year ended 2026-01-31 (accession 0000104169-26-000055)
+
+| Figure | Tool value | Filing value | Where in the filing | Result |
+|---|---|---|---|---|
+| Revenue | 706,413m | 706,413m | Item 8, Consolidated Statements of Income (table #46), row "Net sales"; Net sales | MATCH |
+| Operating income | 29,825m | 29,825m | Item 8, Consolidated Statements of Income (table #46), row "Operating income"; Operating income | MATCH |
+| Net income | 21,893m | 21,893m | Item 8, Consolidated Statements of Income (table #46), row "Consolidated net income attributable to Walmart"; Consolidated net income attributable to Walmart | MATCH |
+| Diluted EPS | 2.73 | 2.73 | Item 8, Consolidated Statements of Income (table #46), row label; Diluted net income per common share attributable to Walmart | MATCH |
+| Operating cash flow | 41,565m | 41,565m | Item 8, Consolidated Statements of Cash Flows (table #50), row "Net cash provided by operating activities"; Net cash provided by operating activities | MATCH |
+| Capital expenditure | 26,642m | -26,642m | Item 8, Consolidated Statements of Cash Flows (table #50), row "Payments for property and equipment"; Payments for property and equipment | MATCH |
+| Dividends per share | 0.94 | 0.94 | Item 8, table #46 (table row with year columns); Dividends declared per common share | MATCH |
+| Total debt | 44,762m | 44,762m | Item 8, Consolidated Balance Sheets (table #48), debt rows summed; Short-term borrowings = 6596 + Long-term debt due within one year = 3542 + Long-term debt = 34624 | MATCH |
 
 ## XOM — 10-K for the year ended 2025-12-31 (accession 0000034088-26-000045)
 
