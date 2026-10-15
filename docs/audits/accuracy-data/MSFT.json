@@ -75,7 +75,7 @@
       "label": "Dividends per share",
       "tool": 3.64,
       "filing_row": "Cash dividends declared per common share",
-      "where": "Item 8, table #28 (table row)",
+      "where": "Item 8, table #28 (table row with year columns)",
       "status": "MATCH",
       "filing_value": 3.64,
       "delta": 0

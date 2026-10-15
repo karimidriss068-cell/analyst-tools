@@ -17,7 +17,7 @@ FY ended 2025-12-31; LTM to 2026-06-28; newest period on EDGAR 2026-06-28. FOUND
 | Share-based compensation | FOUND | 799m | ShareBasedCompensation · 0000078003-26-000026 |
 | Dividends paid (cash flow) | FOUND | 9,771m | PaymentsOfOrdinaryDividends · 0000078003-26-000026 |
 | Dividends per share | FOUND | 1.72 | CommonStockDividendsPerShareDeclared · 0000078003-26-000026 |
-| Share repurchases | NOT AVAILABLE · NOT_DISCLOSED |  | Tagged as PaymentsForRepurchaseOfCommonStock only through 2024-12-31 (last reported value 0); not tagged for the fiscal year ended 2025-12-31 - consistent with no activity, but the filing was not read for this item. The 10-K cash-flow statement has no such row, so the company does not report it for this year. |
+| Share repurchases | NOT AVAILABLE · NOT_DISCLOSED |  | Tagged as PaymentsForRepurchaseOfCommonStock only through 2024-12-31 (last reported value 0); not tagged for the fiscal year ended 2025-12-31. The primary 10-K cash-flow statement has no such row (notes were not searched), so it is treated as not disclosed. |
 | Total debt | FOUND | 64,795m | DebtCurrent+LongTermDebtNoncurrent · 0000078003-26-000026 |
 | Cash & short-term investments | FOUND | 10,325m | CashAndCashEquivalentsAtCarryingValue+AvailableForSaleSecuritiesDebtSecuritiesCurrent · 0000078003-26-000026 |
 | Total assets | FOUND | 208,160m | Assets · 0000078003-26-000026 |

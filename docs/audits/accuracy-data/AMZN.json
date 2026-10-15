@@ -1,0 +1,129 @@
+{
+  "ticker": "AMZN",
+  "filing": {
+    "form": "10-K",
+    "accession": "0001018724-26-000004",
+    "period": "2025-12-31",
+    "filed": "2026-02-06",
+    "file": "10-k-0001018724-26-000004.htm",
+    "sha256": "863bf4b7d8da8c000287d38e362658de238b9b188bc2b1f75db9257bc2e69f2c"
+  },
+  "tool_period_end": "2025-12-31",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 716924000000,
+      "filing_row": "Total net sales",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF OPERATIONS (in millions, except per (table #35), row \"Total net sales\"",
+      "status": "MATCH",
+      "filing_value": 716924000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 79975000000,
+      "filing_row": "Operating income",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF OPERATIONS (in millions, except per (table #35), row \"Operating income\"",
+      "status": "MATCH",
+      "filing_value": 79975000000,
+      "delta": 0
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 77670000000,
+      "filing_row": "Net income",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF OPERATIONS (in millions, except per (table #35), row \"Net income\"",
+      "status": "MATCH",
+      "filing_value": 77670000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 7.17,
+      "filing_row": "Diluted earnings per share",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF OPERATIONS (in millions, except per (table #35), row label",
+      "status": "MATCH",
+      "filing_value": 7.17,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 139514000000,
+      "filing_row": "Net cash provided by (used in) operating activities",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF CASH FLOWS (in millions) (table #34), row \"Net cash provided by (used in) operating activities\"",
+      "status": "MATCH",
+      "filing_value": 139514000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": 131819000000,
+      "filing_row": "Purchases of property and equipment",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF CASH FLOWS (in millions) (table #34), row \"Purchases of property and equipment\"",
+      "status": "MATCH",
+      "filing_value": -131819000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": null,
+      "filing_row": null,
+      "where": null,
+      "status": "EXPLAINED",
+      "filing_value": null,
+      "note": "No dividend row in the cash-flow statement or the statement of shareholders' equity, and the tool has none: no dividend paid in the period."
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 68396000000,
+      "filing_row": "Long-term debt = 65648",
+      "where": "Item 8, CONSOLIDATED BALANCE SHEETS (in millions, except per share data) (table #37), debt rows summed",
+      "status": "EXPLAINED",
+      "filing_value": 68396000000,
+      "note": "Balance sheet shows no current-debt line (current portion sits in other current liabilities). Debt note: \"Less: current portion of long-term debt (5,017) (2,748)\"; balance-sheet debt 65648 + current portion 2,748 = 68396 = tool."
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 35,
+      "heading": "CONSOLIDATED STATEMENTS OF OPERATIONS (in millions, except per",
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "scale": 1000000,
+      "rows": 27
+    },
+    "balance": {
+      "table_index": 37,
+      "heading": "CONSOLIDATED BALANCE SHEETS (in millions, except per share data)",
+      "years": [
+        2024,
+        2025
+      ],
+      "scale": 1000000,
+      "rows": 33
+    },
+    "cashflow": {
+      "table_index": 34,
+      "heading": "CONSOLIDATED STATEMENTS OF CASH FLOWS (in millions)",
+      "years": [
+        2023,
+        2024,
+        2025
+      ],
+      "scale": 1000000,
+      "rows": 36
+    }
+  },
+  "notes": []
+}

@@ -75,7 +75,7 @@
       "label": "Dividends per share",
       "tool": 1.02,
       "filing_row": "Dividends and dividend equivalents declared per share or RSU",
-      "where": "Item 8, table #25 (table row)",
+      "where": "Item 8, table #25 (table row with year columns)",
       "status": "MATCH",
       "filing_value": 1.02,
       "delta": 0

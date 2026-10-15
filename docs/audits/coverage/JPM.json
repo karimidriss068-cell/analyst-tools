@@ -1,0 +1,256 @@
+{
+  "ticker": "JPM",
+  "name": "JPMORGAN CHASE & CO",
+  "sic": "6021",
+  "financial": true,
+  "fy_end": "2025-12-31",
+  "ltm_end": "2026-06-30",
+  "newest_period_on_edgar": "2026-06-30",
+  "rows": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "period": "FY ended 2025-12-31",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_APPLICABLE_SECTOR",
+      "detail": "Financial company (SIC 6021): revenue is not meaningful; the memo shows P/E, P/B, ROE and ROA instead."
+    },
+    {
+      "key": "grossProfit",
+      "label": "Gross profit",
+      "period": "FY ended 2025-12-31",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_APPLICABLE_SECTOR",
+      "detail": "Financial company (SIC 6021): gross profit is not meaningful; the memo shows P/E, P/B, ROE and ROA instead."
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "period": "FY ended 2025-12-31",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_APPLICABLE_SECTOR",
+      "detail": "Financial company (SIC 6021): operating income is not meaningful; the memo shows P/E, P/B, ROE and ROA instead."
+    },
+    {
+      "key": "da",
+      "label": "Depreciation & amortization",
+      "period": "FY ended 2025-12-31",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_APPLICABLE_SECTOR",
+      "detail": "Financial company (SIC 6021): depreciation & amortization is not meaningful; the memo shows P/E, P/B, ROE and ROA instead."
+    },
+    {
+      "key": "ebitda",
+      "label": "EBITDA",
+      "period": "FY ended 2025-12-31",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_APPLICABLE_SECTOR",
+      "detail": "Financial company (SIC 6021): ebitda is not meaningful; the memo shows P/E, P/B, ROE and ROA instead."
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 57048000000,
+      "tag": "NetIncomeLoss",
+      "accn": "0001628280-26-008131",
+      "form": "10-K",
+      "filed": "2026-02-13"
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 20.02,
+      "tag": "EarningsPerShareDiluted",
+      "accn": "0001628280-26-008131",
+      "form": "10-K",
+      "filed": "2026-02-13"
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "period": "FY ended 2025-12-31",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_APPLICABLE_SECTOR",
+      "detail": "Financial company (SIC 6021): operating cash flow is not meaningful; the memo shows P/E, P/B, ROE and ROA instead."
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "period": "FY ended 2025-12-31",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_APPLICABLE_SECTOR",
+      "detail": "Financial company (SIC 6021): capital expenditure is not meaningful; the memo shows P/E, P/B, ROE and ROA instead."
+    },
+    {
+      "key": "fcf",
+      "label": "Free cash flow",
+      "period": "FY ended 2025-12-31",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_APPLICABLE_SECTOR",
+      "detail": "Financial company (SIC 6021): free cash flow is not meaningful; the memo shows P/E, P/B, ROE and ROA instead."
+    },
+    {
+      "key": "rd",
+      "label": "R&D expense",
+      "period": "FY ended 2025-12-31",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_APPLICABLE_SECTOR",
+      "detail": "Financial company (SIC 6021): r&d expense is not meaningful; the memo shows P/E, P/B, ROE and ROA instead."
+    },
+    {
+      "key": "sbc",
+      "label": "Share-based compensation",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 3614000000,
+      "tag": "ShareBasedCompensation",
+      "accn": "0001628280-26-008131",
+      "form": "10-K",
+      "filed": "2026-02-13"
+    },
+    {
+      "key": "dividends",
+      "label": "Dividends paid (cash flow)",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 16625000000,
+      "tag": "PaymentsOfDividends",
+      "accn": "0001628280-26-008131",
+      "form": "10-K",
+      "filed": "2026-02-13"
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 5.8,
+      "tag": "CommonStockDividendsPerShareDeclared",
+      "accn": "0001628280-26-008131",
+      "form": "10-K",
+      "filed": "2026-02-13"
+    },
+    {
+      "key": "buybacks",
+      "label": "Share repurchases",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 31591000000,
+      "tag": "PaymentsForRepurchaseOfCommonStock",
+      "accn": "0001628280-26-008131",
+      "form": "10-K",
+      "filed": "2026-02-13"
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 499982000000,
+      "tag": "ShortTermBorrowings+LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities",
+      "accn": "0001628280-26-008131",
+      "form": "10-K",
+      "filed": "2026-02-13"
+    },
+    {
+      "key": "cash",
+      "label": "Cash & short-term investments",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 343338000000,
+      "tag": "CashCashEquivalentsRestrictedCashAndRestrictedCashEquivalents",
+      "accn": "0001628280-26-008131",
+      "form": "10-K",
+      "filed": "2026-02-13"
+    },
+    {
+      "key": "assets",
+      "label": "Total assets",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 4424900000000,
+      "tag": "Assets",
+      "accn": "0001628280-26-008131",
+      "form": "10-K",
+      "filed": "2026-02-13"
+    },
+    {
+      "key": "equity",
+      "label": "Shareholders' equity",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 362438000000,
+      "tag": "StockholdersEquity",
+      "accn": "0001628280-26-008131",
+      "form": "10-K",
+      "filed": "2026-02-13"
+    },
+    {
+      "key": "dilShares",
+      "label": "Diluted shares (weighted)",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 2781500000,
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "accn": "0001628280-26-008131",
+      "form": "10-K",
+      "filed": "2026-02-13"
+    },
+    {
+      "key": "ltm.revenue",
+      "label": "Revenue (LTM)",
+      "period": "n/a",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_APPLICABLE_SECTOR",
+      "detail": "Financial company."
+    },
+    {
+      "key": "ltm.operatingIncome",
+      "label": "Operating income (LTM)",
+      "period": "n/a",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_APPLICABLE_SECTOR",
+      "detail": "Financial company."
+    },
+    {
+      "key": "ltm.netIncome",
+      "label": "Net income (LTM)",
+      "period": "LTM = FY(2025-12-31) + YTD(2026-01-01..2026-06-30) - prior YTD",
+      "state": "FOUND",
+      "value": 65067000000,
+      "tag": "NetIncomeLoss",
+      "formula": null,
+      "accn": "0001628280-26-054343",
+      "ltm": true
+    },
+    {
+      "key": "ltm.fcf",
+      "label": "Free cash flow (LTM)",
+      "period": "n/a",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_APPLICABLE_SECTOR",
+      "detail": "Financial company."
+    },
+    {
+      "key": "ltm.ebitda",
+      "label": "EBITDA (LTM)",
+      "period": "n/a",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_APPLICABLE_SECTOR",
+      "detail": "Financial company."
+    }
+  ],
+  "counts": {
+    "FOUND": 12,
+    "DERIVED": 0,
+    "NOT_AVAILABLE": 13
+  },
+  "by_reason": {
+    "NOT_APPLICABLE_SECTOR": 13
+  },
+  "silent_gaps": 0
+}

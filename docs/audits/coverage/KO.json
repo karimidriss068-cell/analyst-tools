@@ -127,7 +127,7 @@
       "period": "FY ended 2025-12-31",
       "state": "NOT_AVAILABLE",
       "reason": "NOT_DISCLOSED",
-      "detail": "No XBRL element for r&d expense exists in any filing of this company; it does not appear to report this item."
+      "detail": "No XBRL element for r&d expense exists in any filing of this company; it does not appear to report this item. The primary 10-K income statement has no such row (notes were not searched), so it is treated as not disclosed."
     },
     {
       "key": "sbc",

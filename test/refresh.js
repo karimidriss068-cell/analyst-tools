@@ -125,6 +125,20 @@ test('watchlist parser ignores comment lines (regression: comment words were fet
   assert.ok(!l.includes('RUN') && !l.includes('BY') && !l.includes('NPM'));
   assert.deepEqual(parseWatchlist('# c\nAAPL, msft # trailing\n\n  brk-b'), ['AAPL', 'MSFT', 'BRK-B']);
 });
+test('holding-company successor: ticker CIK without a 10-K follows the old registrant (XOM case) and records it', async () => {
+  const sub = (name, forms, accs) => JSON.stringify({ name, filings: { recent: { form: forms, filingDate: forms.map(() => '2026-02-11'), reportDate: forms.map(() => '2025-12-31'), accessionNumber: accs, primaryDocument: forms.map(() => 'd.htm'), items: forms.map(() => '') }, files: [] } });
+  const routes = {
+    'https://www.sec.gov/files/company_tickers.json': JSON.stringify({ 0: { cik_str: 2115436, ticker: 'XOM', title: 'ExxonMobil Holdings Corp' } }),
+    'https://data.sec.gov/submissions/CIK0002115436.json': sub('ExxonMobil Holdings Corp', ['8-K', '10-Q'], ['0002115436-26-000006', '0000034088-26-000093']),
+    'https://data.sec.gov/submissions/CIK0000034088.json': sub('EXXON MOBIL CORP', ['10-K', '10-Q'], ['0000034088-26-000010', '0000034088-26-000093']),
+    'https://data.sec.gov/api/xbrl/companyfacts/CIK0000034088.json': '{"facts":{}}',
+  };
+  const impl = async url => (url in routes ? resp(200, routes[url]) : (/\.htm$/.test(url) ? resp(200, '<html/>') : resp(404)));
+  const f = createFetcher({ userAgent: UA, fetchImpl: impl, sleep: noSleep().sleep, minIntervalMs: 0 });
+  const m = await takeSnapshot({ ticker: 'XOM', fetcher: f, outDir: tmp() });
+  assert.equal(m.cik, '0000034088'); assert.equal(m.accessions.latest_10k, '0000034088-26-000010');
+  assert.equal(m.successor_of.ticker_cik, '0002115436'); assert.equal(m.successor_of.used_name, 'EXXON MOBIL CORP');
+});
 test('whatsNew: nothing new when the accession list is unchanged', () => {
   const prev = { taken_at: 'x', known_accessions: ['a', 'b'], companyfacts_sha256: 'h' };
   const w = whatsNew(prev, [{ form: '8-K', accession: 'a' }, { form: '10-Q', accession: 'b' }], 'h');

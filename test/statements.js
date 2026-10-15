@@ -41,4 +41,16 @@ test('footnote markers and "(Note 7)" suffixes do not defeat label matching', ()
   assert.equal(S.normLabel('Loans and notes payable (Note 7)'), 'Loans and notes payable');
   assert.equal(S.normLabel('Cost of sales (a), (b)'), 'Cost of sales');
 });
+test('dividends per share: a quarterly row under an annual year header is not used (CVX 1.71) - the label amount list wins (6.84)', () => {
+  const tbl = [{ index: 142, rows: [['', '2025', '2024'], ['Dividends per share', '1.71', '1.71', '1.71']] }, { index: 160, rows: [['Cash dividends ($ 6.04 per share)', '-', '(11,336)'], ['Cash dividends ($ 6.52 per share)', '-', '(11,801)'], ['Cash dividends ($ 6.84 per share)', '-', '(12,751)']] }];
+  assert.equal(S.readDividendPerShare(tbl, '', 2025).value, 6.84);
+});
+test('dividends per share: numeric row with matching year columns is preferred (JPM 5.80 over the equity-statement list)', () => {
+  const tbl = [{ index: 64, rows: [['', '2025', '2024', '2023'], ['Cash dividends declared per share', '5.80', '4.80', '4.10']] }, { index: 335, rows: [['Common stock dividends ( $ 5.80 , $ 4.80 and $ 4.10 per share for 2025, 2024 and 2023, respectively)', '(16,060)', '(13,786)']] }];
+  assert.equal(S.readDividendPerShare(tbl, '', 2025).value, 5.80);
+});
+test('note-reference column is dropped (XOM: "Earnings per share | 2 | 6.70 | 7.84 | 8.89")', () => {
+  assert.deepEqual(S.valuesOf(['Earnings per share', '2', '6.70', '7.84', '8.89'], [2025, 2024, 2023]), [6.70, 7.84, 8.89]);
+  assert.deepEqual(S.valuesOf(['Net income', '12', '40', '30'], [2025, 2024]), [40, 30]);
+});
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

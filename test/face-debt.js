@@ -42,6 +42,40 @@ test('buildFin with face items uses ONLY the presented concepts (interest tags i
   assert.equal(face.v, 7520 + 6724); assert.equal(face.face, true); assert.ok(/presented on the income statement/.test(face.formula));
 });
 
+console.log('\ndebt concepts presented on the balance-sheet face (inline XBRL)');
+const { faceDebt } = require('../lib/memo/ixstatement');
+const ctxs = `<xbrli:context id="c25"><xbrli:entity/><xbrli:period><xbrli:instant>2025-12-31</xbrli:instant></xbrli:period></xbrli:context><xbrli:context id="c24"><xbrli:entity/><xbrli:period><xbrli:instant>2024-12-31</xbrli:instant></xbrli:period></xbrli:context>`;
+const bsRow = (label, name, v25, v24) => `<tr><td>${label}</td><td><ix:nonFraction name="us-gaap:${name}" contextRef="${v25 === null ? 'c24' : 'c25'}" scale="6">${v25 === null ? v24 : v25}</ix:nonFraction></td><td>${v25 === null ? '' : `<ix:nonFraction name="us-gaap:${name}" contextRef="c24" scale="6">${v24}</ix:nonFraction>`}</td></tr>`;
+const bs = rows => `${ctxs}<table>${[bsRow('Total assets', 'Assets', '324,012', '256,938'), ...rows, bsRow('Total liabilities and equity', 'LiabilitiesAndStockholdersEquity', '324,012', '256,938'), '<tr><td>VIE: Short-term borrowings</td><td><ix:nonFraction name="us-gaap:ShortTermBorrowings" contextRef="c25" scale="6">5,779</ix:nonFraction></td></tr>'].join('')}${Array.from({ length: 12 }, (_, i) => bsRow('Other ' + i, 'OtherLiabilitiesCurrent', '1', '1')).join('')}</table>`;
+test('CVX-style: only the concepts shown on the balance sheet count; the notes-level DebtCurrent (10,918) is ignored', () => {
+  const d = faceDebt(bs([bsRow('Short-term debt', 'ShortTermBorrowings', '977', '4,406'), bsRow('Long-term debt', 'LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities', '39,781', '20,135')]));
+  assert.equal(d.total, 40758e6); assert.deepEqual(d.items.map(i => i.concept), ['ShortTermBorrowings', 'LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities']);
+});
+test('columns listed oldest-first (AMZN): the latest-period fact is used, not the first one', () => {
+  const row = `<tr><td>Long-term debt</td><td><ix:nonFraction name="us-gaap:LongTermDebtNoncurrent" contextRef="c24" scale="6">52,623</ix:nonFraction></td><td><ix:nonFraction name="us-gaap:LongTermDebtNoncurrent" contextRef="c25" scale="6">65,648</ix:nonFraction></td></tr>`;
+  const d = faceDebt(bs([row]));
+  assert.equal(d.items[0].value, 65648e6); assert.equal(d.has_current_line, false);
+});
+test('rows after "Total liabilities and equity" (parenthetical VIE disclosure) are not counted', () => {
+  const d = faceDebt(bs([bsRow('Long-term debt', 'LongTermDebt', '317,816', '283,279')]));
+  assert.equal(d.items.length, 1); assert.equal(d.total, 317816e6);
+});
+test('label-embedded note amounts (PFE "...: 2025-$2,997") do not replace the value cell', () => {
+  const row = `<tr><td>Short-term borrowings, including current portion of long-term debt: 2025-$ <ix:nonFraction name="us-gaap:LongTermDebtCurrent" contextRef="c25" scale="6">2,997</ix:nonFraction></td><td><ix:nonFraction name="us-gaap:DebtCurrent" contextRef="c25" scale="6">3,154</ix:nonFraction></td><td><ix:nonFraction name="us-gaap:DebtCurrent" contextRef="c24" scale="6">3,747</ix:nonFraction></td></tr>`;
+  const d = faceDebt(bs([row]));
+  assert.equal(d.items[0].concept, 'DebtCurrent'); assert.equal(d.items[0].value, 3154e6);
+});
+const { computeDebtFace } = require('../lib/memo/debt');
+test('AMZN: no current-debt line on the balance sheet -> the current portion from the debt note is added and labelled', () => {
+  const r = computeDebtFace(tags => { const m = { LongTermDebtNoncurrent: 65648, LongTermDebtCurrent: 2748 }; for (const t of tags) if (t in m) return { tag: t, val: m[t] }; return null; }, { items: [{ concept: 'LongTermDebtNoncurrent', current: false }], has_current_line: false });
+  assert.equal(r.debt, 65648 + 2748); assert.ok(/debt note/.test(r.note));
+});
+test('CVX: a current-debt line exists -> the note-level DebtCurrent is NOT added', () => {
+  const r = computeDebtFace(tags => { const m = { ShortTermBorrowings: 977, LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities: 39781, DebtCurrent: 10918, LongTermDebtCurrent: 2345 }; for (const t of tags) if (t in m) return { tag: t, val: m[t] }; return null; },
+    { items: [{ concept: 'ShortTermBorrowings', current: true }, { concept: 'LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities', includes_current: true }], has_current_line: true });
+  assert.equal(r.debt, 977 + 39781); assert.equal(r.note, null);
+});
+
 console.log('\ntotal debt as presented on the balance sheet');
 const pick = m => tags => { for (const t of tags) if (t in m) return { tag: t, val: m[t] }; return null; };
 test('JNJ: noncurrent 39,438 + loans and notes payable 8,495 = 47,933 (old rule gave 49,933: current portion counted twice)', () => {

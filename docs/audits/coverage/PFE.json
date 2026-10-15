@@ -177,7 +177,7 @@
       "period": "FY ended 2025-12-31",
       "state": "NOT_AVAILABLE",
       "reason": "NOT_DISCLOSED",
-      "detail": "Tagged as PaymentsForRepurchaseOfCommonStock only through 2024-12-31 (last reported value 0); not tagged for the fiscal year ended 2025-12-31 - consistent with no activity, but the filing was not read for this item. The 10-K cash-flow statement has no such row, so the company does not report it for this year."
+      "detail": "Tagged as PaymentsForRepurchaseOfCommonStock only through 2024-12-31 (last reported value 0); not tagged for the fiscal year ended 2025-12-31. The primary 10-K cash-flow statement has no such row (notes were not searched), so it is treated as not disclosed."
     },
     {
       "key": "debt",

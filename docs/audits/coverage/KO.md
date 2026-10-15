@@ -13,7 +13,7 @@ FY ended 2025-12-31; LTM to 2026-04-03; newest period on EDGAR 2026-07-03. FOUND
 | Operating cash flow | FOUND | 7,408m | NetCashProvidedByUsedInOperatingActivities · 0001628280-26-010047 |
 | Capital expenditure | FOUND | 2,112m | PaymentsToAcquirePropertyPlantAndEquipment · 0001628280-26-010047 |
 | Free cash flow | DERIVED | 5,296m | operating cash flow - capital expenditure · 0001628280-26-010047 |
-| R&D expense | NOT AVAILABLE · NOT_DISCLOSED |  | No XBRL element for r&d expense exists in any filing of this company; it does not appear to report this item. |
+| R&D expense | NOT AVAILABLE · NOT_DISCLOSED |  | No XBRL element for r&d expense exists in any filing of this company; it does not appear to report this item. The primary 10-K income statement has no such row (notes were not searched), so it is treated as not disclosed. |
 | Share-based compensation | FOUND | 279m | ShareBasedCompensation · 0001628280-26-010047 |
 | Dividends paid (cash flow) | FOUND | 8,779m | PaymentsOfDividends · 0001628280-26-010047 |
 | Dividends per share | FOUND | 2.04 | CommonStockDividendsPerShareCashPaid · 0001628280-26-010047 |

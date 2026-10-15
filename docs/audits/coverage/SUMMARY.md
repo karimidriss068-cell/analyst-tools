@@ -6,7 +6,11 @@ State per metric: FOUND (tag + accession) / DERIVED (formula) / NOT AVAILABLE (r
 |---|---|---|---|---|---|---|---|
 | AAPL | 3571 | 21 | 4 | 0 | 0 | - | - |
 | ABBV | 2834 | 20 | 5 | 0 | 0 | - | - |
+| AMZN | 5961 | 16 | 5 | 4 | 0 | NOT_DISCLOSED 4 | R&D expense (NOT_DISCLOSED); Dividends paid (cash flow) (NOT_DISCLOSED); Dividends per share (NOT_DISCLOSED); Share repurchases (NOT_DISCLOSED) |
+| BAC | 6021 (financial) | 12 | 0 | 13 | 0 | NOT_APPLICABLE_SECTOR 13 | Revenue (NOT_APPLICABLE_SECTOR); Gross profit (NOT_APPLICABLE_SECTOR); Operating income (NOT_APPLICABLE_SECTOR); Depreciation & amortization (NOT_APPLICABLE_SECTOR); EBITDA (NOT_APPLICABLE_SECTOR); Operating cash flow (NOT_APPLICABLE_SECTOR); Capital expenditure (NOT_APPLICABLE_SECTOR); Free cash flow (NOT_APPLICABLE_SECTOR); R&D expense (NOT_APPLICABLE_SECTOR); Revenue (LTM) (NOT_APPLICABLE_SECTOR); Operating income (LTM) (NOT_APPLICABLE_SECTOR); Free cash flow (LTM) (NOT_APPLICABLE_SECTOR); EBITDA (LTM) (NOT_APPLICABLE_SECTOR) |
+| CVX | 2911 | 17 | 7 | 1 | 0 | NOT_DISCLOSED 1 | Share-based compensation (NOT_DISCLOSED) |
 | JNJ | 2834 | 19 | 6 | 0 | 0 | - | - |
+| JPM | 6021 (financial) | 12 | 0 | 13 | 0 | NOT_APPLICABLE_SECTOR 13 | Revenue (NOT_APPLICABLE_SECTOR); Gross profit (NOT_APPLICABLE_SECTOR); Operating income (NOT_APPLICABLE_SECTOR); Depreciation & amortization (NOT_APPLICABLE_SECTOR); EBITDA (NOT_APPLICABLE_SECTOR); Operating cash flow (NOT_APPLICABLE_SECTOR); Capital expenditure (NOT_APPLICABLE_SECTOR); Free cash flow (NOT_APPLICABLE_SECTOR); R&D expense (NOT_APPLICABLE_SECTOR); Revenue (LTM) (NOT_APPLICABLE_SECTOR); Operating income (LTM) (NOT_APPLICABLE_SECTOR); Free cash flow (LTM) (NOT_APPLICABLE_SECTOR); EBITDA (LTM) (NOT_APPLICABLE_SECTOR) |
 | KO | 2080 | 20 | 4 | 1 | 0 | NOT_DISCLOSED 1 | R&D expense (NOT_DISCLOSED) |
 | LLY | 2834 | 18 | 7 | 0 | 0 | - | - |
 | MRK | 2834 | 18 | 7 | 0 | 0 | - | - |
@@ -14,3 +18,4 @@ State per metric: FOUND (tag + accession) / DERIVED (formula) / NOT AVAILABLE (r
 | NVDA | 3674 | 21 | 4 | 0 | 0 | - | - |
 | PEP | 2080 | 21 | 4 | 0 | 0 | - | - |
 | PFE | 2834 | 17 | 7 | 1 | 0 | NOT_DISCLOSED 1 | Share repurchases (NOT_DISCLOSED) |
+| XOM | 2911 | 16 | 7 | 2 | 0 | NOT_DISCLOSED 2 | Gross profit (NOT_DISCLOSED); Share-based compensation (NOT_DISCLOSED) |
