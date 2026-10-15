@@ -1,0 +1,2 @@
+# Tickers refreshed by: npm run refresh -- --watchlist  (golden set, Phase 2)
+JNJ PFE MRK LLY ABBV KO PEP AAPL MSFT NVDA AMZN JPM BAC XOM CVX PLD O HD WMT UNH TSLA IBM CAT T NEE
