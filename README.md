@@ -1,7 +1,10 @@
 # Analyst Tools
 
 <!-- AUDIT-RESULT -->
-**Audit result (v0.4.0): pending**
+> ## Final audit result (v0.4.0, `npm run audit`, 2026-10-15, commit 552d79c)
+> **194 PASS, 0 FAIL, 3 NOT VERIFIED** (197 checks). Full report: [docs/audits/release-audit.md](docs/audits/release-audit.md).
+> The 3 NOT VERIFIED are not counted as passes: (1) Excel formula results were not recalculated (no spreadsheet engine here); (2) the Word and PDF files were validated structurally and as images, not opened in Word or Acrobat; (3) the eight-figure accuracy check reads 10-K snapshots taken on 2026-10-15 and does not re-download.
+> The audit's one earlier FAIL (F2 pipeline for JNJ) was fixed by quoting MD&A and earnings-release text; see [docs/known-limits.md](docs/known-limits.md) for what that does and does not cover. **Not deployed.**
 <!-- /AUDIT-RESULT -->
 
 ## What changed in v0.4.0 (branch `director-release`, not deployed)

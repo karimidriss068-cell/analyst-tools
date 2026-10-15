@@ -1,6 +1,6 @@
 # Release audit
 
-Generated 2026-10-15 23:34:47 UTC by `npm run audit` (1.5 min). Branch `director-release`, commit 3121f0f.
+Generated 2026-10-15 23:37:35 UTC by `npm run audit` (1.9 min). Branch `director-release`, commit 552d79c.
 
 **Result: PASS** - 194 PASS, 0 FAIL, 3 NOT VERIFIED (197 checks).
 
@@ -146,9 +146,9 @@ None.
 | xom-quick.html: 13 numbered sections and every number in the rendered text is tagged | 169 KB |
 | jpm-quick.xlsx: no error cells | 18 formulas, 0 error values stored |
 | cvx-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
-| wmt-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 | ko-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 | xom-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
+| wmt-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 | jnj-deep.xlsx: no error cells | 919 formulas, 0 error values stored |
 | o-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 
@@ -156,15 +156,15 @@ None.
 
 | Check | Evidence |
 |---|---|
-| tracked file names | 367 tracked files: no .env, key, archive or certificate files |
+| tracked file names | 405 tracked files: no .env, key, archive or certificate files |
 | tracked file contents | no key, token or private-key patterns |
 | no AlphaSense material | no tracked source or test file mentions it |
-| git history | 25 commits, all added lines scanned: no secret patterns |
+| git history | 26 commits, all added lines scanned: no secret patterns |
 | .gitignore | covers .env, node_modules, *.tgz |
 | API key name absent from browser code | 16 files in public/ do not reference it |
 | npm audit | info 0, low 0, moderate 2, high 0, critical 0; 167 dependencies |
 | npm audit: moderate/low findings | listed, not failing: exceljs, uuid |
-| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 124 ms |
+| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 123 ms |
 | SEC User-Agent with contact | "AnalystTools/0.1 (educational test app; contact karimidriss068@gmail.com)" on all 24 requests |
 | SEC 429 handling | sec_rate_limited after 3 tries with back-off 7.3s |
 | no SEC request bypasses the limiter | 6 other fetch call sites, none targets sec.gov |
