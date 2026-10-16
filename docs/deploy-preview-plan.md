@@ -162,3 +162,10 @@ Nothing here has promoted a preview, so production is untouched. If a later prom
 4. **Verify:** `curl -s "https://analyst-tools.vercel.app/api/memo?info=version"` shows 0.3.0 and formats without `html`; `vercel inspect analyst-tools.vercel.app` shows `dpl_3neVPEH5...`; open `/memo` and run one ticker.
 5. **Do not** run `vercel deploy --prod` to "fix" it: that builds and promotes whatever is in the folder. If the old deployment's files are ever needed again, they are saved read-only in `docs/deploy/live-source-dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn/` (server) and `docs/deploy/live-snapshot/` (22 public files).
 6. **Before any promotion, so that this note is usable:** write down the then-current production deployment id with `vercel inspect analyst-tools.vercel.app`; if another builder deploys in between, step 2 may no longer point at the version you expect, use step 3 with the id you wrote down.
+
+## Preview 3 (ports of the live server's data-correctness changes)
+- URL: https://analyst-tools-gid8ertbe-karimidriss068-cells-projects.vercel.app (target preview, no alias). Version 0.4.0.
+- Production is unchanged: `dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn`, version 0.3.0. Nothing was promoted and nothing was pushed.
+- `npm run audit` (local): 246 PASS, 0 FAIL, 3 NOT VERIFIED. `npm run audit -- --base <preview>`: 242 PASS, 0 FAIL, 3 NOT VERIFIED.
+- Checked on the preview: `/api/memo?info=version` returns 0.4.0; JNJ moat stage returns acquisition history (Shockwave Medical, sourced); PLD financials resolve through the co-registrant filing.
+- Note: an earlier local audit run showed 4 FAILs (`ERR_NETWORK_IO_SUSPENDED`, timeouts, runtime ~7,950 s). The Mac had gone to sleep mid-run. Re-run under `caffeinate`: 0 FAIL in 2 minutes. No check was changed.
