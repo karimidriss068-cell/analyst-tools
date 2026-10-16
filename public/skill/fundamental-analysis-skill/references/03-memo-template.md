@@ -201,7 +201,7 @@ Guidance status and track record: <…> [F]/[E] <cite>. Estimate revisions: <…
 | Share price | <…> | UNVERIFIED | Single price feed; no second source | <link> |
 | <one row per headline figure and each sector metric> | <…> | <…> | <…> | <link> |
 
-Numbers verified X / Y (VERIFIED ÷ VERIFIED + SOURCED + UNVERIFIED); NOT FOUND n; MODEL n. Never mark a figure VERIFIED without an independent check. Citations are clickable links where a URL was actually seen; never invent a URL. Sector playbooks (bank SIC 6021/6022/6029/6035/6036, REIT 6798, software 7370-7374): report a sector metric only if derivable, else `not found`; derived approximations (FFO, NIM proxy) are [E] and UNVERIFIED.
+N sourced figures, M also cross-checked (N = VERIFIED + SOURCED + UNVERIFIED; M = VERIFIED); NOT FOUND n; MODEL n. Never mark a figure VERIFIED without an independent check. Citations are clickable links where a URL was actually seen; never invent a URL. Sector playbooks (bank SIC 6021/6022/6029/6035/6036, REIT 6798, software 7370-7374): report a sector metric only if derivable, else `not found`; derived approximations (FFO, NIM proxy) are [E] and UNVERIFIED.
 
 ## Quick template (one page)
 ````markdown

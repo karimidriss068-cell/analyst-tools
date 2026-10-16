@@ -7,14 +7,14 @@ Tool names may appear with a connector prefix in your tool list. Look for these:
 
 | Tool | Use it for | Notes |
 |---|---|---|
-| `generate_memo` | Step 1 pre-pull: summary JSON (key metrics, valuation snapshot, data gaps, download URLs). Args: `ticker`, `depth` (quick/standard/deep), optional peers, sector, probabilities, wacc, terminal growth. | Its DCF/scenarios use default or user-given assumptions - cross-check only. |
-| `get_analyst_module` | Per-pass cross-check. `stage` = filings, financials, valuation, moat, management, risks, news. | Call once per pass, compare, note differences. |
-| `get_comps` | Peer multiples (pass 3). | Check peer choice and dates yourself. |
-| `digest_filing` | Section extraction/digest of a filing (10-K, 10-Q, 8-K, etc.), with accession numbers. | Use to find the right section/page, then cite the filing. |
-| `digest_transcript` | Digest of pasted transcript text. | Pass transcript text only if the user supplied it. |
+| `generate_memo` | Step 1 pre-pull: summary JSON (key metrics, valuation snapshot, data gaps, download URLs). Args: `ticker` (required), `depth` (quick/standard/deep), optional `peers`, `sector` (auto/bank/reit/software/generic), `probs`, `wacc`, `tg` (terminal growth), `growth`. | Its DCF/scenarios use default or user-given assumptions - cross-check only. |
+| `get_analyst_module` | Per-pass cross-check. Args: `ticker`, `module` = filings, financials, valuation, moat, management, risks, news; optional `depth`, `peers`. | Call once per pass, compare, note differences. |
+| `get_comps` | Peer multiples (pass 3). Args: `ticker`, optional `peers`, `max_peers`. | Check peer choice and dates yourself. |
+| `digest_filing` | Section extraction/digest of the latest 10-K, 10-Q or 8-K (`form`), with accession numbers. Args: `ticker`, optional `form`, `as_of`. | Use to find the right section/page, then cite the filing. |
+| `digest_transcript` | Digest of pasted transcript text. Args: `transcript` (required), optional `ticker`, `company`, `as_of`. | Pass transcript text only if the user supplied it. |
 | `get_tearsheet` | One-page tear sheet data + PDF link. | |
-| `review_portfolio` | Portfolio-level fundamentals review (holdings list). | Only when the user asks about a portfolio. |
-| `get_download_link` | Download URLs: memo PDF / Word / Excel, memo snapshot, tear sheet PDF, comps Excel. | Returns a URL only. Give it to the user; do not open it. |
+| `review_portfolio` | Portfolio-level fundamentals review. Args: `holdings` (required), optional `benchmark`. | Only when the user asks about a portfolio. |
+| `get_download_link` | Download URLs. Args: `ticker`, `kind` = memo_pdf, memo_docx, memo_xlsx, memo_snapshot, tearsheet_pdf, comps_xlsx; optional `depth`, `peers`, `firm`. | Returns a URL only. Give it to the user; do not open it. |
 
 ## Rules
 1. Never rely on the connector alone for a number in the memo's headline sections. Verify against the filing (or say "not verified against the filing" in the verification log).

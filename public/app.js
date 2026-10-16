@@ -87,12 +87,16 @@
   /* ---------- nav / footer ---------- */
   const MARK = '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="17" cy="17" r="16"/><circle cx="17" cy="17" r="12.5" stroke-opacity=".45"/><path d="M10.5 24 17 9l6.5 15M13 19.2h8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   AT.nav = function (active) {
-    const links = [['/memo', 'Memo'], ['/compare', 'Compare'], ['/watchlist', 'Watchlist'], ['/portfolio', 'Portfolio'], ['/how-it-works', 'How it works'], ['/tools', 'Tools']];
+    const links = [['/memo', 'Memo'], ['/compare', 'Compare'], ['/watchlist', 'Watchlist'], ['/portfolio', 'Portfolio'], ['/tools', 'Tools'], ['/how-it-works', 'How it works'], ['/settings', 'Settings']];
     const s = AT.settings.get();
     AT.applyAccent(s.accent);
     const el = document.createElement('div'); el.className = 'nav'; el.id = 'nav';
-    el.innerHTML = '<div class="w"><a class="brand" href="/"><i>' + MARK + '</i><span>' + esc(s.firm || 'Analyst Tools') + '</span></a><button class="burger" aria-label="Menu" aria-expanded="false">Menu</button><div class="links">' + links.map(([h, t]) => '<a href="' + h + '"' + (h === active ? ' class="on" aria-current="page"' : '') + '>' + t + '</a>').join('') + '</div></div>';
+    el.innerHTML = '<div class="w"><a class="brand" href="/"><i>' + MARK + '</i><span>' + esc(s.firm || 'Analyst Tools') + '</span></a><button class="burger" aria-label="Menu" aria-controls="navlinks" aria-expanded="false">Menu</button><div class="links" id="navlinks">' + links.map(([h, t]) => '<a href="' + h + '"' + (h === active ? ' class="on" aria-current="page"' : '') + '>' + t + '</a>').join('') + '</div></div>';
     document.body.insertBefore(el, document.body.firstChild);
+    // skip link to the main landmark (merged from the live site)
+    document.querySelectorAll('a.skip').forEach(a => a.remove());
+    const mainEl = document.querySelector('main');
+    if (mainEl) { if (!mainEl.id) mainEl.id = 'main'; mainEl.setAttribute('tabindex', '-1'); const sk = document.createElement('a'); sk.className = 'skip'; sk.href = '#' + mainEl.id; sk.textContent = 'Skip to content'; document.body.insertBefore(sk, el); }
     el.querySelector('.burger').onclick = () => { el.classList.toggle('open'); el.querySelector('.burger').setAttribute('aria-expanded', el.classList.contains('open')); };
     const f = document.createElement('footer');
     const fl = [['/memo', 'Generate memo'], ['/compare', 'Compare companies'], ['/watchlist', 'Watchlist'], ['/portfolio', 'Portfolio review'], ['/tools', 'More tools'], ['/how-it-works', 'How it works'], ['/accuracy', 'Accuracy audit'], ['/settings', 'Settings'], ['/docs', 'Docs'], ['/claude', 'Claude chat'], ['/privacy', 'Privacy']];
@@ -176,6 +180,7 @@
     px: (v) => (v == null || !isFinite(v) ? 'n/a' : '$' + Number(v).toFixed(2)),
     pct: (v, d = 1) => (v == null || !isFinite(v) ? 'n/a' : (v * 100).toFixed(d) + '%'),
     x: (v, d = 1) => (v == null || !isFinite(v) ? 'n/a' : Number(v).toFixed(d) + 'x'),
+    n1: (v) => (v == null || !isFinite(v) ? 'n/a' : Number(v).toFixed(1)),
   };
 
   /* ---------- URL (share link) helpers ---------- */

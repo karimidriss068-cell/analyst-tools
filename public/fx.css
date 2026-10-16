@@ -60,6 +60,10 @@ input:focus,textarea:focus,select:focus{box-shadow:0 0 0 3px rgba(var(--gold-a),
 .fx-price span{color:#ffb4ae}.fx-price b{color:#ffd9d5;font-size:17px;text-shadow:0 0 12px rgba(255,100,100,.5)}
 .fx-price{text-align:left}
 @media(max-width:600px){.fx-price{display:none}.fx3d{height:270px}.fx-lab b{font-size:17px}.fx-lab span{font-size:8.5px}.fx-cap{font-size:9px}}
+/* merged from the live site: caption placement and price caption on small screens */
+@media(max-width:600px){.fx-cap{top:auto;bottom:8px;text-shadow:0 0 6px #07140f}}
+.fx-cap-p{display:none;color:#ffb4ae}
+@media(max-width:600px){.fx-cap-p{display:inline}}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.nav:after,.fx-floor i,.meter i:after,.st-run{animation:none!important}.feat.fx-tilt:hover,.specimen.fx-tilt:hover,.specimen.fx-tilt.is-tilting{transform:none}}
 @media print{.fx-c,.fx-floor,.fx3d{display:none!important}}
 

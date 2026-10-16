@@ -1,8 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Generate memo — Analyst Tools</title>
-<meta name="description" content="Generate a Word, PDF and Excel research memo from SEC EDGAR data in one click. Rule-based, fully cited, with a verification log. Not investment advice.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap"><meta name="theme-color" content="#07140f"><script>document.documentElement.className+=" js"</script><link rel="stylesheet" href="/app.css"></head><body>
+<title>Generate a research memo — Analyst Tools</title> <meta name="description" content="Turn any US ticker into a cited research memo in seconds — financials, valuation, risks and news, every figure linked to its SEC filing. Download as PDF, Word or Excel."><link rel="canonical" href="https://analyst-tools.vercel.app/memo"><meta property="og:type" content="website"><meta property="og:site_name" content="Analyst Tools"><meta property="og:title" content="Generate a research memo — Analyst Tools"><meta property="og:description" content="Turn any US ticker into a cited research memo in seconds — financials, valuation, risks and news, every figure linked to its SEC filing. Download as PDF, Word or Excel."><meta property="og:url" content="https://analyst-tools.vercel.app/memo"><meta property="og:image" content="https://analyst-tools.vercel.app/og-memo.png"><meta property="og:image:secure_url" content="https://analyst-tools.vercel.app/og-memo.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Analyst Tools — turn any ticker into a cited research memo in seconds"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Generate a research memo — Analyst Tools"><meta name="twitter:description" content="Turn any US ticker into a cited research memo in seconds — financials, valuation, risks and news, every figure linked to its SEC filing. Download as PDF, Word or Excel."><meta name="twitter:image" content="https://analyst-tools.vercel.app/og-memo.png"><meta name="twitter:image:alt" content="Analyst Tools — turn any ticker into a cited research memo in seconds"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"> <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&amp;family=Inter:wght@400;500;600&amp;display=swap"><meta name="theme-color" content="#07140f"><script>document.documentElement.className+=" js"</script><link rel="stylesheet" href="/app.css"></head><body>
 <header class="phead"><div class="w">
  <p class="eyebrow">Generate memo</p>
  <h1>From ticker to <em>download</em></h1>
@@ -15,27 +13,30 @@
 <div class="two"><div>
 <section class="card" id="form">
   <h2>1. Company &amp; depth</h2>
-  <p class="field-help">Start with the ticker. Peers and sector are optional extras.</p>
+  <p class="field-help">Type a ticker, pick how deep, then click <b>Generate memo</b>. Everything else is optional.</p>
   <div class="row">
-    <div><label for="t">Ticker</label><input id="t" class="tick" placeholder="AAPL" maxlength="10" autocapitalize="characters" autocomplete="off" style="text-transform:uppercase"><p class="field-help">US stock symbol, e.g. AAPL or JPM</p></div>
-    <div><label for="peers">Peers <span class="opt">(optional)</span></label><input id="peers" placeholder="e.g. MSFT, GOOGL" autocomplete="off"><p class="field-help">Comma-separated. Leave blank to auto-pick similar companies — or click suggestions below.</p><div id="peer-suggest" class="hide" style="margin-top:8px"></div></div>
-    <div><label for="pset">Saved peer set</label><select id="pset"><option value="">—</option></select><p class="field-help">Reuse a list you saved in this browser.</p></div>
-    <div><label for="sector">Sector add-on</label><select id="sector"><option value="auto">Auto (by industry code)</option><option value="bank">Bank</option><option value="reit">REIT</option><option value="software">Software / SaaS</option><option value="generic">None</option></select><p class="field-help">Extra metrics for banks, REITs or software. <span class="term" title="Standard Industrial Classification — a US industry code">SIC</span> = industry code.</p></div>
+    <div><label for="t">Ticker</label><input id="t" class="tick" placeholder="AAPL" maxlength="10" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase" aria-describedby="t-help"><p class="field-help" id="t-help">US stock symbol, e.g. AAPL or JPM</p></div>
   </div>
-  <label>How deep?</label>
-  <div class="depth" id="depth">
+  <label id="depth-l">How deep?</label>
+  <div class="depth" id="depth" role="radiogroup" aria-labelledby="depth-l">
     <label data-v="quick"><input type="radio" name="d" value="quick"><b>Quick</b><span>1-page memo + sources page. About 15 seconds.</span></label>
     <label data-v="standard"><input type="radio" name="d" value="standard" checked><b>Standard</b><span>Full memo, 5-year tables, Excel model. About 25 seconds.</span></label>
     <label data-v="deep"><input type="radio" name="d" value="deep"><b>Deep</b><span>More peers, risks and appendices. About 40 seconds.</span></label>
   </div>
-  <details style="margin-top:12px" id="adv"><summary>Advanced: valuation assumptions (placeholders)</summary>
-    <p class="note"><b>WACC</b> = discount rate used in the model (default 9%). <b>Terminal growth</b> = long-run growth after year 10 (default 2.5%). Bear / Base / Bull are three what-if cases; probabilities must add to 100. These are starting points — not forecasts. Run once, then edit and click <b>Apply</b>.</p>
+  <details class="extras" id="extras"><summary>Optional: pick peers or a sector add-on</summary>
+  <div class="row">
+    <div><label for="peers">Peers <span class="opt">(optional)</span></label><input id="peers" placeholder="e.g. MSFT, GOOGL" autocomplete="off"><p class="field-help">Comma-separated. Leave blank to auto-pick similar companies — or click suggestions below.</p><div id="peer-suggest" class="hide" style="margin-top:8px"></div></div>
+    <div><label for="pset">Saved peer set</label><select id="pset"><option value="">—</option></select><p class="field-help">Reuse a list you saved in this browser.</p></div>
+    <div><label for="sector">Sector add-on</label><select id="sector"><option value="auto">Auto (by industry code)</option><option value="bank">Bank</option><option value="reit">REIT</option><option value="software">Software / SaaS</option><option value="generic">None</option></select><p class="field-help">Extra metrics for banks, REITs or software. <span class="term" title="Standard Industrial Classification — a US industry code">SIC</span> = industry code.</p></div>
+  </div></details>
+  <details id="adv"><summary>Advanced: change the valuation assumptions</summary>
+    <p class="note"><b>WACC</b> (weighted average cost of capital) = discount rate used in the model (default 9%). <b>Terminal growth</b> = long-run growth after year 10 (default 2.5%). Bear / Base / Bull are three what-if cases; probabilities must add to 100. These are starting points — not forecasts. Run once, then edit and click <b>Apply</b>.</p>
     <div class="tw"><table id="atab"><tr><th class="l">% unless noted</th><th>Bear</th><th>Base</th><th>Bull</th></tr>
-      <tr><td class="l">Revenue/FCF growth, yrs 1–5</td><td><input data-k="bear" data-f="growth"></td><td><input data-k="base" data-f="growth"></td><td><input data-k="bull" data-f="growth"></td></tr>
-      <tr><td class="l">WACC</td><td><input data-k="bear" data-f="wacc"></td><td><input data-k="base" data-f="wacc"></td><td><input data-k="bull" data-f="wacc"></td></tr>
-      <tr><td class="l">Terminal growth</td><td><input data-k="bear" data-f="tg"></td><td><input data-k="base" data-f="tg"></td><td><input data-k="bull" data-f="tg"></td></tr>
-      <tr><td class="l">Yr-10 FCF margin change (pp)</td><td><input data-k="bear" data-f="marginDelta"></td><td><input data-k="base" data-f="marginDelta"></td><td><input data-k="bull" data-f="marginDelta"></td></tr>
-      <tr><td class="l">Probability</td><td><input data-k="bear" data-f="prob"></td><td><input data-k="base" data-f="prob"></td><td><input data-k="bull" data-f="prob"></td></tr></table></div>
+      <tr><td class="l">Revenue/FCF growth, yrs 1–5</td><td><input data-k="bear" data-f="growth" inputmode="decimal" aria-label="Bear growth, years 1–5 (%)"></td><td><input data-k="base" data-f="growth" inputmode="decimal" aria-label="Base growth, years 1–5 (%)"></td><td><input data-k="bull" data-f="growth" inputmode="decimal" aria-label="Bull growth, years 1–5 (%)"></td></tr>
+      <tr><td class="l">WACC</td><td><input data-k="bear" data-f="wacc" inputmode="decimal" aria-label="Bear WACC (%)"></td><td><input data-k="base" data-f="wacc" inputmode="decimal" aria-label="Base WACC (%)"></td><td><input data-k="bull" data-f="wacc" inputmode="decimal" aria-label="Bull WACC (%)"></td></tr>
+      <tr><td class="l">Terminal growth</td><td><input data-k="bear" data-f="tg" inputmode="decimal" aria-label="Bear terminal growth (%)"></td><td><input data-k="base" data-f="tg" inputmode="decimal" aria-label="Base terminal growth (%)"></td><td><input data-k="bull" data-f="tg" inputmode="decimal" aria-label="Bull terminal growth (%)"></td></tr>
+      <tr><td class="l">Yr-10 FCF margin change (pp)</td><td><input data-k="bear" data-f="marginDelta" inputmode="decimal" aria-label="Bear year-10 FCF margin change (pp)"></td><td><input data-k="base" data-f="marginDelta" inputmode="decimal" aria-label="Base year-10 FCF margin change (pp)"></td><td><input data-k="bull" data-f="marginDelta" inputmode="decimal" aria-label="Bull year-10 FCF margin change (pp)"></td></tr>
+      <tr><td class="l">Probability</td><td><input data-k="bear" data-f="prob" inputmode="decimal" aria-label="Bear probability (%)"></td><td><input data-k="base" data-f="prob" inputmode="decimal" aria-label="Base probability (%)"></td><td><input data-k="bull" data-f="prob" inputmode="decimal" aria-label="Bull probability (%)"></td></tr></table></div>
     <p class="note" style="margin-top:10px"><b>3-year cash-flow projection</b> (leave blank to keep the placeholders: base-case growth and today's FCF margin held flat). Percent per year.</p>
     <div class="tw"><table id="ptab"><tr><th class="l">% per year</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr>
       <tr><td class="l">Revenue growth</td><td><input data-p="g0"></td><td><input data-p="g1"></td><td><input data-p="g2"></td></tr>
@@ -47,20 +48,21 @@
     <button class="sec" id="cancel" style="display:none">Cancel</button>
   </div>
   <p class="field-help">Takes about 15–40 seconds. Keep this tab open.</p>
-  <span class="note" id="gmsg"></span>
+  <p class="field-help tmpl-line" id="tmpl-pre"></p>
+  <p class="note" id="gmsg" role="status" aria-live="polite"></p>
 </section>
 
-<section class="card hide" id="prog"><h2>2. Working… <span class="note" id="ptime"></span></h2>
+<section class="card hide" id="prog" aria-live="polite"><h2>2. Working… <span class="note" id="ptime"></span></h2>
   <p class="field-help">Seven short checks run one after another. You can cancel after the current step.</p>
   <div class="meter"><i id="pbar"></i></div>
-  <div><span class="big-n" id="verified">Numbers checked: 0 / 0</span> <span class="note">(cross-checked / all sourced figures)</span></div>
+  <div><span class="big-n" id="verified">Sourced figures: 0 · cross-checked: 0</span> <span class="note">(every figure cites its SEC filing or data feed; cross-checked = also confirmed a second way, e.g. found again in the filing text)</span></div>
   <ul class="check" id="clist"></ul></section>
 
 <section class="card hide" id="res"><h2 id="rtitle">Result</h2>
   <div class="tiles" id="tiles"></div>
   <div class="box" id="sbox"></div>
   <div id="lqbox"></div><div id="decbox"></div><div id="sectorbox"></div>
-  <div class="dl-panel">
+  <div class="dl-panel" id="dl-panel">
     <h3>Your files are ready</h3>
     <p class="field-help">Download what you need. The zip includes everything plus a short README.</p>
     <p class="note" id="tmpl-note"></p>
@@ -73,7 +75,7 @@
       <button class="sec" id="dl-zip">All files (.zip)</button>
       <button class="sec" id="dl-snap">Snapshot (.json)</button>
     </div>
-    <div class="note" id="dlmsg"></div>
+    <div class="note" id="dlmsg" role="status" aria-live="polite"></div>
   </div>
   <details class="disc" id="preview-box"><summary><b>Preview the 13-section memo</b> <span class="note">same content as the Word / PDF file; every number is tagged [F] fact · [E] estimate · [O] opinion</span></summary>
     <p class="note" id="preview-msg">Opens the memo in this page. It is built by the server from the figures above; nothing is re-fetched.</p>
@@ -82,7 +84,7 @@
   <h3>Valuation range</h3><p class="field-help">Bars show low–high value estimates. The red line is the current share price. <b>DCF</b> = discounted cash flow model using your assumptions.</p><div id="ff"></div>
   <div id="peer-editor" class="hide"></div>
   <div id="reverse-panel" class="hide"></div>
-  <h3>Verification</h3><p class="field-help">How many figures we independently cross-checked. Full log is the last page of Word/PDF and the Excel “Verification” sheet.</p><div id="ver"></div>
+  <h3>Verification</h3><p class="field-help">How many figures we checked against a second source. The full log is just below, and on the last page of the Word/PDF and the Excel “Verification” sheet.</p><div id="ver"></div>
   <details class="disc" id="vlog-box"><summary><b>Verification log</b> <span class="note">every number in the memo, its source filing, status and how it was checked</span></summary>
     <div class="inl" style="margin:8px 0"><label for="vlog-f" class="note">Show</label>
       <select id="vlog-f"><option value="all">All numbers</option><option value="VERIFIED">Verified</option><option value="SOURCED">Sourced only</option><option value="DERIVED">Derived</option><option value="UNVERIFIED">Unverified</option><option value="NOT_FOUND">Not found</option><option value="MODEL">Model / assumptions</option></select>
@@ -95,12 +97,12 @@
   </details>
   <p class="note" id="ai-status"></p>
   <h3>Share link</h3>
-  <div class="inl"><input id="share" readonly style="flex:1;min-width:220px"><button class="sec" id="copy" style="margin:0">Copy</button></div>
-  <div class="inl" style="margin-top:6px"><label><input type="checkbox" id="sh-firm"> include firm name &amp; accent colour in the link (never the logo)</label></div>
+  <div class="inl"><input id="share" readonly aria-label="Share link" style="flex:1;min-width:220px"><button class="sec" id="copy" style="margin:0">Copy</button></div>
+  <div class="inl" style="margin-top:6px"><label><input type="checkbox" id="sh-firm"> Include firm name &amp; accent colour in the link (never the logo)</label></div>
   <p class="note">The link stores ticker, depth, peers, assumptions and (if Boutique) template in the URL. Opening it re-runs the memo from live data; nothing is saved on the server.</p>
   <h3>Compare with a prior run</h3>
   <p class="note">Upload a snapshot <code>.json</code> you downloaded earlier for this ticker. Changes appear here and in the next Word/PDF as “What changed since the prior run”.</p>
-  <input type="file" id="prior" accept=".json,application/json"> <div id="diff"></div>
+  <input type="file" id="prior" accept=".json,application/json" aria-label="Upload a prior snapshot (.json)"> <div id="diff"></div>
 </section>
 </div>
 
@@ -132,14 +134,18 @@ $('peers').addEventListener('focus',()=>{showPeerSuggest()});
 $('peers').addEventListener('input',()=>{const box=$('peer-suggest');if(box&&!box.classList.contains('hide')){const tk=$('t').value.trim().toUpperCase();const j=AT._peerCandCache&&AT._peerCandCache[tk+':25'];if(j)showPeerSuggestFromCache(tk,j)}});
 $('t').addEventListener('change',()=>{AT._peerCandCache=Object.create(null);const box=$('peer-suggest');if(box&&!box.classList.contains('hide'))showPeerSuggest()});
 const settings0=AT.settings.get();
-if(!settings0.firm) $('gmsg').innerHTML='Optional: add your firm name and logo in <a href="/settings">Settings</a>.';
 if(settings0.depth&&!P.depth){const r=document.querySelector('input[name=d][value='+settings0.depth+']');if(r)r.checked=true}
 // notes sections
 $('nsec').innerHTML=SECTIONS.map(s=>'<option>'+esc(s)+'</option>').join('');
 // URL params
 if(P.ticker)$('t').value=P.ticker.toUpperCase();
 if(P.depth&&['quick','standard','deep'].includes(P.depth)){document.querySelector('input[name=d][value='+P.depth+']').checked=true}
-if(P.peers)$('peers').value=P.peers;if(P.sector&&['auto','bank','reit','software','generic'].includes(P.sector))$('sector').value=P.sector;
+function tmplKey(){const t=AT.settings.get().template;return P.template==='boutique'||P.template==='default'||P.template==='director'?P.template:(t==='boutique'||t==='default'?t:'director')}
+function tmplLine(){const k=tmplKey(),firm=AT.settings.get().firm;const nm=k==='boutique'?'Boutique (13 sections)':k==='default'?'Classic (12 sections)':'Director review (13 sections, tags)';return 'Document style: <b>'+nm+'</b>'+(k!=='director'?' \u2014 applies to Standard and Deep; Quick stays 1 page':'')+(firm?' \u00b7 Branded for <b>'+esc(firm)+'</b>':'')+' \u00b7 <a href="/settings">'+(firm?'change in Settings':'add your firm name &amp; logo or change style in Settings')+'</a>'}
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function reveal(el){let top=0;for(let e=el;e;e=e.offsetParent)top+=e.offsetTop;const rel=top-scrollY;if(rel<70||rel>.55*innerHeight)scrollTo({top:Math.max(0,top-84),behavior:RM?'auto':'smooth'})}
+function friendlyErr(e,tk){const m=String(e&&e.message||e);return /cancel/i.test(m)?'Cancelled. Click Generate memo to start again.':(e&&e.status===404)||/not found|unknown ticker|no cik/i.test(m)?'We could not find \u201c'+tk+'\u201d on SEC EDGAR. Check the symbol (US-listed companies only), e.g. AAPL or JPM.':(e&&e.status===504)||/timed out/i.test(m)?'The data source was slow to answer. Please try again in a moment. ('+m+')':m}
+if(P.peers)$('peers').value=P.peers;if(P.sector&&['auto','bank','reit','software','generic'].includes(P.sector))$('sector').value=P.sector;if(P.peers||(P.sector&&P.sector!=='auto'))$('extras').open=true;$('tmpl-pre').innerHTML=tmplLine();
 syncDepth();
 function setAssumptionInputs(a){document.querySelectorAll('#atab input').forEach(i=>{const v=a.scenarios[i.dataset.k][i.dataset.f];i.value=v==null?'':(Math.round(v*1000)/10)})}
 function readAssumptions(){
@@ -157,7 +163,7 @@ function drawList(){$('clist').innerHTML=AT.STAGES.map(([k,t,d])=>'<li id="m-'+k
 function stageUI(k,state,res){const li=$('m-'+k);if(!li)return;li.className='st-'+state;const ico=li.querySelector('.ico');ico.textContent=state==='ok'?'✓':state==='warn'?'!':state==='bad'?'✕':'';
  if(state==='run'){$('mc-'+k).textContent='working…';return}
  if(res){$('ms-'+k).textContent=res.ok===false?('Failed: '+(res.error||'error')+' — dependent sections will be marked empty'):(res.summary||'');
-  $('mc-'+k).textContent=res.ok===false?'failed':((res.counts?res.counts.verified+'/'+res.counts.total+' verified':'')+(res.ms?' · '+(res.ms/1000).toFixed(1)+'s':''))}
+  $('mc-'+k).textContent=res.ok===false?'failed':((res.counts?(res.counts.label||res.counts.verified+'/'+res.counts.total+' verified'):'')+(res.ms?' · '+(res.ms/1000).toFixed(1)+'s':''))}
  done++; $('pbar').style.width=Math.round(done/7*100)+'%'}
 let done=0;
 
@@ -165,16 +171,16 @@ async function run(){
   const ticker=$('t').value.trim().toUpperCase(); if(!ticker){$('gmsg').innerHTML='<span class="err">Enter a ticker.</span>';return}
   S={...S,ticker,depth:depthOf(),peers:$('peers').value.trim(),modules:null,memo:null,running:true,abort:new AbortController()};
   $('go').disabled=true;$('cancel').style.display='inline-block';$('res').classList.add('hide');$('prog').classList.remove('hide');$('gmsg').textContent='';
-  drawList();done=0;$('pbar').style.width='0';$('verified').textContent='Numbers checked: 0 / 0';
+  drawList();done=0;$('pbar').style.width='0';$('verified').textContent='Sourced figures: 0 \u00b7 cross-checked: 0';reveal($('prog'));
   const t0=Date.now(),tick=setInterval(()=>$('ptime').textContent=((Date.now()-t0)/1000).toFixed(0)+' s',500);
   try{
-    S.modules=await AT.runPipeline({ticker,depth:S.depth,peers:S.peers,onStage:stageUI,onVerified:(v,t)=>$('verified').textContent='Numbers checked: '+v+' / '+t,signal:S.abort.signal});
+    S.modules=await AT.runPipeline({ticker,depth:S.depth,peers:S.peers,onStage:stageUI,onVerified:(v,t)=>$('verified').textContent='Sourced figures: '+t+' \u00b7 cross-checked: '+v,signal:S.abort.signal});
     const a=urlAssump||readAssumptionsIfSet();
     $('gmsg').textContent='Building your memo…';
     S.memo=await AT.assemble({ticker,depth:S.depth,modules:S.modules,assumptions:a,sector:$('sector').value});
-    $('verified').textContent='Numbers checked: '+S.memo.verification.verified+' / '+S.memo.verification.total+' (final)';
-    urlAssump=null;showResult();$('gmsg').textContent='';
-  }catch(e){$('gmsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}
+    $('verified').textContent=S.memo.verification.label?S.memo.verification.label+' (final)':S.memo.verification.total+' sourced figures, '+S.memo.verification.verified+' also cross-checked (final)';
+    urlAssump=null;showResult();$('gmsg').textContent='';reveal($('res'));
+  }catch(e){$('gmsg').innerHTML='<span class="err">'+esc(friendlyErr(e,ticker))+'</span>';$('gmsg').scrollIntoView({block:'center'})}
   finally{clearInterval(tick);$('go').disabled=false;$('cancel').style.display='none';S.running=false}
 }
 let assumpTouched=false;document.getElementById('atab').addEventListener('input',()=>{assumpTouched=true;$('apply').disabled=!S.modules});document.getElementById('ptab').addEventListener('input',()=>{assumpTouched=true;$('apply').disabled=!S.modules});
@@ -237,7 +243,7 @@ function showResult(){
   const oc=m.outcomes&&!m.call?'<h3>What assumptions lead to each outcome</h3><ul><li>'+esc(m.outcomes.undervalued.text)+'</li><li>'+esc(m.outcomes.overvalued.text)+'</li></ul><p class="note">No label is shown because the DCF inputs are PLACEHOLDER defaults. Set growth, WACC and terminal growth to get one.</p>':'';
   $('lqbox').innerHTML=frb+lqb+stb+dvh+lqt+ldh;$('decbox').innerHTML=dct+pjt+cst+(btt?'':rvt)+btt+ott+oc;
   const sc=m.sector,wr=m.warnings||[];
-  $('sectorbox').innerHTML=(wr.length?'<div class="disc" style="border-left-color:var(--bad)"><b>Data notes:</b><ul style="margin:4px 0">'+wr.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul></div>':'')+(sc&&sc.key!=='generic'&&sc.metrics.length?'<h3>Sector metrics — '+esc(sc.label)+' <span class="note">(selected by '+esc(sc.selected_by)+')</span></h3><div class="tw"><table><tr><th class="l">Metric</th><th>Value</th><th>Status</th><th class="l">Basis / reason</th></tr>'+sc.metrics.map(x=>'<tr><td class="l">'+esc(x.label)+'</td><td>'+esc(x.display)+'</td><td class="'+(x.status==='NOT_FOUND'?'err':'')+'">'+(x.status==='NOT_FOUND'?'NOT FOUND':esc(x.status))+'</td><td class="l" style="white-space:normal;min-width:260px;font-size:12px">'+esc(((x.method||'')+(x.detail?' '+x.detail:'')).slice(0,260))+'</td></tr>').join('')+'</table></div><p class="note">Derived from SEC XBRL only. UNVERIFIED = derived approximation without an independent cross-check; \u201cnot found\u201d means it cannot be derived (never estimated). Flows into the Word/PDF, the Excel \u201cSector\u201d sheet and the verification log.</p>':'<p class="note">Sector module: '+(sc?esc(sc.label)+' — '+esc(sc.selected_by):'n/a')+'.</p>');
+  $('sectorbox').innerHTML=(wr.length?'<div class="disc" style="border-left-color:var(--bad)"><b>Data notes:</b><ul style="margin:4px 0">'+wr.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul></div>':'')+(sc&&sc.key!=='generic'&&sc.metrics.length?'<h3>Industry metrics — '+esc(sc.label)+' <span class="note">(selected by '+esc(sc.selected_by)+')</span></h3><div class="tw"><table><tr><th class="l">Metric</th><th>Value</th><th>Status</th><th class="l">Basis / reason</th></tr>'+sc.metrics.map(x=>'<tr><td class="l">'+esc(x.label)+'</td><td>'+esc(x.display)+'</td><td class="'+(x.status==='NOT_FOUND'?'err':'')+'">'+(x.status==='NOT_FOUND'?'NOT FOUND':esc(x.status))+'</td><td class="l" style="white-space:normal;min-width:260px;font-size:12px">'+esc(((x.method||'')+(x.detail?' '+x.detail:'')).slice(0,260))+'</td></tr>').join('')+'</table></div><p class="note">Derived from SEC XBRL only. UNVERIFIED = derived approximation without an independent cross-check; \u201cnot found\u201d means it cannot be derived (never estimated). Flows into the Word/PDF, the Excel \u201cSector\u201d sheet and the verification log.</p>':'<p class="note">No industry add-on for this company. Extra metrics are available for banks, REITs and software companies (see \u201cOptional: pick peers or a sector add-on\u201d above).</p>');
   $('ff').innerHTML=football(m.football);
   const v=m.verification,bad=m.numbers.filter(n=>n.status==='UNVERIFIED'||n.status==='NOT_FOUND');
   $('ver').innerHTML='<p><b>'+v.verified+' / '+v.total+'</b> numbers independently verified · '+v.sourced+' sourced only · '+v.unverified+' unverified · '+v.notfound+' not found · cross-checks: '+v.checks_pass+' pass, '+v.checks_fail+' fail, '+v.checks_nf+' not found. The full log is the last page of the Word/PDF and the “Verification” sheet of the Excel.</p>'+
@@ -245,8 +251,7 @@ function showResult(){
    (m.gaps.length?'<details><summary>'+m.gaps.length+' open questions / data gaps</summary><ul>'+m.gaps.map(g=>'<li><b>'+esc(g.section)+':</b> '+esc(g.text)+'</li>').join('')+'</ul></details>':'')+
    (m.failed_modules&&m.failed_modules.length?'<p class="err">Modules that failed: '+esc(m.failed_modules.join(', '))+'</p>':'');
   if(m.model.available){setAssumptionInputs(m.model.assumptions);$('apply').disabled=false;$('atab').parentNode.style.opacity=1}else{$('amsg').textContent='DCF not available for this company: '+m.model.reason;$('apply').disabled=true}
-  const tmplKey=(['boutique','default'].includes(AT.settings.get().template)?AT.settings.get().template:'director');
-  $('tmpl-note').innerHTML='Document template: <b>'+(tmplKey==='boutique'?'Boutique (13-section institutional)':tmplKey==='default'?'Classic (12 sections)':'Director review (13 sections, [F]/[E]/[O] tags)')+'</b> · change in <a href="/settings">Settings</a>. Applied to Word/PDF section order on download.';
+  $('tmpl-note').innerHTML=tmplLine();
   $('share').value=shareUrl();renderNotes();if(S.prior)doDiff();
   showReversePanel();showPeerEditor();showAuditPanels();
 }
@@ -300,12 +305,13 @@ function chipStyle(){return 'display:inline-flex;align-items:center;gap:5px;back
 function candRowHtml(c, selected){
   const inSet=selected.has(c.ticker);
   const size=AT.fmtSizeUsd(c.size);
-  const sc=c.score!=null?Number(c.score).toFixed(1):'—';
+  const sc=c.score!=null&&isFinite(c.score)?String(Math.max(0,Math.round(c.score))):'—';
+  const sm=String(c.sic_match||''),ind=[/^exact/i.test(sm)?'Same industry':/sibling/i.test(sm)?'Related industry':sm,c.size!=null?'revenue '+size:''].filter(Boolean).join(' \u00b7 ');
   const reason=c.reason||((c.sic_match||'')+(c.size_distance!=null?'; size distance '+Number(c.size_distance).toFixed(2)+' log':''));
   return '<div class="peer-cand" data-t="'+esc(c.ticker)+'" data-name="'+esc(c.name||'')+'" style="display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(7,20,15,.08)">'
     +'<div style="min-width:0"><b style="letter-spacing:.04em">'+esc(c.ticker)+'</b>'
     +(c.name?' <span class="note">'+esc(c.name.length>36?c.name.slice(0,36)+'\u2026':c.name)+'</span>':'')
-    +'<div class="note" style="margin-top:2px">Score '+esc(sc)+' · size '+esc(size)+' · '+esc(reason)+'</div></div>'
+    +'<div class="note" style="margin-top:2px" title="'+esc(reason)+'">Match '+esc(sc)+'/100 · '+esc(ind)+'</div></div>'
     +'<button type="button" class="sec peer-cand-add" style="margin:0;flex-shrink:0"'+(inSet?' disabled':'')+'>'+(inSet?'Added':'Add')+'</button></div>';
 }
 function renderCandidateList(el, payload, selectedArr, onAdd){
@@ -313,10 +319,10 @@ function renderCandidateList(el, payload, selectedArr, onAdd){
   if(!payload||!payload.ok){el.innerHTML='<p class="note">No candidates returned.</p>';return}
   const selected=new Set(selectedArr||[]);
   const cands=payload.candidates||[];
-  const head='<p class="note" style="margin:0 0 6px">Ranked by SIC match + size proximity'
+  const head='<p class="note" style="margin:0 0 6px">Suggested peers: similar industry and size, best match first'
     +(payload.sizeLabel?' ('+esc(payload.sizeLabel)+')':'')
     +'. Click <b>Add</b> to include in your list. Selection is never swapped automatically after assemble. Not investment advice.</p>';
-  if(!cands.length){el.innerHTML=head+'<p class="note">No scored peers found for this SIC.</p>';return}
+  if(!cands.length){el.innerHTML=head+'<p class="note">No similar companies found for this industry. Type peer tickers instead.</p>';return}
   el.innerHTML=head+'<div style="max-height:280px;overflow:auto;border-top:1px solid rgba(176,141,87,.35)">'+cands.map(c=>candRowHtml(c,selected)).join('')+'</div>';
   el.onclick=e=>{
     const btn=e.target.closest('.peer-cand-add'); if(!btn||btn.disabled)return;
@@ -357,7 +363,7 @@ function showPeerEditor(){
   const method=(val.data&&val.data.peer_method)||'';
   const skipped=(val.data&&val.data.peers_skipped)||[];
   pe.innerHTML=
-    '<h3>Peer set <span class="note">— edit, then Refresh valuation (does not re-run the whole memo)</span></h3>'+
+    '<h3>Peer set</h3><p class="field-help">Untick a peer to leave it out, or add companies, then click <b>Refresh valuation</b> (only the valuation is re-run, not the whole memo).</p>'+
     (method?'<p class="note">'+esc(method.slice(0,240))+'</p>':'')+
     '<div id="peer-toggle" class="tw" style="margin:8px 0">'+(peers.length?'<table><tr><th class="l">Use</th><th class="l">Peer</th><th>Similarity</th><th>EV/EBITDA</th><th>P/E</th><th class="l">Why in / out</th></tr>'+peers.map(p=>{const nmv=(v,k)=>v!=null?v.toFixed(1)+'x':(p.nm&&p.nm[k]?'NM':'n/a');return '<tr data-tk="'+esc(p.ticker)+'" data-was="'+(p.included===false?'0':'1')+'"><td class="l"><input type="checkbox" class="peer-use" '+(p.included===false?'':'checked')+' aria-label="include '+esc(p.ticker)+' in peer statistics"></td><td class="l"><b>'+esc(p.ticker)+'</b> '+esc((p.name||'').slice(0,26))+'</td><td>'+(p.similarity!=null?p.similarity.toFixed(2):'n/a')+'</td><td>'+nmv(p.ev_ebitda,'ev_to_ebitda')+'</td><td>'+nmv(p.pe,'pe_ratio')+'</td><td class="l" style="white-space:normal;font-size:12px">'+esc(p.included===false?(p.excluded_reason||'excluded'):(p.included_by==='user'?'Included by you. ':'')+((p.why&&p.why.length)?'Why: '+p.why.join('; ')+'.':'Included'))+(p.mix_note?' <span class="note">(revenue mix: '+esc(p.mix_note)+')</span>':'')+'</td></tr>'}).join('')+'</table><p class="note">Statistics = median and interquartile range of ticked peers. NM = negative or extreme multiple (left out). Untick to exclude, tick an excluded peer to include it, then Refresh valuation.</p>':'')+'</div>'+
     '<div id="peer-chips" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0"></div>'+
@@ -432,7 +438,7 @@ async function refreshValuation(){
 function football(f){const it=f.items.filter(i=>i.low!=null&&i.high!=null&&isFinite(i.low)&&isFinite(i.high));if(!it.length)return '<p class="note">Not enough data for a football field.</p>';
  let lo=Math.min(...it.map(i=>i.low),f.price||Infinity),hi=Math.max(...it.map(i=>i.high),f.price||0);const cap=(f.price||hi)*3;hi=Math.min(hi,cap);lo=Math.max(0,Math.min(lo,0));const W=640,L=190,R=20,H=it.length*30+34,sx=v=>L+(Math.min(v,hi)-lo)/(hi-lo)*(W-L-R);
  let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Valuation football field" style="max-width:720px">';
- it.forEach((i,k)=>{const y=14+k*30;s+='<text x="'+(L-8)+'" y="'+(y+14)+'" font-size="11" font-family="Inter,system-ui,sans-serif" text-anchor="end" fill="#07140f">'+esc(i.label.replace(' (peer IQR)','').replace(' (closes)',''))+'</text><rect x="'+sx(i.low)+'" y="'+y+'" width="'+Math.max(2,sx(i.high)-sx(i.low))+'" height="18" rx="1" fill="'+(i.kind==='dcf'?'#123524':i.kind==='market'?'#95a89d':'#b08d57')+'"/><text x="'+(sx(i.low))+'" y="'+(y+30-2)+'" font-size="9" fill="#566057">$'+i.low.toFixed(0)+'</text><text x="'+sx(i.high)+'" y="'+(y+28)+'" font-size="9" text-anchor="end" fill="#566057">$'+i.high.toFixed(0)+(i.high>hi?'+':'')+'</text>';if(i.mid!=null&&i.mid>=i.low&&i.mid<=i.high)s+='<line x1="'+sx(i.mid)+'" x2="'+sx(i.mid)+'" y1="'+y+'" y2="'+(y+18)+'" stroke="#f7f5ee" stroke-width="2"/>'});
+ it.forEach((i,k)=>{const y=14+k*30;s+='<text x="'+(L-8)+'" y="'+(y+14)+'" font-size="11" font-family="Inter,system-ui,sans-serif" text-anchor="end" fill="#07140f">'+esc(i.label.replace(' (peer IQR)','').replace(' (peer low-high)','').replace(' (closes)',''))+'</text><rect x="'+sx(i.low)+'" y="'+y+'" width="'+Math.max(2,sx(i.high)-sx(i.low))+'" height="18" rx="1" fill="'+(i.kind==='dcf'?'#123524':i.kind==='market'?'#95a89d':'#b08d57')+'"/><text x="'+(sx(i.low))+'" y="'+(y+30-2)+'" font-size="9" fill="#566057">$'+i.low.toFixed(0)+'</text><text x="'+sx(i.high)+'" y="'+(y+28)+'" font-size="9" text-anchor="end" fill="#566057">$'+i.high.toFixed(0)+(i.high>hi?'+':'')+'</text>';if(i.mid!=null&&i.mid>=i.low&&i.mid<=i.high)s+='<line x1="'+sx(i.mid)+'" x2="'+sx(i.mid)+'" y1="'+y+'" y2="'+(y+18)+'" stroke="#f7f5ee" stroke-width="2"/>'});
  if(f.price)s+='<line x1="'+sx(f.price)+'" x2="'+sx(f.price)+'" y1="6" y2="'+(H-10)+'" stroke="#9b2226" stroke-dasharray="4 3"/><text x="'+sx(f.price)+'" y="'+(H-1)+'" font-size="10" text-anchor="middle" fill="#9b2226">price $'+f.price.toFixed(2)+'</text>';
  return s+'</svg><p class="note">Bars: low–high (white tick = base/median). DCF bars use PLACEHOLDER assumptions; multiples ranges use the peer set shown in the memo.</p>'}
 function shareUrl(){const p=new URLSearchParams({ticker:S.ticker,depth:S.depth});if(S.peers)p.set('peers',S.peers);if($('sector').value!=='auto')p.set('sector',$('sector').value);const tmpl=AT.settings.get().template;if(tmpl==='boutique'||tmpl==='default')p.set('template',tmpl);const m=S.memo;

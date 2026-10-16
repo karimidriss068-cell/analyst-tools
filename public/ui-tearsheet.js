@@ -1,33 +1,12 @@
-(function () {
-  const sec = document.getElementById('tearsheet');
-  if (!sec) return;
-  sec.innerHTML = `<h2>3. One-Pager / Tear Sheet (PDF) <span class="badge live">LIVE</span></h2>
-<div class="note">Ticker in, one-page PDF out: business description (10-K Item 1 excerpt), 3-4 fiscal years of financials, valuation multiples, 12-month price chart, recent SEC filings and Google News headlines. Every figure is from SEC XBRL or a public price feed; unavailable values are shown as n/a.</div>
-<div class="row"><div><label>Ticker</label><input id="t-t" value="AAPL"></div></div>
-<button id="t-pdf">Preview PDF below</button><a class="btn sec" id="t-open" href="/api/tearsheet?ticker=AAPL" target="_blank">Open PDF in new tab</a><button class="sec" id="t-json">Show data (JSON summary)</button>
-<div id="t-out"></div>
-<h3>API</h3><pre>GET /api/tearsheet?ticker=AAPL               -> application/pdf (one page)
+(function(){const l=document.getElementById("tearsheet");if(!l)return;l.innerHTML=`<h2>3. One-page tear sheet (PDF) <span class="badge live">LIVE</span></h2>
+<p class="field-help">A one-page company snapshot as a PDF: what the business does, 3\u20134 years of key financials, valuation multiples, a 12-month price chart, recent SEC filings and news headlines. Missing values show as n/a \u2014 never guessed.</p>
+<div class="row"><div><label for="t-t">Ticker</label><input id="t-t" value="AAPL" maxlength="10" autocomplete="off" style="text-transform:uppercase"></div></div>
+<div class="go-row"><button id="t-pdf">Preview PDF</button><a class="btn sec" id="t-open" href="/api/tearsheet?ticker=AAPL" target="_blank" rel="noopener">Open PDF in new tab</a><button class="lite" id="t-json">Show the numbers as a table</button></div>
+<div id="t-out" aria-live="polite"></div>
+<details class="dev"><summary>For developers: API</summary><h3>API</h3><pre>GET /api/tearsheet?ticker=AAPL               -> application/pdf (one page)
 GET /api/tearsheet?ticker=AAPL&amp;format=json    -> data + pdf_download_url (used by the Custom GPT Action)</pre>
-<div class="links"><a href="/openapi/tearsheet.json">OpenAPI spec</a><a href="/gpt/tearsheet-instructions.md">Custom GPT instructions</a></div>`;
-  const T = () => encodeURIComponent(document.getElementById('t-t').value.trim());
-  const out = document.getElementById('t-out');
-  document.getElementById('t-t').addEventListener('input', () => { document.getElementById('t-open').href = '/api/tearsheet?ticker=' + T(); });
-  document.getElementById('t-pdf').onclick = () => {
-    out.innerHTML = '<p class="note">Building PDF (5-15s)...</p><iframe id="t-frame" style="width:100%;height:820px;border:1px solid var(--line);border-radius:2px" title="Tear sheet PDF preview"></iframe>';
-    document.getElementById('t-frame').src = '/api/tearsheet?ticker=' + T();
-  };
-  document.getElementById('t-json').onclick = async () => {
-    out.innerHTML = '<p class="note">Fetching...</p>';
-    try {
-      const j = await getJson('/api/tearsheet?format=json&ticker=' + T());
-      const y = j.key_financials_annual.years.slice().reverse();
-      const row = (n, k, d) => `<tr><td>${n}</td>${y.map(r => `<td>${r[k] == null ? 'n/a' : (d ? Number(r[k]).toFixed(d) : Number(r[k]).toLocaleString())}</td>`).join('')}</tr>`;
-      const v = j.valuation;
-      out.innerHTML = `<p><b>${esc(j.company.name)}</b> (${esc(j.company.ticker)}) &mdash; ${esc(j.company.industry || '')}. <a href="${esc(j.pdf_download_url)}" target="_blank">Open PDF</a></p>
-<p class="note">${esc(j.business_description.text)}<br><i>${esc(j.business_description.source)}</i></p>
-<div class="tw"><table><tr><th>USD m</th>${y.map(r => `<th>${esc(r.fiscal_year_end)}</th>`).join('')}</tr>${row('Revenue', 'revenue_usd_m')}${row('EBITDA', 'ebitda_usd_m')}${row('Net income', 'net_income_usd_m')}${row('Diluted EPS', 'diluted_eps', 2)}${row('Net margin %', 'net_margin_pct', 1)}</table></div>
-<p class="note">Price ${v.price == null ? 'n/a' : '$' + v.price} (${esc(v.price_as_of || '')}); mkt cap $M ${v.market_cap_usd_m == null ? 'n/a' : v.market_cap_usd_m.toLocaleString()}; EV/EBITDA ${v.ev_to_ebitda_ltm == null ? 'n/a' : v.ev_to_ebitda_ltm + 'x'}; P/E ${v.pe_ltm == null ? 'n/a' : v.pe_ltm + 'x'}; EV/Rev ${v.ev_to_revenue_ltm == null ? 'n/a' : v.ev_to_revenue_ltm + 'x'}.</p>
-<p class="note">${Object.values(v.not_available || {}).map(esc).join(' | ')}</p><p class="note">${esc(j.disclaimer)}</p>`;
-    } catch (e) { out.innerHTML = '<p class="err">' + esc(e.message) + '</p>'; }
-  };
-})();
+<div class="links"><a href="/openapi/tearsheet.json">OpenAPI spec</a><a href="/gpt/tearsheet-instructions.md">Custom GPT instructions</a></div></details>`;const s=()=>encodeURIComponent(document.getElementById("t-t").value.trim()),n=document.getElementById("t-out");document.getElementById("t-t").addEventListener("input",()=>{document.getElementById("t-open").href="/api/tearsheet?ticker="+s()}),document.getElementById("t-pdf").onclick=()=>{if(!s()){n.innerHTML='<p class="err">Enter a ticker first.</p>';return}n.innerHTML='<p class="note">Building the PDF\u2026 (usually 5\u201315 seconds). On a phone, use \u201COpen PDF in new tab\u201D.</p><iframe id="t-frame" style="width:100%;height:min(820px,80vh);border:1px solid var(--line);border-radius:2px" title="Tear sheet PDF preview"></iframe>',document.getElementById("t-frame").src="/api/tearsheet?ticker="+s()},document.getElementById("t-json").onclick=async()=>{n.innerHTML='<p class="note">Fetching\u2026</p>';try{const t=await getJson("/api/tearsheet?format=json&ticker="+s()),c=t.key_financials_annual.years.slice().reverse(),a=(i,r,p)=>`<tr><td>${i}</td>${c.map(o=>`<td>${o[r]==null?"n/a":p?Number(o[r]).toFixed(p):Number(o[r]).toLocaleString()}</td>`).join("")}</tr>`,e=t.valuation;n.innerHTML=`<p><b>${esc(t.company.name)}</b> (${esc(t.company.ticker)}) &mdash; ${esc(t.company.industry||"")}. <a href="${esc(t.pdf_download_url)}" target="_blank">Open PDF</a></p>
+<p class="note">${esc(t.business_description.text)}<br><i>${esc(t.business_description.source)}</i></p>
+<div class="tw"><table><tr><th>USD m</th>${c.map(i=>`<th>${esc(i.fiscal_year_end)}</th>`).join("")}</tr>${a("Revenue","revenue_usd_m")}${a("EBITDA","ebitda_usd_m")}${a("Net income","net_income_usd_m")}${a("Diluted EPS","diluted_eps",2)}${a("Net margin %","net_margin_pct",1)}</table></div>
+<p class="note">Price ${e.price==null?"n/a":"$"+e.price} (${esc(e.price_as_of||"")}); mkt cap $M ${e.market_cap_usd_m==null?"n/a":e.market_cap_usd_m.toLocaleString()}; EV/EBITDA ${e.ev_to_ebitda_ltm==null?"n/a":e.ev_to_ebitda_ltm+"x"}; P/E ${e.pe_ltm==null?"n/a":e.pe_ltm+"x"}; EV/Rev ${e.ev_to_revenue_ltm==null?"n/a":e.ev_to_revenue_ltm+"x"}.</p>
+<p class="note">${Object.values(e.not_available||{}).map(esc).join(" | ")}</p><p class="note">${esc(t.disclaimer)}</p>`}catch(t){n.innerHTML='<p class="err">'+esc(t.message)+"</p>"}}})();

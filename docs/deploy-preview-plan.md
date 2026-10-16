@@ -106,3 +106,31 @@ Live copies of these 22 files are saved in `docs/deploy/live-snapshot/` so they 
 - The other builder can deploy at any time; a promotion without step 1 and the final sha comparison can overwrite their work (or ours).
 - Server-side files cannot be diffed against live; the first signal of a mismatch will be the preview behaving differently from the local run.
 - Vercel Hobby limits: 12 functions (the branch adds none: still 8), 60 s max duration; the deep memo with live peer mix can approach it.
+
+## Merge decisions (made 2026-10-16, per your instructions)
+
+Rule applied: **keep the live version** for every file the branch does not need to change; for the 6 files both sides changed, **keep the live site's changes and add ours**. Live copies are in `docs/deploy/live-snapshot/`.
+
+### The 16 live-kept files (copied byte-for-byte from the live site into `public/`)
+`app-5.css, claude.html, compare.html, docs.html, fx.js, index.html, openapi/memo.json, portfolio.html, privacy.html, skill/.../03-memo-template.md, skill/.../06-connector-tools.md, skill/manifest.json, tools.html, ui-portfolio.js, ui-tearsheet.js, watchlist.html`.
+These are stored in their live (minified) form.
+
+### Live-only assets that neither `main` nor the branch had (found by scanning the live pages; now added to `public/`)
+`og.png, og-memo.png, og-claude.png, og-portfolio.png, og-tools.png, favicon-16.png, favicon-32.png, apple-touch-icon.png, site.webmanifest`. Without them a deployment would have removed them from the live site. Other live-only files that no page references cannot be discovered from outside.
+
+### The 6 hand-merged files
+| File | Live change kept | Our change added | Decision notes |
+|---|---|---|---|
+| `public/app.js` | nav order (Memo, Compare, Watchlist, Portfolio, Tools, How it works, Settings); `aria-controls`/`id=navlinks`; skip-to-content link; `fmt.n1` | `DEFAULT_SETTINGS` (director template, NM limits), `AT.nmParam()`, NM limits sent to every stage, `html` render format, template choice | Done at source level (the live copy is minified with renamed variables, so a text merge was unsafe). |
+| `public/fx.css` | `.fx-cap` mobile placement and `.fx-cap-p` price caption (used by the live `fx.js`) | `#drivers`, `#otable`, mobile grid rules | Appended after the `.fx-price` rule. |
+| `public/accuracy.html` | full SEO head (description, canonical, Open Graph, Twitter, icons, manifest) | new "Current check: eight figures against the filing's own statements" section | Head block copied from live; body edits are ours only (live made none). |
+| `public/how-it-works.html` | SEO head; new "In plain words" section and TOC entry; plain-language labels on the seven checks; "N sourced figures, M also cross-checked" wording | tags, not-found codes, peers, latest quarter, optional AI, known limits, 13 sections | Verification paragraph: live wording plus "DERIVED" (our server counts it). |
+| `public/settings.html` | SEO head; "Memo defaults" card moved to the top; plain-language labels; `for=` / aria labels; savebar; status role; reworded Default layout description | director template option, NM-limit inputs, director description | **Not taken:** live's Boutique description says products, strategy and acquisitions are "filled from the 10-K"; that is server code the branch does not have, so the branch keeps its own accurate boutique text. |
+| `public/memo.html` | SEO head; ticker/depth first, peers and sector in an "Optional" details; aria labels and `inputmode` on assumption inputs; `tmpl-pre` document-style line; reveal-scroll; friendly error text; "Sourced figures / cross-checked" wording; "Industry metrics" and no-add-on text; plain-language peer suggestions; `peer low-high` football label | verification log, coverage report, AI status, memo preview, source links, peer toggle table, projection inputs, decision / latest-quarter boxes, NM limits | **Not taken:** live's removal of the peer include/exclude table, the 3-year projection inputs and the decision / latest-quarter boxes: those are features of `main` that the live page lacks because it was built from an older base; deleting them would lose F3, F6 and F7. |
+
+### Server-side differences that could NOT be merged (important)
+The live pages show the other builder also changed **server code**, which is not in git and not readable from outside:
+- Live `settings.html` says boutique memos now fill products, strategy and acquisitions from the 10-K and 8-K.
+- Live `memo.html` reads `counts.label` and `verification.label` from the API (the branch falls back gracefully when absent).
+- Live `fx.js`/`fx.css` and `openapi/memo.json` changed.
+A preview built from this branch will have **our** `api/` and `lib/`, so those server-side live changes will not be in the preview, and a later promotion would remove them. To merge them someone needs to export the live server files (Vercel dashboard: Source tab of the current production deployment, or `vercel pull`/`vercel inspect --files` from the account that owns the project).
