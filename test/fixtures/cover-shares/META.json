@@ -1,0 +1,14 @@
+{
+ "ticker": "META",
+ "cik": "0001326801",
+ "form": "10-Q",
+ "accession": "0001628280-26-050705",
+ "filed": "2026-07-30",
+ "weighted": {
+  "val": 2565000000,
+  "end": "2026-06-30",
+  "tag": "WeightedAverageNumberOfDilutedSharesOutstanding"
+ },
+ "cover_facts": 2,
+ "contexts": 2
+}

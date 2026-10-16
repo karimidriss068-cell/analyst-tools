@@ -1,0 +1,14 @@
+{
+ "ticker": "GOOGL",
+ "cik": "0001652044",
+ "form": "10-Q",
+ "accession": "0001652044-26-000071",
+ "filed": "2026-07-23",
+ "weighted": {
+  "val": 12274000000,
+  "end": "2026-06-30",
+  "tag": "WeightedAverageNumberOfDilutedSharesOutstanding"
+ },
+ "cover_facts": 3,
+ "contexts": 3
+}

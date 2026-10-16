@@ -460,6 +460,36 @@ function defineTraceability() {
   row('Keep', 'Honest "not found"', ({ m, model }) => { const cov = m.data.fin.coverage; const nf = model.blocks.filter(b => b.nf); const coded = nf.every(b => /^NOT FOUND \[[A-Z_]+\]/.test(txt(b.r))); return { ok: !!(cov && (cov.silent_gaps || []).length === 0) && coded, d: `coverage silent gaps ${(cov.silent_gaps || []).length}; ${nf.length} not-found lines, all coded` }; });
 }
 
+// Features ported from the live site's server code (successor merging, cover-page shares), shown on real tickers (live SEC data).
+async function portedFeatures() {
+  const G = 'Ported live-site features (real tickers)';
+  if (OFFLINE) { for (const id of ['XOM successor merge', 'GOOGL cover shares', 'META cover shares', 'BRK-B stale count', 'JNJ unchanged']) nv(G, id, 'offline mode: reads live SEC data'); return; }
+  const sec = require('../lib/sec');
+  const edgar = require('../lib/providers/edgar');
+  const lastEnd = f => { let m = ''; for (const t of Object.values((f.facts || {})['us-gaap'] || {})) for (const u of Object.values(t.units || {})) for (const o of u) if (o.end > m) m = o.end; return m; };
+  try {
+    const ent = await edgar.resolveEntity('XOM');
+    const merged = await edgar.getFacts(ent);
+    const mergedEnd = lastEnd(merged);
+    // the provider path registers the pair; compare the merged record with the raw predecessor record
+    const raw = await (await fetch('https://data.sec.gov/api/xbrl/companyfacts/CIK0000034088.json', { headers: { 'User-Agent': sec.UA } })).json();
+    (merged.mergedSuccessor && mergedEnd > lastEnd(raw) ? pass : fail)(G, 'XOM successor merge', `predecessor-only facts end ${lastEnd(raw)}; merged with successor ${merged.mergedSuccessor}: ${mergedEnd}`);
+  } catch (e) { fail(G, 'XOM successor merge', e.message); }
+  for (const [t, min, max, id] of [['GOOGL', 11e9, 13.5e9, 'GOOGL cover shares'], ['META', 2.3e9, 2.8e9, 'META cover shares'], ['JNJ', 2.3e9, 2.5e9, 'JNJ unchanged']]) {
+    try {
+      const ent = await edgar.resolveEntity(t), sub = await edgar.getFilingIndex(ent);
+      const f = await edgar.getFinancialSnapshot(ent, sub, 2, {});
+      const ok = f.shares && f.shares.v >= min && f.shares.v <= max;
+      (ok ? pass : fail)(G, id, f.shares ? `${Math.round(f.shares.v).toLocaleString('en-US')} shares as of ${f.shares.asOf}; ${f.shares.classes} class(es)${f.shares.check ? `; within ${Math.abs(f.shares.check.diff_pct).toFixed(1)}% of weighted-average diluted` : ''}${f.shares.fromFiling ? '; read from the filing cover page' : '; from companyfacts'}` : 'no share count: ' + f.why.shares);
+    } catch (e) { fail(G, id, e.message); }
+  }
+  try {
+    const ent = await edgar.resolveEntity('BRK-B'), sub = await edgar.getFilingIndex(ent);
+    const f = await edgar.getFinancialSnapshot(ent, sub, 2, {});
+    (f.shares == null && /stale/.test(f.why.shares || '') ? pass : fail)(G, 'BRK-B stale count', f.shares == null ? '2011 companyfacts count rejected as stale; no number shown, reason: ' + f.why.shares.slice(0, 140) : 'a share count was returned: ' + f.shares.v);
+  } catch (e) { fail(G, 'BRK-B stale count', e.message); }
+}
+
 async function previewChecks(base) {
   const G = 'Preview deployment';
   try {
@@ -564,6 +594,8 @@ function report(meta) {
     if (BASE) { base = BASE.replace(/\/$/, ''); }
     else if (wantLive) { try { srv = await startServer(3944); base = 'http://localhost:3944'; } catch (e) { nv('Error cases', 'server', 'could not start the local server: ' + e.message); } }
     log('error cases'); await errorCases(base);
+    // after the error cases: those simulate a dead network and need cold module caches
+    log('ported features'); await portedFeatures();
     log('canaries'); canaries();
     // browser first (traceability needs two of its results)
     browserSuites();
