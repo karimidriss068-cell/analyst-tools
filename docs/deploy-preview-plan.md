@@ -175,3 +175,9 @@ Nothing here has promoted a preview, so production is untouched. If a later prom
 - `npm run audit` (local): 255 PASS, 0 FAIL, 3 NOT VERIFIED. `npm run audit -- --base <preview>`: 251 PASS, 0 FAIL, 3 NOT VERIFIED. The 3 NOT VERIFIED are the same as before (Excel formula recalculation, Word/Acrobat rendering, 10-K snapshot freshness; the preview run lists the 8-figure check instead of snapshot freshness because it reads local snapshots).
 - The audit has a new group, "Director review fixes (live JNJ deep memo)": 8 checks on a live deep memo; all PASS on both runs.
 - Rollback is unchanged: see "Rollback note" above.
+
+## Promotion attempt 2026-10-16 (rolled back)
+- Promoted preview `3b3krciat` with `vercel promote`. It created production deployment `dpl_G5WoX6is3suksgRrqmiCwAAGQgsd`; `analyst-tools.vercel.app` served 0.4.0 after about 75 s (the alias lagged at first).
+- `npm run audit -- --base https://analyst-tools.vercel.app`: 250 PASS, 1 FAIL, 3 NOT VERIFIED. The one FAIL was "Preview deployment / production untouched" (production reports 0.4.0). That check expects production to still be 0.3.0, so it cannot pass after a promotion; every other check passed, JNJ and XOM memos loaded (171 and 134 numbers, no failed modules).
+- Standing instruction was to roll back on any FAIL, so `vercel rollback https://analyst-tools-f5sml22gq-...` was run: production is `dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn`, version 0.3.0 again. `vercel rollback` worked as step 2 of the note says.
+- Production now has two newer entries in its history (`dpl_G5WoX6is...` and the preview it was built from). Older previews (gid8ertbe, lslzfxhz2, nh41wq6bo) were NOT deleted, because the rollback ended the run.
