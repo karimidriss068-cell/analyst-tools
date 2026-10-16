@@ -1,8 +1,8 @@
 # Release audit
 
-Generated 2026-10-16 14:50:13 UTC by `npm run audit` (2.3 min). Branch `director-release`, commit b933580.
+Generated 2026-10-16 20:04:53 UTC by `npm run audit` (2.3 min). Branch `director-release`, commit 4cc59a9.
 
-**Result: PASS** - 255 PASS, 0 FAIL, 3 NOT VERIFIED (258 checks).
+**Result: PASS** - 256 PASS, 0 FAIL, 3 NOT VERIFIED (259 checks).
 
 Three outcomes only. **NOT VERIFIED** means the audit could not establish the result; each carries the reason and is never counted as PASS.
 
@@ -15,7 +15,7 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | Security | 12 | 0 | 0 |
 | Error cases | 13 | 0 | 0 |
 | Ported live-site features (real tickers) | 9 | 0 | 0 |
-| Canaries (the gates must catch deliberate breakage) | 9 | 0 | 0 |
+| Canaries (the gates must catch deliberate breakage) | 10 | 0 | 0 |
 | Browser (memo.html) | 58 | 0 | 0 |
 | Director traceability (F1-F7, live) | 34 | 0 | 0 |
 | Director review fixes (live JNJ deep memo) | 8 | 0 | 0 |
@@ -164,10 +164,10 @@ None.
 
 | Check | Evidence |
 |---|---|
-| tracked file names | 519 tracked files: no .env, key, archive or certificate files |
+| tracked file names | 521 tracked files: no .env, key, archive or certificate files |
 | tracked file contents | no key, token or private-key patterns |
 | no AlphaSense material | no tracked source or test file mentions it |
-| git history | 35 commits, all added lines scanned: no secret patterns |
+| git history | 38 commits, all added lines scanned: no secret patterns |
 | .gitignore | covers .env, node_modules, *.tgz |
 | API key name absent from browser code | 16 files in public/ do not reference it |
 | npm audit | info 0, low 0, moderate 2, high 0, critical 0; 167 dependencies |
@@ -221,6 +221,7 @@ None.
 | canary 5: AI sentence with an invented number | caught: number "17.3%" does not match any computed value |
 | canary 6: a section heading removed | caught: sections now 1,2,3,4,5,6,8,9,10,11,12,13 |
 | canary 7: implausible release scale | caught: rows shown 0 |
+| canary 9: production check fails when production is the wrong deployment | caught: right id -> PASS; wrong id -> FAIL (production is deployment dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn, expected dp); wrong version -> FAIL; id unreadable -> NOT VERIFIED |
 | canary 8: the audit command itself exits non-zero when broken | caught: --break untagged -> exit 1, --break value -> exit 1, --break source -> exit 1 |
 
 ### Browser (memo.html)
@@ -310,7 +311,7 @@ None.
 | F4 R&D not too low | $14,665M = 15.6% of revenue |
 | F5 No over/undervalued label on placeholders | call=null; placeholders=true |
 | F5 Which assumptions lead to which outcome | 5x5 grid at WACC 9.0% |
-| F5 Plain-words reverse DCF | At $256.18 the price implies 13.4% a year for 5 years (then fading to 2.5% by year 10) at a 9.0% discount rate (PLACEHOL |
+| F5 Plain-words reverse DCF | At $255.60 the price implies 13.4% a year for 5 years (then fading to 2.5% by year 10) at a 9.0% discount rate (PLACEHOL |
 | F5 Editable assumptions kept | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |
 | F6 Extreme valuations handled | P/E: n=9, 0 negative, 2 extreme excluded; limits {"ev_to_ebitda":60,"pe_ratio":80,"ev_to_revenue":30}; median+IQR |
 | F6 Outliers listed and toggleable | excluded LLY: included 3 -> 2 |

@@ -7,6 +7,8 @@
 //   --only gates     run only the frozen-memo tag gate and number-register checks (fast; used by the self-test canary)
 //   --break untagged|value|source   mutate the frozen memos before the gates, to prove the audit fails (used by the self-test)
 //   --no-write       do not write the report / traceability file
+//   --expect-prod ID which production deployment must be live (default dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn, version 0.3.0). After a promotion pass the
+//                    promoted deployment's id: it must be live at this checkout's version. Any other id or version FAILS.
 //   --base URL       audit a deployed copy (e.g. a Vercel preview): browser suites, error cases and the F1-F7 re-check run against URL;
 //                    unit tests and frozen-memo gates still run on the local checkout. Report goes to docs/audits/release-audit-preview.md
 const { spawn, spawnSync } = require('child_process');
@@ -17,6 +19,8 @@ const args = process.argv.slice(2);
 const flag = n => args.includes('--' + n);
 const opt = n => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1] : null; };
 const BASE = opt('base');
+const OLD_PROD = { id: 'dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn', version: '0.3.0' };
+const EXPECT_PROD = opt('expect-prod') || OLD_PROD.id;
 if (BASE) process.env.BASE_URL = BASE;
 const OFFLINE = flag('offline'), SKIP_BROWSER = flag('skip-browser') || OFFLINE, ONLY = opt('only'), BREAK = opt('break'), NOWRITE = flag('no-write');
 
@@ -397,6 +401,12 @@ function canaries() {
     // with no XBRL facts the year-ago check cannot run, so assert the unit guard instead: 125.2B sales vs 177.4B last quarter is dropped or rescaled, never shown at the wrong scale
     caught('canary 7: implausible release scale', shown === 0 || (p.vs_prior_year[0].current >= 0.4 * 177.4e9 && p.vs_prior_year[0].current <= 2.5 * 177.4e9), `rows shown ${shown}`); }
   // 8 the audit itself exits non-zero on a broken memo (self-test)
+  // 9 production check: right deployment passes; wrong deployment, wrong version and a missing id are not green
+  {
+    const exp = { expectId: 'dpl_AAAA', expectVersion: '0.4.0' };
+    const okc = evalProduction({ ...exp, gotId: 'dpl_AAAA', gotVersion: '0.4.0' }), wrongId = evalProduction({ ...exp, gotId: 'dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn', gotVersion: '0.4.0' }), wrongVer = evalProduction({ ...exp, gotId: 'dpl_AAAA', gotVersion: '0.3.0' }), noId = evalProduction({ ...exp, gotId: null, gotVersion: '0.4.0' });
+    caught('canary 9: production check fails when production is the wrong deployment', okc.ok === true && wrongId.ok === false && wrongVer.ok === false && noId.ok === null, `right id -> PASS; wrong id -> FAIL (${wrongId.detail.slice(0, 70)}); wrong version -> FAIL; id unreadable -> NOT VERIFIED`);
+  }
   const self = [];
   for (const how of ['untagged', 'value', 'source']) {
     const r = spawnSync(process.execPath, [__filename, '--only', 'gates', '--break', how, '--no-write'], { cwd: root, encoding: 'utf8', timeout: 300000 });
@@ -519,6 +529,15 @@ async function portedFeatures(base) {
   } catch (e) { fail(G, 'BRK-B stale count', e.message); }
 }
 
+// Pure comparison used by the production check and by canary 9. gotId may be null when the CLI is unavailable: the version is then still
+// compared (a mismatch is a FAIL), but a match cannot be called PASS because the deployment id was not confirmed (NOT VERIFIED).
+function evalProduction({ expectId, expectVersion, gotId, gotVersion }) {
+  if (gotVersion !== expectVersion) return { ok: false, detail: `production reports version ${gotVersion}, expected ${expectVersion}` + (gotId ? ` (deployment ${gotId}, expected ${expectId})` : '') };
+  if (gotId == null) return { ok: null, detail: `version ${gotVersion} matches; deployment id not confirmed (expected ${expectId})` };
+  if (gotId !== expectId) return { ok: false, detail: `production is deployment ${gotId}, expected ${expectId} (version ${gotVersion})` };
+  return { ok: true, detail: `production is ${gotId} at version ${gotVersion}, as expected` };
+}
+
 async function previewChecks(base) {
   const G = 'Preview deployment';
   try {
@@ -527,11 +546,18 @@ async function previewChecks(base) {
     (v.status === 200 && ver === JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version ? pass : fail)(G, '/api/memo?info=version', `HTTP ${v.status}, version ${ver}, formats ${v.json && v.json.formats ? v.json.formats.join(',') : 'n/a'}`);
     (v.json && v.json.formats && v.json.formats.includes('html') ? pass : fail)(G, 'html format available', 'formats list includes html');
   } catch (e) { fail(G, '/api/memo?info=version', e.message); }
+  // State-aware production check: the expected production deployment is an input, so the same check is valid before and after a promotion.
+  // Before: OLD_PROD (dpl_3neVPEH5..., 0.3.0). After: the promoted id, at this checkout's version. Any other id or version is a FAIL.
+  const wantVersion = EXPECT_PROD === OLD_PROD.id ? OLD_PROD.version : BASE_VERSION;
+  let prodVersion = null, prodId = null, idWhy = null;
+  try { const prod = await get('https://analyst-tools.vercel.app/api/memo?info=version'); prodVersion = prod.json && prod.json.version; } catch (e) { nv(G, 'production deployment', 'could not read production: ' + e.message); return; }
   try {
-    const prod = await get('https://analyst-tools.vercel.app/api/memo?info=version');
-    const pv = prod.json && prod.json.version;
-    if (pv && pv !== BASE_VERSION) pass(G, 'production untouched', `production still reports version ${pv}, not ${BASE_VERSION}`); else fail(G, 'production untouched', `production reports ${pv}`);
-  } catch (e) { nv(G, 'production untouched', 'could not read production: ' + e.message); }
+    const out = spawnSync('vercel', ['inspect', 'analyst-tools.vercel.app'], { cwd: root, encoding: 'utf8', timeout: 60000 });
+    const m = /\bid\s+(dpl_\w+)/.exec((out.stdout || '') + (out.stderr || ''));
+    if (m) prodId = m[1]; else idWhy = 'the Vercel CLI gave no deployment id (not installed or not logged in)';
+  } catch (e) { idWhy = e.message; }
+  const r = evalProduction({ expectId: EXPECT_PROD, expectVersion: wantVersion, gotId: prodId, gotVersion: prodVersion });
+  if (r.ok === null) nv(G, 'production deployment', r.detail + '; ' + idWhy); else (r.ok ? pass : fail)(G, 'production deployment', r.detail);
 }
 
 async function traceability(memo, browserRes) {
