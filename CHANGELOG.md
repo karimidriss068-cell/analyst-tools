@@ -20,6 +20,15 @@ Built in response to a Wall Street director's review of the JNJ memo. Seven revi
 - **Refresh pipeline**: `npm run refresh` (snapshots, conditional fetches), tag registry, coverage report (`npm run coverage`), independent accuracy check (`npm run verify`).
 - **`npm run audit`**: tests, browser tests (desktop and 390 px), tag gate and register checks, export validation, security scan, error cases, canaries, F1-F7 re-check. Writes `docs/audits/release-audit.md`.
 
+### Director review of the live JNJ deep memo (seven fixes, `test/director-fixes.js`)
+- **Opening story**: the latest-quarter GAAP EPS (else net income) move of 10% or more leads "getting worse", with its cause taken from the company's own reconciliation (JNJ: GAAP EPS $0.09 vs $2.12, largest reconciling item "Litigation related", $5.5B). Used only when the release row agrees with the 10-Q XBRL and the reconciliation adds up. Plausibility flags (net income +91%) moved to a separate "Check the data" list.
+- **Peers**: (a) business-mix screen for a large issuer (market cap >= $50B or revenue >= $30B): animal health, peers below 5% of the target's market cap or revenue, and debt-dominated peers (EV >= 3x market cap) are shown in the table but excluded, with the reason; (b) MedTech peers (up to 3, from SIC 3841 / 3842 / 3845, nearest in size to the segment) when the 10-K segments include MedTech; 3M is named as not a device business; (c) PFE was missing because the EDGAR SIC 2834 list stopped at 1,200 names (the SIC has about 1,900): paging raised; (d) ADS issuers: BeOne's market cap was $546B because the price is per ADS and the share count is of ordinary shares; the ratio is now read from the 10-K cover ("each representing 13 Ordinary Shares") and market cap is $41.9B; a market cap above 300x revenue is not used; (e) regression found while testing: the Berkshire 1,500:1 Class A/B conversion was being tried on every two-class issuer and gave Medline a share count 1,500x too large; it is now restricted to Berkshire's CIK.
+- **NM**: a multiple above the editable limit prints NM in the peer tables (Word, PDF, HTML, web editor) and in the Excel Comps sheet; excluded peers show "excl." there so MIN / MEDIAN / MAX skip them.
+- **Dividend per share**: the reported per-share tag (JNJ $5.14) is shown; the derived figure ($5.10) only for years where the issuer has no such tag.
+- **Regulatory approvals**: header fragments and per-market tick marks dropped; product + indication rows only, with the filing link for the full table.
+- **Smaller**: FY balance-sheet table tagged [F]; share counts printed without "$"; acquisitions cash was $17.5B (a rounded note figure) in one place and $17,541M in another: the finest-precision fact now wins everywhere.
+- **Verification headline**: "N figures are sourced to a filing; X% of them also independently cross-checked", with price / rate / beta figures and estimates counted apart instead of folded into N.
+
 ### Fixed
 - Operating profit, dividends, ROIC and R&D for JNJ (the director's four complaints): see `docs/before-after-jnj.md`.
 - R&D intensity read from a sub-line (0.1%) instead of total R&D.

@@ -55,3 +55,11 @@ Off by default. The real Anthropic request path has **never been run** (tests us
 ### Other
 - The Word/PDF/Excel layouts for very long memos (deep depth) are validated structurally; they have not been reviewed page by page by a person.
 - `test/comps.js` needs network access and is not part of `npm test`.
+
+## 4. Peer selection limits (added with the director-review fixes)
+- **Foreign issuers that file 20-F** (Novartis, AstraZeneca, GSK, Novo Nordisk) are not in the XBRL frames used to size and list peers, so they never appear as peers. This is a coverage limit of the free data, not a judgement about comparability.
+- **ADS check is gated.** The 10-K cover is read for an American Depositary Share ratio only when price x ordinary shares exceeds 25x revenue (reading every peer's cover would be slow). An ADS issuer with a small ratio can pass under that gate with a market cap that is too high by that ratio; a market cap above 300x revenue is always rejected.
+- **MedTech peers come from SIC codes 3841 / 3842 / 3845.** Those codes also hold companies that are not device makers; 3M is excluded by name, and the list of such names is short (`lib/memo/peerstats.js`). A new one would appear in the table until it is added. MedTech peers are only searched at standard and deep depth.
+- **Animal health** is recognised by name, a short ticker list (ZTS, ELAN, PAHC) or, at deep depth, a revenue mix that is more than half animal. An animal-health company with none of these signals would not be screened.
+- **The business-mix screen applies to large targets only** (market cap >= $50B or revenue >= $30B) and never to peers you supply yourself.
+

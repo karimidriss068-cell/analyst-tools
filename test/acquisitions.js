@@ -37,6 +37,8 @@ const bn = v => Math.round(v / 1e8) / 10; // USD -> billions, one decimal
     assert.deepStrictEqual(y.ends.slice(0, 2), ['2025-12-28', '2024-12-29']);
     assert.equal(bn(y.payments.values[0]), 17.5);
     assert.equal(bn(y.payments.values[1]), 15.1);
+    // the cash-flow statement figure (in millions) wins over the rounded "$17.5 billion" of the acquisitions note, so every section agrees
+    assert.deepStrictEqual(y.payments.values.slice(0, 2), [17541e6, 15146e6]);
     assert.match(y.payments.tag, /PaymentsToAcquireBusinesses/);
   });
   await test('8-K Item 2.01 list: JNJ has two completions in the five-year window; each row carries its accession and date', () => {

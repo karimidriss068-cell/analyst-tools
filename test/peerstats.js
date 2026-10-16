@@ -42,7 +42,7 @@ test('similar large pharma scores high; loss-making micro-cap biotech scores low
   const mrk = r.find(x => x.ticker === 'MRK'), bio = r.find(x => x.ticker === 'BIOX');
   assert.ok(mrk.similarity > 0.7, mrk.similarity); assert.equal(mrk.included, true);
   assert.ok(bio.similarity < 0.35, bio.similarity); assert.equal(bio.included, false);
-  assert.ok(/business mix|growth|margin/i.test(bio.excluded_reason), bio.excluded_reason);
+  assert.ok(/business mix|growth|margin|too small to compare/i.test(bio.excluded_reason), bio.excluded_reason); // a large target now screens a 0.1%-of-size peer on size first
 });
 test('user toggle: exclude removes a peer, include overrides an automatic exclusion', () => {
   const peers = [row('MRK'), row('BIOX', { revenue_growth_yoy_pct: 140, operating_margin_pct: -400, revenue_ltm_usd_m: 30, market_cap_usd_m: 500 })];
@@ -91,7 +91,8 @@ test('"why this peer" lists the facts behind the score, target first', () => {
   assert.ok(/same SIC code/.test(text) && /revenue 0\.65x/.test(text) && /growth 8\.6% vs 6\.0%/.test(text) && /R&D 17\.3% of revenue vs 16\.0%/.test(text) && /revenue-mix overlap/.test(text), text);
 });
 test('an excluded peer says which component failed, including a non-overlapping revenue mix', () => {
-  const t = row('JNJ', { mix: jnjMix, operating_margin_pct: 27, revenue_growth_yoy_pct: 6, revenue_ltm_usd_m: 94000, market_cap_usd_m: 450000 });
+  // a mid-size target (below the 'large issuer' screen), so the similarity components are what excludes the peer
+  const t = row('JNJ', { mix: jnjMix, operating_margin_pct: 27, revenue_growth_yoy_pct: 6, revenue_ltm_usd_m: 9400, market_cap_usd_m: 45000 });
   const p = row('SOFT', { mix: msftMix, operating_margin_pct: -5, revenue_growth_yoy_pct: 40, revenue_ltm_usd_m: 200, market_cap_usd_m: 900, sic: '7372' });
   const r = P.applyPeerSelection([p], { target: t })[0];
   assert.equal(r.included, false); assert.match(r.excluded_reason, /mix overlaps only 0%|margin structure|growth differs/);

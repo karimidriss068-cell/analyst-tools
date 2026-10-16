@@ -571,6 +571,37 @@ function writeTraceability(rows, src) {
   fs.writeFileSync(p, txtOut);
 }
 
+// ---------------------------------------------------------------- J. director review fixes, checked on the live JNJ deep memo
+function reviewFixes(memo, live) {
+  const G = 'Director review fixes (live JNJ deep memo)';
+  if (!live) { for (const id of ['opening story', 'peers', 'NM in peer tables', 'dividend per share', 'approvals list', 'balance-sheet tag and share counts', 'acquisitions cash consistent', 'verification headline']) nv(G, id, 'no live memo in this run; the frozen fixture was produced before these fixes and is not evidence for them'); return; }
+  const model = buildModel(memo);
+  const flat = b => (b.r ? txt(b.r) : b.items ? b.items.map(txt).join(' ') : b.rows ? [(b.head || []).map(h => txt(h && h.t != null ? h.t : h)).join(' | '), ...b.rows.map(r => r.map(txt).join(' | '))].join('\n') : b.t || '');
+  const text = model.blocks.map(flat).join('\n');
+  const chk = (id, fn) => { try { const r = fn(); (r.ok ? pass : fail)(G, id, r.d); } catch (e) { fail(G, id, 'check threw: ' + e.message); } };
+  chk('opening story', () => { const w = memo.story.getting_worse, f = w[0]; const okQ = !!f && f.kind === 'quarter_gaap' && /GAAP/.test(f.text); const noFlags = !w.some(x => x.kind === 'data_review'); return { ok: okQ && noFlags && Array.isArray(memo.story.check_data), d: `getting worse #1: "${f ? f.text.slice(0, 160) : 'none'}"; plausibility flags in "check the data": ${(memo.story.check_data || []).length}, in "getting worse": ${w.filter(x => x.kind === 'data_review').length}` }; });
+  chk('peers', () => {
+    const v = memo.data.val, ps = v.peers || [], inc = ps.filter(p => p.included !== false), by = Object.fromEntries(ps.map(p => [p.ticker, p]));
+    const animal = inc.filter(p => /animal|veterin/i.test(p.name || '') || ['ZTS', 'ELAN', 'PAHC'].includes(p.ticker));
+    const tiny = inc.filter(p => p.mcap != null && memo.target && memo.target.mcap && p.mcap < 0.05 * memo.target.mcap);
+    const med = inc.filter(p => p.segment_peer);
+    const wild = inc.filter(p => p.mcap != null && p.mcap > 5 * (memo.target.mcap || Infinity));
+    const ok = !animal.length && !tiny.length && !wild.length && inc.length >= 4;
+    return { ok: ok && (by.PFE ? by.PFE.included !== false : false), d: `included ${inc.map(p => p.ticker).join(',')}; PFE ${by.PFE ? (by.PFE.included !== false ? 'included' : 'excluded: ' + by.PFE.excluded_reason) : 'MISSING'}; MedTech segment peers ${med.map(p => p.ticker).join(',') || 'none'}; animal-health/tiny/oversized among included: ${animal.length}/${tiny.length}/${wild.length}; excluded with reason: ${ps.filter(p => p.included === false).map(p => p.ticker).join(',') || 'none'}` };
+  });
+  chk('NM in peer tables', () => {
+    const v = memo.data.val, L = v.nm_limits || { ev_to_ebitda: 60, pe_ratio: 80, ev_to_revenue: 30 };
+    const over = (v.peers || []).flatMap(p => [['ev_to_ebitda', p.ev_ebitda], ['pe_ratio', p.pe], ['ev_to_revenue', p.ev_rev]].filter(([k, x]) => x != null && x > L[k]).map(([k, x]) => ({ t: p.ticker, k, x })));
+    const shown = over.filter(o => { const row = text.split('\n').find(l => l.startsWith(o.t + ' ') || l.startsWith(o.t + ' |')); return row && new RegExp('\\b' + o.x.toFixed(o.k === 'ev_to_revenue' ? 2 : 1).replace('.', '\\.') + 'x\\b').test(row); });
+    return { ok: shown.length === 0, d: `${over.length} peer multiple(s) above the NM limits (${L.ev_to_ebitda}/${L.pe_ratio}/${L.ev_to_revenue}) in this run; printed as a number: ${shown.length}` };
+  });
+  chk('dividend per share', () => { const r = (memo.decision.rows || [])[0]; const line = text.split('\n').find(l => /^Dividends per share \(reported/.test(l)) || ''; const cells = line.split('|').map(c => c.trim()).filter(Boolean); const newest = cells[cells.length - 2] || ''; return { ok: !!(r && r.dps && r.dps.v > 0) && !/derived/.test(newest), d: `FY${r && r.fy}: reported ${r && r.dps ? '$' + r.dps.v.toFixed(2) : 'none (tag absent)'}, derived ${r && r.dps_derived ? '$' + r.dps_derived.v.toFixed(2) : 'none'}; newest-year cell in the table: "${newest}"` }; });
+  chk('approvals list', () => { const a = memo.data.moat.drivers && memo.data.moat.drivers.mdna && memo.data.moat.drivers.mdna.approvals; if (!a) return { ok: true, d: 'no approvals table in this MD&A (the memo links the filing / quotes sentences instead)' }; const bad = a.rows.filter(r => !/^[A-Z][A-Z0-9-]+\s*(?:®|™)?\s*\([^)]+\)\s+\S/.test(r) || /\*/.test(r)); return { ok: bad.length === 0 && a.rows.length >= 3, d: `${a.rows.length} rows, ${bad.length} not product+indication: ${bad.slice(0, 2).join(' / ')}` }; });
+  chk('balance-sheet tag and share counts', () => { const i = text.split('\n').findIndex(l => /^Balance sheet \(FY\d{4}\)/.test(l)); const t = text.split('\n'); const rows = t.slice(i + 1, i + 6); const sh = t.find(l => /^Diluted shares \(weighted\)/.test(l)) || ''; return { ok: i >= 0 && rows.every(r => /\[F\]/.test(r)) && !/\$/.test(sh), d: `balance-sheet rows tagged [F]: ${rows.filter(r => /\[F\]/.test(r)).length}/${rows.length}; share-count row: "${sh.slice(0, 90)}"` }; });
+  chk('acquisitions cash consistent', () => { const aq = memo.data.moat.acquisitions, ca = ((memo.data.mg || {}).capital_allocation || []); const y = aq && aq.yearly && aq.yearly.payments; if (!y) return { ok: true, d: 'no acquisitions cash-flow data in this memo' }; const diffs = y.values.map((v, i) => { const end = aq.yearly.ends[i]; const row = ca.find(r => r.end === end || r.fy === Number(String(end).slice(0, 4))); const o = row && row.acquisitions; return o && v != null ? Math.abs(Math.abs(o.v != null ? o.v : o) - v) / Math.max(1, v) : null; }).filter(x => x != null); return { ok: diffs.every(x => x < 0.002), d: `section 6 vs capital-allocation table, relative differences: ${diffs.map(x => (x * 100).toFixed(2) + '%').join(', ') || 'no overlap to compare'}` }; });
+  chk('verification headline', () => { const h = (memo.verification && memo.verification.headline) || ''; return { ok: /^All \d+ figures are sourced to a filing; \d+% also independently cross-checked\.$/.test(h) || /^\d+ figures are sourced to a filing; \d+% of them also independently cross-checked\./.test(h), d: h || 'missing' }; });
+}
+
 // ---------------------------------------------------------------- report
 function report(meta) {
   const S = ['PASS', 'FAIL', 'NOT VERIFIED'];
@@ -636,6 +667,7 @@ function report(meta) {
     if (wantLive && base) { try { const j = await get(`${base}/api/memo?ticker=JNJ&depth=deep&format=json`, { timeout: 600000 }); if (j.json && j.json.numbers) memo = j.json; else memoWhy = `HTTP ${j.status}: ${(j.text || '').slice(0, 160)}`; } catch (e) { memoWhy = e.message + (e.cause ? ' - ' + (e.cause.code || e.cause.message) : ''); } }
     if (!memo) { memo = loadFixtures().find(f => /jnj/.test(f.name)).memo; src = 'frozen JNJ deep memo (live run unavailable)'; }
     const rows = await traceability(memo, browserRes);
+    reviewFixes(memo, src.startsWith('live'));
     if (!NOWRITE && src.startsWith('live') && !BASE) writeTraceability(rows, src);
     else if (!src.startsWith('live')) nv('Director traceability (F1-F7, live)', 'live output', 'no live memo could be produced in this run (' + memoWhy + '); rows above were checked against the frozen fixture and the traceability file was not updated');
     if (BASE) await previewChecks(base);

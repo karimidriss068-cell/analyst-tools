@@ -32,7 +32,8 @@ test('drops risk statements, third-party actions and modal speculation', () => {
 test('quotes an approvals table as printed and stops at the narrative paragraph', () => {
   const t = PL.approvalsTable(text);
   assert.ok(t && /advanced its pipeline/.test(t.intro));
-  assert.deepStrictEqual(t.rows, ['Product Name', 'ALPHA (alphamab) Treatment of condition A * *', 'BETA (betamab) Treatment of condition B *', 'GAMMA (gammamab) Treatment of condition C *']);
+  // product + indication rows only: the column header and the per-market tick marks (asterisks) are dropped
+  assert.deepStrictEqual(t.rows, ['ALPHA (alphamab) Treatment of condition A', 'BETA (betamab) Treatment of condition B', 'GAMMA (gammamab) Treatment of condition C']);
 });
 test('no qualifying text returns nothing (the memo then says NOT FOUND)', () => {
   assert.deepStrictEqual(PL.pick('Net sales increased. Margins widened due to mix.'), []);

@@ -46,7 +46,7 @@ const fromPage = (t, weighted, opts) => CS.chooseShares(CS.parseCoverShares(html
     const f = CS.parseCoverShares(html('BRK-B'));
     const A = f.find(x => /ClassA/.test(x.members[0])).value, B = f.find(x => /ClassB/.test(x.members[0])).value;
     const weighted = { val: Math.round(A + B / 1500), end: '2026-06-30' }; // supplied: companyfacts has no diluted count for BRK
-    const b = fromPage('BRK-B', weighted, { priceClass: 'B' }), a = fromPage('BRK-B', weighted, { priceClass: 'A' });
+    const b = fromPage('BRK-B', weighted, { priceClass: 'B', cik: '1067983' }), a = fromPage('BRK-B', weighted, { priceClass: 'A', cik: '1067983' });
     assert.equal(b.assumption, true);
     assert.ok(Math.abs(b.value - (B + A * 1500)) < 1);
     assert.ok(Math.abs(a.value - (A + B / 1500)) < 1);
