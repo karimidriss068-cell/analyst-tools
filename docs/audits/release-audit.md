@@ -1,8 +1,8 @@
 # Release audit
 
-Generated 2026-10-15 23:37:35 UTC by `npm run audit` (1.9 min). Branch `director-release`, commit 552d79c.
+Generated 2026-10-16 03:02:55 UTC by `npm run audit` (1.7 min). Branch `director-release`, commit 6558abd.
 
-**Result: PASS** - 194 PASS, 0 FAIL, 3 NOT VERIFIED (197 checks).
+**Result: PASS** - 232 PASS, 0 FAIL, 3 NOT VERIFIED (235 checks).
 
 Three outcomes only. **NOT VERIFIED** means the audit could not establish the result; each carries the reason and is never counted as PASS.
 
@@ -15,7 +15,7 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | Security | 12 | 0 | 0 |
 | Error cases | 13 | 0 | 0 |
 | Canaries (the gates must catch deliberate breakage) | 9 | 0 | 0 |
-| Browser (memo.html) | 20 | 0 | 0 |
+| Browser (memo.html) | 58 | 0 | 0 |
 | Director traceability (F1-F7, live) | 34 | 0 | 0 |
 | Accuracy (figures vs the 10-K's own statements) | 7 | 0 | 1 |
 
@@ -147,8 +147,8 @@ None.
 | jpm-quick.xlsx: no error cells | 18 formulas, 0 error values stored |
 | cvx-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 | ko-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
-| xom-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 | wmt-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
+| xom-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 | jnj-deep.xlsx: no error cells | 919 formulas, 0 error values stored |
 | o-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 
@@ -156,15 +156,15 @@ None.
 
 | Check | Evidence |
 |---|---|
-| tracked file names | 405 tracked files: no .env, key, archive or certificate files |
+| tracked file names | 414 tracked files: no .env, key, archive or certificate files |
 | tracked file contents | no key, token or private-key patterns |
 | no AlphaSense material | no tracked source or test file mentions it |
-| git history | 26 commits, all added lines scanned: no secret patterns |
+| git history | 28 commits, all added lines scanned: no secret patterns |
 | .gitignore | covers .env, node_modules, *.tgz |
 | API key name absent from browser code | 16 files in public/ do not reference it |
 | npm audit | info 0, low 0, moderate 2, high 0, critical 0; 167 dependencies |
 | npm audit: moderate/low findings | listed, not failing: exceljs, uuid |
-| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 123 ms |
+| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 124 ms |
 | SEC User-Agent with contact | "AnalystTools/0.1 (educational test app; contact karimidriss068@gmail.com)" on all 24 requests |
 | SEC 429 handling | sec_rate_limited after 3 tries with back-off 7.3s |
 | no SEC request bypasses the limiter | 6 other fetch call sites, none targets sec.gov |
@@ -208,16 +208,16 @@ None.
 | test/smoke-browser.js | JNJ flow, drivers, release tables, peer toggle (desktop) |
 | test/smoke-phase4.js | settings NM limits -> memo -> 13-section tagged preview |
 | test/smoke-phase5.js | click-to-source, verification, coverage, AI off/on (mock) |
-| desktop.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-15 |
+| desktop.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-16 |
 | desktop.no_horizontal_overflow | scrollWidth 1280 at 1280px |
 | desktop.peer_toggle | excluded LLY: included 3 -> 2 |
 | desktop.assumption_edit | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |
 | desktop.verification_panel | 164 numbers, 139 SEC links |
 | desktop.coverage_panel | 25 metrics; 19 found, 6 derived, 0 not available; silent gaps: 0. |
 | desktop.source_links | 45 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
-| desktop.word_download | JNJ_quick_memo_2026-10-15.docx 81 KB, zip header ok |
+| desktop.word_download | JNJ_quick_memo_2026-10-16.docx 81 KB, zip header ok |
 | desktop.browser_errors | none |
-| mobile.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-15 |
+| mobile.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-16 |
 | mobile.no_horizontal_overflow | scrollWidth 390 at 390px |
 | mobile.peer_toggle | excluded LLY: included 3 -> 2 |
 | mobile.assumption_edit | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |
@@ -225,6 +225,44 @@ None.
 | mobile.coverage_panel | 25 metrics; 19 found, 6 derived, 0 not available; silent gaps: 0. |
 | mobile.source_links | 45 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
 | mobile.browser_errors | none |
+| desktop.page:/ | title "Analyst Tools — Turn any ticker into a c", 7 nav links, scrollWidth 1280 |
+| desktop.page:/memo | title "Generate a research memo — Analyst Tools", 7 nav links, scrollWidth 1280 |
+| desktop.page:/compare | title "Compare two companies — Analyst Tools", 7 nav links, scrollWidth 1280 |
+| desktop.page:/watchlist | title "Watchlist & batch — Analyst Tools", 7 nav links, scrollWidth 1280 |
+| desktop.page:/portfolio | title "Portfolio review — Analyst Tools", 7 nav links, scrollWidth 1280 |
+| desktop.page:/tools | title "Comps, digest, tear sheet & portfolio — ", 7 nav links, scrollWidth 1280 |
+| desktop.page:/how-it-works | title "How it works, data & confidentiality — A", 7 nav links, scrollWidth 1280 |
+| desktop.page:/settings | title "Settings & branding — Analyst Tools", 7 nav links, scrollWidth 1280 |
+| desktop.page:/accuracy | title "Accuracy audit — Analyst Tools", 7 nav links, scrollWidth 1280 |
+| desktop.page:/docs | title "Docs & API — Analyst Tools", 7 nav links, scrollWidth 1280 |
+| desktop.page:/claude | title "Use Analyst Tools in Claude", 7 nav links, scrollWidth 1280 |
+| desktop.page:/privacy | title "Privacy Policy — Analyst Tools", 7 nav links, scrollWidth 1280 |
+| mobile.page:/ | title "Analyst Tools — Turn any ticker into a c", 7 nav links, scrollWidth 390 |
+| mobile.page:/memo | title "Generate a research memo — Analyst Tools", 7 nav links, scrollWidth 390 |
+| mobile.page:/compare | title "Compare two companies — Analyst Tools", 7 nav links, scrollWidth 390 |
+| mobile.page:/watchlist | title "Watchlist & batch — Analyst Tools", 7 nav links, scrollWidth 390 |
+| mobile.page:/portfolio | title "Portfolio review — Analyst Tools", 7 nav links, scrollWidth 390 |
+| mobile.page:/tools | title "Comps, digest, tear sheet & portfolio — ", 7 nav links, scrollWidth 390 |
+| mobile.page:/how-it-works | title "How it works, data & confidentiality — A", 7 nav links, scrollWidth 390 |
+| mobile.page:/settings | title "Settings & branding — Analyst Tools", 7 nav links, scrollWidth 390 |
+| mobile.page:/accuracy | title "Accuracy audit — Analyst Tools", 7 nav links, scrollWidth 390 |
+| mobile.page:/docs | title "Docs & API — Analyst Tools", 7 nav links, scrollWidth 390 |
+| mobile.page:/claude | title "Use Analyst Tools in Claude", 7 nav links, scrollWidth 390 |
+| mobile.page:/privacy | title "Privacy Policy — Analyst Tools", 7 nav links, scrollWidth 390 |
+| asset:/favicon.svg | HTTP 200 image/svg+xml |
+| asset:/favicon-32.png | HTTP 200 image/png |
+| asset:/favicon-16.png | HTTP 200 image/png |
+| asset:/apple-touch-icon.png | HTTP 200 image/png |
+| asset:/site.webmanifest | HTTP 200 text/plain |
+| asset:/og.png | HTTP 200 image/png |
+| asset:/og-memo.png | HTTP 200 image/png |
+| asset:/og-claude.png | HTTP 200 image/png |
+| asset:/og-portfolio.png | HTTP 200 image/png |
+| asset:/og-tools.png | HTTP 200 image/png |
+| asset:/app.js | HTTP 200 text/javascript |
+| asset:/app.css | HTTP 200 text/css |
+| asset:/fx.js | HTTP 200 text/javascript |
+| asset:/fx.css | HTTP 200 text/css |
 
 ### Director traceability (F1-F7, live)
 

@@ -50,8 +50,7 @@ Of 14 issuers run, 8 were fully recognized, 4 partly, 2 not. Other issuers have 
 Off by default. The real Anthropic request path has **never been run** (tests use a mock). When enabled, a validator removes any sentence with a number the code did not compute, but it cannot judge whether prose is true. The daily spend cap is stored in a file in the OS temp directory and resets on hosts with an ephemeral filesystem. Price defaults used for the estimate are placeholders. See `docs/ai.md`.
 
 ### Deployment
-- The live site (analyst-tools.vercel.app) is **not** identical to `main`: 22 public files were changed by someone else after `main` was built. Nothing in this branch has been deployed. See `docs/deploy-preview-plan.md`.
-- Server-side files on the live site cannot be compared file by file.
+- The live site (analyst-tools.vercel.app) is **not** identical to `main`: it runs a different line of development (boutique auto-fill, cover-page shares, successor-registrant merging, SEO and plain-language page changes) that lacks this branch's work. A **preview** of this branch exists (not production, no alias); production was not touched. Promoting the branch would remove the live-only server features until they are ported. See `docs/deploy-preview-plan.md`.
 
 ### Other
 - The Word/PDF/Excel layouts for very long memos (deep depth) are validated structurally; they have not been reviewed page by page by a person.

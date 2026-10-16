@@ -2,13 +2,13 @@
 // Phase 4 browser test (Playwright, live data): the settings page edits the NM limits, the memo page sends them to the server, and the
 // 13-section preview renders with every number tagged. Saves screenshots to docs/audits/screenshots/phase4-*.png.
 // Run: node test/smoke-phase4.js
-const { spawn } = require('child_process');
+const { spawn } = require('./spawn-or-remote');
 const path = require('path'), fs = require('fs');
 const { chromium } = require('playwright');
 const PORT = process.env.SMOKE_PORT || '3942';
 const OUT = path.join(__dirname, '..', 'docs', 'audits', 'screenshots');
 const wait = ms => new Promise(r => setTimeout(r, ms));
-const base = `http://localhost:${PORT}`;
+const base = `${process.env.BASE_URL || 'http://localhost:' + PORT}`;
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });

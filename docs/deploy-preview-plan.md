@@ -128,9 +128,23 @@ These are stored in their live (minified) form.
 | `public/settings.html` | SEO head; "Memo defaults" card moved to the top; plain-language labels; `for=` / aria labels; savebar; status role; reworded Default layout description | director template option, NM-limit inputs, director description | **Not taken:** live's Boutique description says products, strategy and acquisitions are "filled from the 10-K"; that is server code the branch does not have, so the branch keeps its own accurate boutique text. |
 | `public/memo.html` | SEO head; ticker/depth first, peers and sector in an "Optional" details; aria labels and `inputmode` on assumption inputs; `tmpl-pre` document-style line; reveal-scroll; friendly error text; "Sourced figures / cross-checked" wording; "Industry metrics" and no-add-on text; plain-language peer suggestions; `peer low-high` football label | verification log, coverage report, AI status, memo preview, source links, peer toggle table, projection inputs, decision / latest-quarter boxes, NM limits | **Not taken:** live's removal of the peer include/exclude table, the 3-year projection inputs and the decision / latest-quarter boxes: those are features of `main` that the live page lacks because it was built from an older base; deleting them would lose F3, F6 and F7. |
 
-### Server-side differences that could NOT be merged (important)
-The live pages show the other builder also changed **server code**, which is not in git and not readable from outside:
-- Live `settings.html` says boutique memos now fill products, strategy and acquisitions from the 10-K and 8-K.
-- Live `memo.html` reads `counts.label` and `verification.label` from the API (the branch falls back gracefully when absent).
-- Live `fx.js`/`fx.css` and `openapi/memo.json` changed.
-A preview built from this branch will have **our** `api/` and `lib/`, so those server-side live changes will not be in the preview, and a later promotion would remove them. To merge them someone needs to export the live server files (Vercel dashboard: Source tab of the current production deployment, or `vercel pull`/`vercel inspect --files` from the account that owns the project).
+### Server-side differences: found, NOT merged (needs your decision)
+The deployed source tree of the current production deployment (`dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn`, created 2026-10-09) was read with `vercel api` (read-only) and saved in `docs/deploy/live-source-dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn/`. It shows the other builder changed **server code** that is not in this repository:
+
+| Live-only (not in main or this branch) | What it is |
+|---|---|
+| `lib/memo/boutique.js` (26 KB) | auto-fills boutique sections 3, 5, 6 (products, strategy, acquisitions) from the 10-K inline XBRL / text and 8-K Item 2.01 |
+| `lib/cover-shares.js` (8 KB) | cover-page share count reader |
+| changes in `lib/sec.js` | successor-registrant merging (predecessor + successor CIK facts / filings) |
+| changes in `lib/memo/{assemble,docmodel,stages,fin,model,sector,settings,render-xlsx,template,earnings_quality}.js`, `lib/{xbrl,comps,peers,annual,quarterly,tearsheet}.js`, `lib/providers/edgar.js`, `api/{memo,mcp,comps,digest,health}.js` | 50 to 950 changed lines each (minified in the deployed tree); includes the API fields `counts.label` and `verification.label` that the live pages read |
+
+Conversely, the live tree **lacks** this branch's work and `main`'s director-feedback work (`decision.js, derive.js, peerstats.js, plausibility.js, quarter.js, segments.js, story.js` do not exist there).
+
+So production and this branch are two diverging lines of development. A preview built from this branch has our server and none of the live-only server features. **Promoting it would remove them.** Porting them is a separate, sizeable piece of work (about 36 server files, minified in the deployed copy); I have not done it, and I recommend you decide whether (a) this branch should absorb them first, or (b) the live-only features should be re-applied on top of this branch by whoever built them.
+
+## Preview deployment (created 2026-10-16)
+- URL: https://analyst-tools-nh41wq6bo-karimidriss068-cells-projects.vercel.app (deployment `dpl_7A3f3fYoHX4A63K35cwNiDPhk9tW`)
+- Created with `vercel deploy --target preview` from the prepared `.dist` (141 files). `vercel inspect` reports **target: preview** and lists **no aliases**; production (`dpl_3neVPEH5...`) is unchanged and still reports version 0.3.0.
+- Environment variables on the project: none. AI is therefore off and no API key exists on the deployment.
+- The preview is publicly reachable (no deployment protection on this project); it is not linked from anywhere.
+- Nothing was promoted.

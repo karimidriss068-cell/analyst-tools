@@ -2,7 +2,7 @@
 // Release-audit browser test: the JNJ flow on desktop (1280) and mobile (390): run, peer toggle + refresh, assumption edit, source links,
 // verification and coverage panels, export download. Live SEC data. Prints one "::check:: id | PASS|FAIL | detail" line per check.
 // Run: node test/smoke-audit.js
-const { spawn } = require('child_process');
+const { spawn } = require('./spawn-or-remote');
 const path = require('path'), fs = require('fs');
 const { chromium } = require('playwright');
 const PORT = process.env.SMOKE_PORT || '3943';
@@ -118,7 +118,7 @@ async function flow(browser, name, vp, base, shots) {
     for (let i = 0; i < 60 && !/listening/.test(log); i++) await wait(100);
     if (!/listening/.test(log)) throw new Error('server did not start: ' + log);
     browser = await chromium.launch();
-    const base = `http://localhost:${PORT}`;
+    const base = `${process.env.BASE_URL || 'http://localhost:' + PORT}`;
     await flow(browser, 'desktop', { width: 1280, height: 900 }, base, true);
     await flow(browser, 'mobile', { width: 390, height: 844 }, base, true);
   } catch (e) { check('harness', false, e.message); }

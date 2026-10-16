@@ -5,7 +5,7 @@
 //  C. every [F] tag in the 13-section preview is a link to a filing, with the section in its title
 //  D. server with no AI settings: AI is off and the memo is complete
 // Run: node test/smoke-phase5.js
-const { spawn } = require('child_process');
+const { spawn } = require('./spawn-or-remote');
 const path = require('path'), fs = require('fs'), os = require('os');
 const { chromium } = require('playwright');
 const OUT = path.join(__dirname, '..', 'docs', 'audits', 'screenshots');
@@ -38,8 +38,9 @@ async function runMemo(pg, base) {
     pg.on('pageerror', e => errs.push('pageerror: ' + e.message));
     pg.on('console', m => m.type() === 'error' && !/Blocked script execution in 'about:srcdoc'/.test(m.text()) && errs.push('console: ' + m.text())); // the preview iframe is deliberately sandboxed (no scripts)
 
-    // ---- A + B + C: AI on (mock)
-    await runMemo(pg, 'http://localhost:3951');
+    // ---- A + B + C: AI on (mock) needs the local server started with AI_PROVIDER=mock; skipped against a remote BASE_URL
+    if (!process.env.BASE_URL) {
+    await runMemo(pg, (process.env.BASE_URL || 'http://localhost:3951'));
     const ai = await pg.textContent('#ai-status');
     if (!/AI commentary: on \(mock\)/.test(ai) || !/rejected by the validator/.test(ai)) throw new Error('AI status line: ' + ai);
     const kept = +/(\d+) sentence\(s\) kept/.exec(ai)[1], rej = +/(\d+) rejected/.exec(ai)[1];
@@ -101,9 +102,10 @@ async function runMemo(pg, base) {
     console.log('  clicked a [F] tag -> opens', href.slice(0, 90));
     await popup.close();
 
+    } else console.log('  (remote run: AI-on mock checks skipped, they need a local server with AI_PROVIDER=mock)');
     // ---- D: no AI settings
     const pg2 = await ctx.newPage();
-    await runMemo(pg2, 'http://localhost:3952');
+    await runMemo(pg2, (process.env.BASE_URL || 'http://localhost:3952'));
     const ai2 = await pg2.textContent('#ai-status');
     if (!/AI commentary: off\./.test(ai2)) throw new Error('default should be off: ' + ai2);
     const tiles = await pg2.locator('#tiles .tile').count();

@@ -1,10 +1,11 @@
 # Analyst Tools
 
 <!-- AUDIT-RESULT -->
-> ## Final audit result (v0.4.0, `npm run audit`, 2026-10-15, commit 552d79c)
-> **194 PASS, 0 FAIL, 3 NOT VERIFIED** (197 checks). Full report: [docs/audits/release-audit.md](docs/audits/release-audit.md).
+> ## Final audit result (v0.4.0, `npm run audit`, 2026-10-16, branch `director-release`)
+> **Local checkout: 232 PASS, 0 FAIL, 3 NOT VERIFIED** (235 checks), report [docs/audits/release-audit.md](docs/audits/release-audit.md).
+> **Vercel preview: 228 PASS, 0 FAIL, 3 NOT VERIFIED** (231 checks; `npm run audit -- --base <preview url>`), report [docs/audits/release-audit-preview.md](docs/audits/release-audit-preview.md).
 > The 3 NOT VERIFIED are not counted as passes: (1) Excel formula results were not recalculated (no spreadsheet engine here); (2) the Word and PDF files were validated structurally and as images, not opened in Word or Acrobat; (3) the eight-figure accuracy check reads 10-K snapshots taken on 2026-10-15 and does not re-download.
-> The audit's one earlier FAIL (F2 pipeline for JNJ) was fixed by quoting MD&A and earnings-release text; see [docs/known-limits.md](docs/known-limits.md) for what that does and does not cover. **Not deployed.**
+> **Preview only, production untouched.** Production runs a different line of development (live-only server features); see [docs/deploy-preview-plan.md](docs/deploy-preview-plan.md) before promoting anything.
 <!-- /AUDIT-RESULT -->
 
 ## What changed in v0.4.0 (branch `director-release`, not deployed)
@@ -23,6 +24,7 @@ npm test                    # unit + integration tests, offline
 npm run audit               # everything below; needs network (SEC EDGAR) and Chromium
 npm run audit -- --offline  # no live calls; live checks are reported NOT VERIFIED
 npm run audit -- --only gates   # tag gate + number-register checks on the frozen memos
+npm run audit -- --base https://<deployment>.vercel.app   # audit a deployed copy (browser suites, error cases, F1-F7 against it)
 npx playwright install chromium # once, for the browser tests
 ```
 `npm run audit` writes `docs/audits/release-audit.md` (PASS / FAIL / NOT VERIFIED, each NOT VERIFIED with its reason), re-checks every F1-F7 row in `docs/audits/director-traceability.md` against a live JNJ memo, re-runs the eight-figure check against the 10-K statements, runs deliberate-breakage canaries, and exits 1 if anything fails.

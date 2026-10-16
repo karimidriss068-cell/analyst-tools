@@ -1,7 +1,7 @@
 'use strict';
 // Browser smoke test: starts the local server, runs JNJ on /memo in Chromium (Playwright), asserts the result renders, saves a screenshot.
 // Live: uses real SEC/price feeds, so it can take a few minutes on a slow link.   Run: node test/smoke-browser.js
-const { spawn } = require('child_process');
+const { spawn } = require('./spawn-or-remote');
 const path = require('path'), fs = require('fs');
 const { chromium } = require('playwright');
 const PORT = process.env.SMOKE_PORT || '3941';
@@ -22,7 +22,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     const errs = [];
     pg.on('pageerror', e => errs.push('pageerror: ' + e.message));
     pg.on('console', m => m.type() === 'error' && errs.push('console: ' + m.text()));
-    const r = await pg.goto(`http://localhost:${PORT}/memo?ticker=JNJ&depth=quick&run=1`, { waitUntil: 'domcontentloaded' });
+    const r = await pg.goto(`${process.env.BASE_URL || 'http://localhost:' + PORT}/memo?ticker=JNJ&depth=quick&run=1`, { waitUntil: 'domcontentloaded' });
     if (r.status() !== 200) throw new Error('memo page HTTP ' + r.status());
     await pg.waitForFunction(() => !document.getElementById('res').classList.contains('hide'), null, { timeout: 420000 });
     await pg.waitForTimeout(800);

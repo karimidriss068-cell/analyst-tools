@@ -7,6 +7,8 @@
 //   --only gates     run only the frozen-memo tag gate and number-register checks (fast; used by the self-test canary)
 //   --break untagged|value|source   mutate the frozen memos before the gates, to prove the audit fails (used by the self-test)
 //   --no-write       do not write the report / traceability file
+//   --base URL       audit a deployed copy (e.g. a Vercel preview): browser suites, error cases and the F1-F7 re-check run against URL;
+//                    unit tests and frozen-memo gates still run on the local checkout. Report goes to docs/audits/release-audit-preview.md
 const { spawn, spawnSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
@@ -14,6 +16,8 @@ const root = path.join(__dirname, '..');
 const args = process.argv.slice(2);
 const flag = n => args.includes('--' + n);
 const opt = n => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1] : null; };
+const BASE = opt('base');
+if (BASE) process.env.BASE_URL = BASE;
 const OFFLINE = flag('offline'), SKIP_BROWSER = flag('skip-browser') || OFFLINE, ONLY = opt('only'), BREAK = opt('break'), NOWRITE = flag('no-write');
 
 const R = []; // {group, id, status, detail, reason}
@@ -22,6 +26,7 @@ const pass = (g, id, d) => rec(g, id, 'PASS', d);
 const fail = (g, id, d) => rec(g, id, 'FAIL', d);
 const nv = (g, id, reason, d) => rec(g, id, 'NOT VERIFIED', d || '', reason);
 const t0 = Date.now();
+const BASE_VERSION = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
 const log = m => process.stderr.write(`[audit ${((Date.now() - t0) / 1000).toFixed(0)}s] ${m}\n`);
 
 const { sanitizeSettings } = require('../lib/memo/settings');
@@ -120,6 +125,7 @@ function browserSuites() {
     ['test/smoke-phase4.js', 'settings NM limits -> memo -> 13-section tagged preview'],
     ['test/smoke-phase5.js', 'click-to-source, verification, coverage, AI off/on (mock)'],
     ['test/smoke-audit.js', 'JNJ flow desktop + mobile 390px: peers, assumptions, source links, panels, Word download'],
+    ['test/smoke-pages.js', 'every public page: loads, no console errors, no failed requests, 390 px overflow, favicons / og images / manifest'],
   ];
   for (const [file, what] of suites) {
     if (SKIP_BROWSER) { nv('Browser (memo.html)', file, OFFLINE ? 'offline mode: browser suites use live SEC data' : '--skip-browser given', what); continue; }
@@ -454,6 +460,21 @@ function defineTraceability() {
   row('Keep', 'Honest "not found"', ({ m, model }) => { const cov = m.data.fin.coverage; const nf = model.blocks.filter(b => b.nf); const coded = nf.every(b => /^NOT FOUND \[[A-Z_]+\]/.test(txt(b.r))); return { ok: !!(cov && (cov.silent_gaps || []).length === 0) && coded, d: `coverage silent gaps ${(cov.silent_gaps || []).length}; ${nf.length} not-found lines, all coded` }; });
 }
 
+async function previewChecks(base) {
+  const G = 'Preview deployment';
+  try {
+    const v = await get(base + '/api/memo?info=version');
+    const ver = v.json && v.json.version;
+    (v.status === 200 && ver === JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version ? pass : fail)(G, '/api/memo?info=version', `HTTP ${v.status}, version ${ver}, formats ${v.json && v.json.formats ? v.json.formats.join(',') : 'n/a'}`);
+    (v.json && v.json.formats && v.json.formats.includes('html') ? pass : fail)(G, 'html format available', 'formats list includes html');
+  } catch (e) { fail(G, '/api/memo?info=version', e.message); }
+  try {
+    const prod = await get('https://analyst-tools.vercel.app/api/memo?info=version');
+    const pv = prod.json && prod.json.version;
+    if (pv && pv !== BASE_VERSION) pass(G, 'production untouched', `production still reports version ${pv}, not ${BASE_VERSION}`); else fail(G, 'production untouched', `production reports ${pv}`);
+  } catch (e) { nv(G, 'production untouched', 'could not read production: ' + e.message); }
+}
+
 async function traceability(memo, browserRes) {
   const G = 'Director traceability (F1-F7, live)';
   const model = buildModel(memo);
@@ -497,7 +518,8 @@ function report(meta) {
   const c = s => R.filter(r => r.status === s).length;
   const groups = [...new Set(R.map(r => r.group))];
   const L = [];
-  L.push('# Release audit', '');
+  L.push(BASE ? '# Release audit: preview deployment' : '# Release audit', '');
+  if (BASE) L.push(`Run against **${BASE}** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.`, '');
   L.push(`Generated ${new Date().toISOString().slice(0, 19).replace('T', ' ')} UTC by \`npm run audit\` (${((Date.now() - t0) / 60000).toFixed(1)} min). Branch \`director-release\`${meta.commit ? ', commit ' + meta.commit : ''}.`);
   L.push('', `**Result: ${c('FAIL') ? 'FAIL' : 'PASS'}** - ${c('PASS')} PASS, ${c('FAIL')} FAIL, ${c('NOT VERIFIED')} NOT VERIFIED (${R.length} checks).`, '');
   L.push('Three outcomes only. **NOT VERIFIED** means the audit could not establish the result; each carries the reason and is never counted as PASS.', '');
@@ -539,7 +561,8 @@ function report(meta) {
     log('exports'); const k = exportsCheck(); if (k && k.then) await k;
     log('security'); security(); await secRateLimits();
     let srv = null, base = null;
-    if (wantLive) { try { srv = await startServer(3944); base = 'http://localhost:3944'; } catch (e) { nv('Error cases', 'server', 'could not start the local server: ' + e.message); } }
+    if (BASE) { base = BASE.replace(/\/$/, ''); }
+    else if (wantLive) { try { srv = await startServer(3944); base = 'http://localhost:3944'; } catch (e) { nv('Error cases', 'server', 'could not start the local server: ' + e.message); } }
     log('error cases'); await errorCases(base);
     log('canaries'); canaries();
     // browser first (traceability needs two of its results)
@@ -551,15 +574,16 @@ function report(meta) {
     if (wantLive && base) { try { const j = await get(`${base}/api/memo?ticker=JNJ&depth=deep&format=json`, { timeout: 600000 }); if (j.json && j.json.numbers) memo = j.json; } catch (e) { /* fall through */ } }
     if (!memo) { memo = loadFixtures().find(f => /jnj/.test(f.name)).memo; src = 'frozen JNJ deep memo (live run unavailable)'; }
     const rows = await traceability(memo, browserRes);
-    if (!NOWRITE && src.startsWith('live')) writeTraceability(rows, src);
+    if (!NOWRITE && src.startsWith('live') && !BASE) writeTraceability(rows, src);
     else if (!src.startsWith('live')) nv('Director traceability (F1-F7, live)', 'live output', 'no live memo could be produced in this run (offline or server not available); rows above were checked against the frozen fixture and the traceability file was not updated');
-    log('accuracy'); if (wantLive) accuracy(); else nv('Accuracy (figures vs the 10-K\'s own statements)', '8-figure check', 'offline mode: the verifier reads the local 10-K snapshots; run without --offline to re-run');
+    if (BASE) await previewChecks(base);
+    log('accuracy'); if (wantLive && !BASE) accuracy(); else if (BASE) nv('Accuracy (figures vs the 10-K\'s own statements)', '8-figure check', 'reads local 10-K snapshots and tool code, not the deployment; see the main release audit'); else nv('Accuracy (figures vs the 10-K\'s own statements)', '8-figure check', 'offline mode: the verifier reads the local 10-K snapshots; run without --offline to re-run');
     if (srv) srv.kill();
   }
   const md = report(meta);
-  if (!NOWRITE) fs.writeFileSync(path.join(root, 'docs', 'audits', 'release-audit.md'), md + '\n');
+  if (!NOWRITE) fs.writeFileSync(path.join(root, 'docs', 'audits', BASE ? 'release-audit-preview.md' : 'release-audit.md'), md + '\n');
   const failN = R.filter(r => r.status === 'FAIL').length;
-  console.log(`audit: ${R.filter(r => r.status === 'PASS').length} PASS, ${failN} FAIL, ${R.filter(r => r.status === 'NOT VERIFIED').length} NOT VERIFIED${NOWRITE ? '' : ' -> docs/audits/release-audit.md'}`);
+  console.log(`audit: ${R.filter(r => r.status === 'PASS').length} PASS, ${failN} FAIL, ${R.filter(r => r.status === 'NOT VERIFIED').length} NOT VERIFIED${NOWRITE ? '' : BASE ? ' -> docs/audits/release-audit-preview.md' : ' -> docs/audits/release-audit.md'}`);
   process.exit(failN ? 1 : 0);
 })().catch(e => { console.error('audit crashed:', e); process.exit(2); });
 
