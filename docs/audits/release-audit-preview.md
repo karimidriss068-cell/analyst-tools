@@ -1,10 +1,10 @@
 # Release audit: preview deployment
 
-Run against **https://analyst-tools-3b3krciat-karimidriss068-cells-projects.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
+Run against **https://analyst-tools.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
 
-Generated 2026-10-16 14:53:38 UTC by `npm run audit` (2.8 min). Branch `director-release`, commit d826d62.
+Generated 2026-10-16 21:04:57 UTC by `npm run audit` (2.8 min). Branch `director-release`, commit 638864c.
 
-**Result: PASS** - 251 PASS, 0 FAIL, 3 NOT VERIFIED (254 checks).
+**Result: PASS** - 252 PASS, 0 FAIL, 3 NOT VERIFIED (255 checks).
 
 Three outcomes only. **NOT VERIFIED** means the audit could not establish the result; each carries the reason and is never counted as PASS.
 
@@ -17,7 +17,7 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | Security | 12 | 0 | 0 |
 | Error cases | 13 | 0 | 0 |
 | Ported live-site features (real tickers) | 9 | 0 | 0 |
-| Canaries (the gates must catch deliberate breakage) | 9 | 0 | 0 |
+| Canaries (the gates must catch deliberate breakage) | 10 | 0 | 0 |
 | Browser (memo.html) | 58 | 0 | 0 |
 | Director traceability (F1-F7, live) | 34 | 0 | 0 |
 | Director review fixes (live JNJ deep memo) | 8 | 0 | 0 |
@@ -158,8 +158,8 @@ None.
 | jpm-quick.xlsx: no error cells | 18 formulas, 0 error values stored |
 | cvx-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 | ko-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
-| wmt-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 | xom-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
+| wmt-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 | jnj-deep.xlsx: no error cells | 919 formulas, 0 error values stored |
 | o-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 
@@ -170,12 +170,12 @@ None.
 | tracked file names | 521 tracked files: no .env, key, archive or certificate files |
 | tracked file contents | no key, token or private-key patterns |
 | no AlphaSense material | no tracked source or test file mentions it |
-| git history | 36 commits, all added lines scanned: no secret patterns |
+| git history | 39 commits, all added lines scanned: no secret patterns |
 | .gitignore | covers .env, node_modules, *.tgz |
 | API key name absent from browser code | 16 files in public/ do not reference it |
 | npm audit | info 0, low 0, moderate 2, high 0, critical 0; 167 dependencies |
 | npm audit: moderate/low findings | listed, not failing: exceljs, uuid |
-| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 123 ms |
+| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 124 ms |
 | SEC User-Agent with contact | "AnalystTools/0.1 (educational test app; contact karimidriss068@gmail.com)" on all 24 requests |
 | SEC 429 handling | sec_rate_limited after 3 tries with back-off 7.3s |
 | no SEC request bypasses the limiter | 6 other fetch call sites, none targets sec.gov |
@@ -224,6 +224,7 @@ None.
 | canary 5: AI sentence with an invented number | caught: number "17.3%" does not match any computed value |
 | canary 6: a section heading removed | caught: sections now 1,2,3,4,5,6,8,9,10,11,12,13 |
 | canary 7: implausible release scale | caught: rows shown 0 |
+| canary 9: production check fails when production is the wrong deployment | caught: right id -> PASS; wrong id -> FAIL (production is deployment dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn, expected dp); wrong version -> FAIL; id unreadable -> NOT VERIFIED |
 | canary 8: the audit command itself exits non-zero when broken | caught: --break untagged -> exit 1, --break value -> exit 1, --break source -> exit 1 |
 
 ### Browser (memo.html)
@@ -313,7 +314,7 @@ None.
 | F4 R&D not too low | $14,665M = 15.6% of revenue |
 | F5 No over/undervalued label on placeholders | call=null; placeholders=true |
 | F5 Which assumptions lead to which outcome | 5x5 grid at WACC 9.0% |
-| F5 Plain-words reverse DCF | At $256.11 the price implies 13.4% a year for 5 years (then fading to 2.5% by year 10) at a 9.0% discount rate (PLACEHOL |
+| F5 Plain-words reverse DCF | At $255.56 the price implies 13.4% a year for 5 years (then fading to 2.5% by year 10) at a 9.0% discount rate (PLACEHOL |
 | F5 Editable assumptions kept | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |
 | F6 Extreme valuations handled | P/E: n=9, 0 negative, 2 extreme excluded; limits {"ev_to_ebitda":60,"pe_ratio":80,"ev_to_revenue":30}; median+IQR |
 | F6 Outliers listed and toggleable | excluded LLY: included 3 -> 2 |
@@ -347,7 +348,7 @@ None.
 |---|---|
 | /api/memo?info=version | HTTP 200, version 0.4.0, formats html,docx,pdf,xlsx,json,snapshot |
 | html format available | formats list includes html |
-| production untouched | production still reports version 0.3.0, not 0.4.0 |
+| production deployment | production is dpl_5qmP9yGczj7St3c12yCma4fYuGJb at version 0.4.0, as expected |
 
 ## How this audit can fail
 

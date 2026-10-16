@@ -181,3 +181,10 @@ Nothing here has promoted a preview, so production is untouched. If a later prom
 - `npm run audit -- --base https://analyst-tools.vercel.app`: 250 PASS, 1 FAIL, 3 NOT VERIFIED. The one FAIL was "Preview deployment / production untouched" (production reports 0.4.0). That check expects production to still be 0.3.0, so it cannot pass after a promotion; every other check passed, JNJ and XOM memos loaded (171 and 134 numbers, no failed modules).
 - Standing instruction was to roll back on any FAIL, so `vercel rollback https://analyst-tools-f5sml22gq-...` was run: production is `dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn`, version 0.3.0 again. `vercel rollback` worked as step 2 of the note says.
 - Production now has two newer entries in its history (`dpl_G5WoX6is...` and the preview it was built from). Older previews (gid8ertbe, lslzfxhz2, nh41wq6bo) were NOT deleted, because the rollback ended the run.
+
+## Production promotion, completed 2026-10-16
+- Production is now `dpl_5qmP9yGczj7St3c12yCma4fYuGJb` (built from preview `3b3krciat`), version 0.4.0, reached by `vercel promote` followed by `vercel alias set analyst-tools-h6ogzpa8z-... analyst-tools.vercel.app` (after the earlier rollback, Vercel no longer moved the domain automatically).
+- `npm run audit -- --base https://analyst-tools.vercel.app --expect-prod dpl_5qmP9yGczj7St3c12yCma4fYuGJb`: 252 PASS, 0 FAIL, 3 NOT VERIFIED (same three as before). The state-aware check reported "production is dpl_5qmP9yGc... at version 0.4.0, as expected".
+- JNJ and XOM html / docx / pdf / xlsx exports returned HTTP 200 on production.
+- Deleted previews gid8ertbe, lslzfxhz2, nh41wq6bo (all confirmed target preview first).
+- **Rollback target is now** `dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn` (0.3.0), URL `https://analyst-tools-f5sml22gq-karimidriss068-cells-projects.vercel.app`. Use `vercel rollback` or `vercel alias set <that url> analyst-tools.vercel.app`, then audit with `--expect-prod dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn` (the default).
