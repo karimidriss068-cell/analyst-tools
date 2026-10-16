@@ -275,7 +275,19 @@ async function startServer(port) {
   if (!/listening/.test(l)) { srv.kill(); throw new Error('server did not start: ' + l.slice(0, 200)); }
   return srv;
 }
-const get = async (url, o = {}) => { const r = await fetch(url, { signal: AbortSignal.timeout(o.timeout || 120000), ...o }); let j = null; const t = await r.text(); try { j = JSON.parse(t); } catch (e) { /* not json */ } return { status: r.status, json: j, text: t }; };
+// A pooled keep-alive connection that the server closed while the audit was busy elsewhere fails with EPIPE / ECONNRESET on first reuse: retry once or twice.
+const get = async (url, o = {}) => {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const r = await fetch(url, { signal: AbortSignal.timeout(o.timeout || 120000), ...o });
+      let j = null; const t = await r.text(); try { j = JSON.parse(t); } catch (e) { /* not json */ }
+      return { status: r.status, json: j, text: t };
+    } catch (e) {
+      const code = e.cause && e.cause.code;
+      if (attempt >= 2 || !/EPIPE|ECONNRESET|UND_ERR_SOCKET/.test(String(code))) throw e;
+    }
+  }
+};
 
 async function errorCases(base) {
   const G = 'Error cases';
@@ -620,11 +632,12 @@ function report(meta) {
     for (const r of R) if (r.group === 'Browser (memo.html)') browserRes[r.id] = { ok: r.status === 'PASS', d: r.detail };
     defineTraceability();
     let memo = null, src = 'live JNJ deep memo';
-    if (wantLive && base) { try { const j = await get(`${base}/api/memo?ticker=JNJ&depth=deep&format=json`, { timeout: 600000 }); if (j.json && j.json.numbers) memo = j.json; } catch (e) { /* fall through */ } }
+    let memoWhy = 'offline or no server';
+    if (wantLive && base) { try { const j = await get(`${base}/api/memo?ticker=JNJ&depth=deep&format=json`, { timeout: 600000 }); if (j.json && j.json.numbers) memo = j.json; else memoWhy = `HTTP ${j.status}: ${(j.text || '').slice(0, 160)}`; } catch (e) { memoWhy = e.message + (e.cause ? ' - ' + (e.cause.code || e.cause.message) : ''); } }
     if (!memo) { memo = loadFixtures().find(f => /jnj/.test(f.name)).memo; src = 'frozen JNJ deep memo (live run unavailable)'; }
     const rows = await traceability(memo, browserRes);
     if (!NOWRITE && src.startsWith('live') && !BASE) writeTraceability(rows, src);
-    else if (!src.startsWith('live')) nv('Director traceability (F1-F7, live)', 'live output', 'no live memo could be produced in this run (offline or server not available); rows above were checked against the frozen fixture and the traceability file was not updated');
+    else if (!src.startsWith('live')) nv('Director traceability (F1-F7, live)', 'live output', 'no live memo could be produced in this run (' + memoWhy + '); rows above were checked against the frozen fixture and the traceability file was not updated');
     if (BASE) await previewChecks(base);
     log('accuracy'); if (wantLive && !BASE) accuracy(); else if (BASE) nv('Accuracy (figures vs the 10-K\'s own statements)', '8-figure check', 'reads local 10-K snapshots and tool code, not the deployment; see the main release audit'); else nv('Accuracy (figures vs the 10-K\'s own statements)', '8-figure check', 'offline mode: the verifier reads the local 10-K snapshots; run without --offline to re-run');
     if (srv) srv.kill();

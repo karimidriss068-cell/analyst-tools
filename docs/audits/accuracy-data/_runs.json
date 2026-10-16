@@ -486,5 +486,310 @@
     "accession": "0000104169-26-000055"
    }
   ]
+ },
+ {
+  "at": "2026-10-16T03:54:37.793Z",
+  "results": [
+   {
+    "ticker": "JNJ",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-10-33-804Z",
+    "accession": "0000200406-26-000016"
+   },
+   {
+    "ticker": "AAPL",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-20-34-757Z",
+    "accession": "0000320193-25-000079"
+   },
+   {
+    "ticker": "KO",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-20-32-395Z",
+    "accession": "0001628280-26-010047"
+   },
+   {
+    "ticker": "JPM",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-23-09-095Z",
+    "accession": "0001628280-26-008131"
+   },
+   {
+    "ticker": "HD",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-30-44-519Z",
+    "accession": "0001628280-26-019436"
+   },
+   {
+    "ticker": "CVX",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-23-15-179Z",
+    "accession": "0000093410-26-000078"
+   },
+   {
+    "ticker": "WMT",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-30-45-472Z",
+    "accession": "0000104169-26-000055"
+   }
+  ]
+ },
+ {
+  "at": "2026-10-16T03:57:07.771Z",
+  "results": [
+   {
+    "ticker": "JNJ",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-10-33-804Z",
+    "accession": "0000200406-26-000016"
+   },
+   {
+    "ticker": "AAPL",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-20-34-757Z",
+    "accession": "0000320193-25-000079"
+   },
+   {
+    "ticker": "KO",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-20-32-395Z",
+    "accession": "0001628280-26-010047"
+   },
+   {
+    "ticker": "JPM",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-23-09-095Z",
+    "accession": "0001628280-26-008131"
+   },
+   {
+    "ticker": "HD",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-30-44-519Z",
+    "accession": "0001628280-26-019436"
+   },
+   {
+    "ticker": "CVX",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-23-15-179Z",
+    "accession": "0000093410-26-000078"
+   },
+   {
+    "ticker": "WMT",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-30-45-472Z",
+    "accession": "0000104169-26-000055"
+   }
+  ]
+ },
+ {
+  "at": "2026-10-16T03:59:06.326Z",
+  "results": [
+   {
+    "ticker": "JNJ",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-10-33-804Z",
+    "accession": "0000200406-26-000016"
+   },
+   {
+    "ticker": "AAPL",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-20-34-757Z",
+    "accession": "0000320193-25-000079"
+   },
+   {
+    "ticker": "KO",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-20-32-395Z",
+    "accession": "0001628280-26-010047"
+   },
+   {
+    "ticker": "JPM",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-23-09-095Z",
+    "accession": "0001628280-26-008131"
+   },
+   {
+    "ticker": "HD",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-30-44-519Z",
+    "accession": "0001628280-26-019436"
+   },
+   {
+    "ticker": "CVX",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-23-15-179Z",
+    "accession": "0000093410-26-000078"
+   },
+   {
+    "ticker": "WMT",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-30-45-472Z",
+    "accession": "0000104169-26-000055"
+   }
+  ]
+ },
+ {
+  "at": "2026-10-16T06:12:17.261Z",
+  "results": [
+   {
+    "ticker": "JNJ",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-10-33-804Z",
+    "accession": "0000200406-26-000016"
+   },
+   {
+    "ticker": "AAPL",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-20-34-757Z",
+    "accession": "0000320193-25-000079"
+   },
+   {
+    "ticker": "KO",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-20-32-395Z",
+    "accession": "0001628280-26-010047"
+   },
+   {
+    "ticker": "JPM",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-23-09-095Z",
+    "accession": "0001628280-26-008131"
+   },
+   {
+    "ticker": "HD",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-30-44-519Z",
+    "accession": "0001628280-26-019436"
+   },
+   {
+    "ticker": "CVX",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-23-15-179Z",
+    "accession": "0000093410-26-000078"
+   },
+   {
+    "ticker": "WMT",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-30-45-472Z",
+    "accession": "0000104169-26-000055"
+   }
+  ]
+ },
+ {
+  "at": "2026-10-16T14:13:50.108Z",
+  "results": [
+   {
+    "ticker": "JNJ",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-10-33-804Z",
+    "accession": "0000200406-26-000016"
+   },
+   {
+    "ticker": "AAPL",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-20-34-757Z",
+    "accession": "0000320193-25-000079"
+   },
+   {
+    "ticker": "KO",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-20-32-395Z",
+    "accession": "0001628280-26-010047"
+   },
+   {
+    "ticker": "JPM",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-23-09-095Z",
+    "accession": "0001628280-26-008131"
+   },
+   {
+    "ticker": "HD",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-30-44-519Z",
+    "accession": "0001628280-26-019436"
+   },
+   {
+    "ticker": "CVX",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-23-15-179Z",
+    "accession": "0000093410-26-000078"
+   },
+   {
+    "ticker": "WMT",
+    "matched": 8,
+    "gap": 0,
+    "total": 8,
+    "snapshot": "2026-10-15T13-30-45-472Z",
+    "accession": "0000104169-26-000055"
+   }
+  ]
  }
 ]

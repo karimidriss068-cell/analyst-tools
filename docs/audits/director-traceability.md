@@ -9,7 +9,7 @@ Evidence key: **T** = offline test (`npm test`, JNJ fixtures in `test/fixtures/j
 |---|---|---|---|---|---|---|
 | F1 | Opening: what's going well | `lib/memo/story.js buildStory`; `docmodel.js` "At a glance"; `memo.html` | `test/story.js` (T) | L: 5 items for JNJ (Oncology +22.1%, DARZALEX, op. margin +3.4pp...) | PARTIAL | JNJ only; no B; rules are thresholds, not tuned on other sectors |
 | F1 | What's getting worse | same | `test/story.js` (T) | 5 items, e.g. STELARA (Immunology): revenue $6.1B, -41.3%, 6.5% of revenue. | **PASS** |  |
-| F1 | Key debate / what drives the stock | same (reverse-DCF vs history; riser vs decliner; cash return) | `test/story.js` (T) | 3 items, e.g. The share price implies 13.2% annual growth for years 1-5, against a 5.6% revenue CAGR over the last 3 fiscal years (this uses PLACEHOLDER WACC and terminal growth, so treat the gap as a question, not a con | **PASS** |  |
+| F1 | Key debate / what drives the stock | same (reverse-DCF vs history; riser vs decliner; cash return) | `test/story.js` (T) | 3 items, e.g. The share price implies 13.5% annual growth for years 1-5, against a 5.6% revenue CAGR over the last 3 fiscal years (this uses PLACEHOLDER WACC and terminal growth, so treat the gap as a question, not a con | **PASS** |  |
 | F2 | Major drugs / device businesses with growth | `lib/memo/segments.js`; `stageMoat`; `secSegments` | `test/segments.js` (T, JNJ 10-K) | 5 contributors: DARZALEX, TREMFYA, CARVYKTI | **PASS** |  |
 | F2 | Contribution to total growth | none | none | DARZALEX: 3.02 pp of 6.0% total growth | **PASS** |  |
 | F2 | Link to profit and cash flow | none (segment operating profit not extracted) | none | 2 segments with profit / capex / D&A | **PASS** |  |
@@ -27,7 +27,7 @@ Evidence key: **T** = offline test (`npm test`, JNJ fixtures in `test/fixtures/j
 | F4 | R&D not too low | `rdTotal` tag chain + plausibility | `test/jnj-phase1.js`, `test/plausibility.js` (T) | $14,665M = 15.6% of revenue | **PASS** |  |
 | F5 | No over/undervalued label on placeholders | `model.js valuationCall`; `assemble`; docmodel; xlsx formula | `test/valuation-labels.js` (T) | call=null; placeholders=true | **PASS** |  |
 | F5 | Which assumptions lead to each outcome | `valuationCall.outcomes` (text lines) | `test/valuation-labels.js` (T) | L: growth >= 15.7% or WACC <= 6.6% => undervalued | PARTIAL | text, not a table; no "what must happen in the business" translation |
-| F5 | Plain-words reverse DCF | `model.js reverseSummary` | `test/decision.js` (T) | At $253.28 the price implies 13.2% a year for 5 years (then fading to 2.5% by year 10) at a 9.0% discount rate (PLACEHOL | **PASS** |  |
+| F5 | Plain-words reverse DCF | `model.js reverseSummary` | `test/decision.js` (T) | At $257.02 the price implies 13.5% a year for 5 years (then fading to 2.5% by year 10) at a 9.0% discount rate (PLACEHOL | **PASS** |  |
 | F5 | Editable assumptions kept | `memo.html #atab` | none automated | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" | **PASS** |  |
 | F6 | Extreme valuations handled | `peerstats.js` NM thresholds, median/IQR | `test/peerstats.js` (T) | P/E: n=3, 2 negative, 2 extreme excluded; limits {"ev_to_ebitda":60,"pe_ratio":80,"ev_to_revenue":30}; median+IQR | **PASS** |  |
 | F6 | Outliers listed and toggleable | `peer-toggle` table in `memo.html`; `exclude`/`include` params | `test/peerstats.js`; `test/smoke-browser.js` (unticks a peer, Refresh valuation, asserts row state and statistics) | excluded LLY: included 3 -> 2 | **PASS** |  |
