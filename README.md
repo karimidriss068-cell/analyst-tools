@@ -2,10 +2,10 @@
 
 <!-- AUDIT-RESULT -->
 > ## Final audit result (v0.4.0, `npm run audit`, 2026-10-16, branch `director-release`)
-> **Local checkout: 232 PASS, 0 FAIL, 3 NOT VERIFIED** (235 checks), report [docs/audits/release-audit.md](docs/audits/release-audit.md).
-> **Vercel preview: 228 PASS, 0 FAIL, 3 NOT VERIFIED** (231 checks; `npm run audit -- --base <preview url>`), report [docs/audits/release-audit-preview.md](docs/audits/release-audit-preview.md).
+> **Local checkout: 239 PASS, 0 FAIL, 3 NOT VERIFIED** (242 checks), report [docs/audits/release-audit.md](docs/audits/release-audit.md).
+> **Vercel preview: 235 PASS, 0 FAIL, 3 NOT VERIFIED** (238 checks; `npm run audit -- --base <preview url>`), report [docs/audits/release-audit-preview.md](docs/audits/release-audit-preview.md).
 > The 3 NOT VERIFIED are not counted as passes: (1) Excel formula results were not recalculated (no spreadsheet engine here); (2) the Word and PDF files were validated structurally and as images, not opened in Word or Acrobat; (3) the eight-figure accuracy check reads 10-K snapshots taken on 2026-10-15 and does not re-download.
-> **Preview only, production untouched.** Production runs a different line of development (live-only server features); see [docs/deploy-preview-plan.md](docs/deploy-preview-plan.md) before promoting anything.
+> **Preview only, production untouched.** Production runs a different line of development; two of its server features (successor-registrant merging, cover-page share counts) are now ported, boutique auto-fill is not. See [docs/deploy-preview-plan.md](docs/deploy-preview-plan.md) and [docs/deploy/live-features.md](docs/deploy/live-features.md).
 <!-- /AUDIT-RESULT -->
 
 ## What changed in v0.4.0 (branch `director-release`, not deployed)

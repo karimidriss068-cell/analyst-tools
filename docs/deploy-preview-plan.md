@@ -148,3 +148,8 @@ So production and this branch are two diverging lines of development. A preview 
 - Environment variables on the project: none. AI is therefore off and no API key exists on the deployment.
 - The preview is publicly reachable (no deployment protection on this project); it is not linked from anywhere.
 - Nothing was promoted.
+
+## Update 2026-10-16: second preview, with two live server features ported
+- Ported from the saved live source (clean code, tests): successor-registrant merging (`lib/sec.js`) and cover-page share counts (`lib/cover-shares.js`). Boutique auto-fill (`lib/memo/boutique.js`) and co-registrant merging were NOT ported; see `docs/deploy/live-features.md`.
+- New preview: https://analyst-tools-lslzfxhz2-karimidriss068-cells-projects.vercel.app (`dpl_CzHGpyTCFSD2HXyyNxNFi9orJ1KA`, target preview, no alias). The first preview (`dpl_7A3f3fYo...`) still exists. Production is still `dpl_3neVPEH5...`.
+- Files added or changed in this step: `lib/sec.js`, `lib/cover-shares.js`, `lib/xbrl.js`, `lib/providers/edgar.js`, `lib/memo/stages.js` (share-count method / status), tests, fixtures and audit tooling (not deployed).

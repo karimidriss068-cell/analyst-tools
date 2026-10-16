@@ -1,10 +1,10 @@
 # Release audit: preview deployment
 
-Run against **https://analyst-tools-nh41wq6bo-karimidriss068-cells-projects.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
+Run against **https://analyst-tools-lslzfxhz2-karimidriss068-cells-projects.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
 
-Generated 2026-10-16 03:01:05 UTC by `npm run audit` (2.5 min). Branch `director-release`, commit 6558abd.
+Generated 2026-10-16 03:23:12 UTC by `npm run audit` (2.6 min). Branch `director-release`, commit aefacb6.
 
-**Result: PASS** - 228 PASS, 0 FAIL, 3 NOT VERIFIED (231 checks).
+**Result: PASS** - 235 PASS, 0 FAIL, 3 NOT VERIFIED (238 checks).
 
 Three outcomes only. **NOT VERIFIED** means the audit could not establish the result; each carries the reason and is never counted as PASS.
 
@@ -12,10 +12,11 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 |---|---|---|---|
 | Tag gate (frozen memos) | 28 | 0 | 0 |
 | Number register (frozen memos) | 7 | 0 | 0 |
-| Unit and integration tests | 28 | 0 | 0 |
+| Unit and integration tests | 30 | 0 | 0 |
 | Exports (Word, PDF, Excel, HTML) | 36 | 0 | 2 |
 | Security | 12 | 0 | 0 |
 | Error cases | 13 | 0 | 0 |
+| Ported live-site features (real tickers) | 5 | 0 | 0 |
 | Canaries (the gates must catch deliberate breakage) | 9 | 0 | 0 |
 | Browser (memo.html) | 58 | 0 | 0 |
 | Director traceability (F1-F7, live) | 34 | 0 | 0 |
@@ -64,9 +65,9 @@ None.
 | wmt-quick.json / default | 262 numeric units, all tagged, every [F] a link |
 | wmt-quick.json / boutique | 268 numeric units, all tagged, every [F] a link |
 | wmt-quick.json has 13 sections | 13 sections |
-| xom-quick.json / director | 271 numeric units, all tagged, every [F] a link |
-| xom-quick.json / default | 237 numeric units, all tagged, every [F] a link |
-| xom-quick.json / boutique | 243 numeric units, all tagged, every [F] a link |
+| xom-quick.json / director | 268 numeric units, all tagged, every [F] a link |
+| xom-quick.json / default | 234 numeric units, all tagged, every [F] a link |
+| xom-quick.json / boutique | 240 numeric units, all tagged, every [F] a link |
 | xom-quick.json has 13 sections | 13 sections |
 
 ### Number register (frozen memos)
@@ -79,7 +80,7 @@ None.
 | ko-quick.json | 146 numbers: status, source, display = value, counts reconcile |
 | o-quick.json | 128 numbers: status, source, display = value, counts reconcile |
 | wmt-quick.json | 145 numbers: status, source, display = value, counts reconcile |
-| xom-quick.json | 135 numbers: status, source, display = value, counts reconcile |
+| xom-quick.json | 134 numbers: status, source, display = value, counts reconcile |
 
 ### Unit and integration tests
 
@@ -103,6 +104,8 @@ None.
 | test/coverage.js | 9 passed |
 | test/drivers.js | 19 passed |
 | test/pipeline.js | 5 passed |
+| test/successor.js | 7 passed |
+| test/cover-shares.js | 10 passed |
 | test/valuation-views.js | 28 passed |
 | test/release.js | 15 passed |
 | test/template.js | 33 passed |
@@ -143,15 +146,15 @@ None.
 | wmt-quick.pdf: loads, has pages | 10 pages |
 | wmt-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 297 numeric rows tagged |
 | wmt-quick.html: 13 numbered sections and every number in the rendered text is tagged | 180 KB |
-| xom-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 66 KB |
-| xom-quick.pdf: loads, has pages | 11 pages |
-| xom-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 271 numeric rows tagged |
-| xom-quick.html: 13 numbered sections and every number in the rendered text is tagged | 169 KB |
+| xom-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 65 KB |
+| xom-quick.pdf: loads, has pages | 10 pages |
+| xom-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 268 numeric rows tagged |
+| xom-quick.html: 13 numbered sections and every number in the rendered text is tagged | 165 KB |
 | jpm-quick.xlsx: no error cells | 18 formulas, 0 error values stored |
 | cvx-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 | ko-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
-| wmt-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 | xom-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
+| wmt-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 | jnj-deep.xlsx: no error cells | 919 formulas, 0 error values stored |
 | o-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 
@@ -159,15 +162,15 @@ None.
 
 | Check | Evidence |
 |---|---|
-| tracked file names | 414 tracked files: no .env, key, archive or certificate files |
+| tracked file names | 491 tracked files: no .env, key, archive or certificate files |
 | tracked file contents | no key, token or private-key patterns |
 | no AlphaSense material | no tracked source or test file mentions it |
-| git history | 28 commits, all added lines scanned: no secret patterns |
+| git history | 30 commits, all added lines scanned: no secret patterns |
 | .gitignore | covers .env, node_modules, *.tgz |
 | API key name absent from browser code | 16 files in public/ do not reference it |
 | npm audit | info 0, low 0, moderate 2, high 0, critical 0; 167 dependencies |
 | npm audit: moderate/low findings | listed, not failing: exceljs, uuid |
-| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 124 ms |
+| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 123 ms |
 | SEC User-Agent with contact | "AnalystTools/0.1 (educational test app; contact karimidriss068@gmail.com)" on all 24 requests |
 | SEC 429 handling | sec_rate_limited after 3 tries with back-off 7.3s |
 | no SEC request bypasses the limiter | 6 other fetch call sites, none targets sec.gov |
@@ -189,6 +192,16 @@ None.
 | SEC unreachable (simulated): fetch layer | 502 sec_unreachable: Could not reach SEC EDGAR: getaddrinfo ENOTFOUND www.sec.gov |
 | SEC unreachable (simulated): API response | HTTP 502 sec_unreachable |
 | ticker with no filings | clean refusal: HTTP 422 no_financials: The financial-statements module failed, so a memo cannot be assembled for NOFIL. |
+
+### Ported live-site features (real tickers)
+
+| Check | Evidence |
+|---|---|
+| XOM successor merge | predecessor-only facts end 2026-03-31; merged with successor 0002115436: 2026-06-30 |
+| GOOGL cover shares | 12,230,000,000 shares as of 2026-07-15; 3 class(es); within 0.4% of weighted-average diluted; read from the filing cover page |
+| META cover shares | 2,547,506,225 shares as of 2026-07-24; 2 class(es); within 0.7% of weighted-average diluted; read from the filing cover page |
+| JNJ unchanged | 2,409,898,597 shares as of 2026-07-17; 1 class(es); from companyfacts |
+| BRK-B stale count | 2011 companyfacts count rejected as stale; no number shown, reason: The cover-page share count in SEC companyfacts is dated 2011-04-29, more than 200 days before the latest financial period (2026-06-30); it i |
 
 ### Canaries (the gates must catch deliberate breakage)
 

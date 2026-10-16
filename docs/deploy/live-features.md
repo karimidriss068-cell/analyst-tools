@@ -28,7 +28,7 @@ Fills three sections of the boutique template that used to be "[ANALYST TO COMPL
 - **3 Products, Services & Technology:** revenue by product / segment from the 10-K inline XBRL, the R&D trend, and quoted Item 1 passages.
 - **5 Strategy & Growth Initiatives:** capital-allocation figures (buybacks, dividends, acquisitions, capex) and quoted strategy sentences picked from the 10-K text and the latest release.
 - **6 Key Acquisition History:** acquisitions found in the 10-K's inline XBRL business-combination facts, yearly acquisition totals, and 8-K Item 2.01 (completion of an acquisition) filings, each cited.
-Analyst commentary stays an optional prompt. **Real ticker that shows it: JNJ** (Abiomed, Shockwave and similar completions appear as 8-K Item 2.01 filings and business-combination facts); I did not run it.
+Analyst commentary stays an optional prompt. **A real ticker that should show it: JNJ** (an acquirer that files 8-K Item 2.01 and reports business-combination facts); I have not run this feature, so what it would print is not verified.
 
 ## 3. Does the Director template already cover boutique sections 3, 5 and 6?
 | Boutique section | Director template | Verdict |
