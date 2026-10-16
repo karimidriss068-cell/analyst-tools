@@ -461,7 +461,7 @@ function defineTraceability() {
 }
 
 // Features ported from the live site's server code (successor merging, cover-page shares), shown on real tickers (live SEC data).
-async function portedFeatures() {
+async function portedFeatures(base) {
   const G = 'Ported live-site features (real tickers)';
   if (OFFLINE) { for (const id of ['XOM successor merge', 'GOOGL cover shares', 'META cover shares', 'BRK-B stale count', 'JNJ unchanged']) nv(G, id, 'offline mode: reads live SEC data'); return; }
   const sec = require('../lib/sec');
@@ -483,6 +483,23 @@ async function portedFeatures() {
       (ok ? pass : fail)(G, id, f.shares ? `${Math.round(f.shares.v).toLocaleString('en-US')} shares as of ${f.shares.asOf}; ${f.shares.classes} class(es)${f.shares.check ? `; within ${Math.abs(f.shares.check.diff_pct).toFixed(1)}% of weighted-average diluted` : ''}${f.shares.fromFiling ? '; read from the filing cover page' : '; from companyfacts'}` : 'no share count: ' + f.why.shares);
     } catch (e) { fail(G, id, e.message); }
   }
+  try {
+    const ent = await edgar.resolveEntity('PLD'), facts = await edgar.getFacts(ent);
+    (facts.coRegistrant && lastEnd(facts) >= '2026-06-30' ? pass : fail)(G, 'PLD co-registrant merge', facts.coRegistrant ? `latest 10-Q ${facts.coRegistrant.accession} facts merged from CIK ${facts.coRegistrant.from.map(x => x.cik).join(',')}; facts now end ${lastEnd(facts)}` : `no merge; facts end ${lastEnd(facts)}`);
+  } catch (e) { fail(G, 'PLD co-registrant merge', e.message); }
+  try {
+    const ent = await edgar.resolveEntity('ABBV'), sub = await edgar.getFilingIndex(ent), f = await edgar.getFinancialSnapshot(ent, sub, 2, {});
+    (f.ltm.da && f.ltm.da.v > 7e9 ? pass : fail)(G, 'ABBV D&A includes amortization', `LTM D&A ${Math.round(f.ltm.da.v / 1e6).toLocaleString('en-US')}M (${f.ltm.da.tag}); EBITDA ${Math.round(f.ltm.ebitda.v / 1e6).toLocaleString('en-US')}M`);
+  } catch (e) { fail(G, 'ABBV D&A includes amortization', e.message); }
+  if (base) {
+    for (const [t, must] of [['JNJ', /Shockwave/i], ['ABBV', /Cerevel|Immuno/i]]) {
+      try {
+        const r = await get(`${base}/api/memo?stage=moat&ticker=${t}&depth=quick`);
+        const aq = r.json && r.json.data && r.json.data.acquisitions;
+        (aq && aq.deals.some(d => must.test(d.name)) ? pass : fail)(G, `${t} acquisition history`, aq ? `${aq.deals.length} acquisitions from the 10-K facts (${aq.deals.slice(0, 3).map(d => d.name).join(', ')}); ${aq.eightk.list.length} 8-K Item 2.01 filing(s) in the window` : 'no acquisitions block in the moat module');
+      } catch (e) { fail(G, `${t} acquisition history`, e.message); }
+    }
+  } else for (const t of ['JNJ', 'ABBV']) nv(G, `${t} acquisition history`, 'needs the server or a deployment (stage output)');
   try {
     const ent = await edgar.resolveEntity('BRK-B'), sub = await edgar.getFilingIndex(ent);
     const f = await edgar.getFinancialSnapshot(ent, sub, 2, {});
@@ -595,7 +612,7 @@ function report(meta) {
     else if (wantLive) { try { srv = await startServer(3944); base = 'http://localhost:3944'; } catch (e) { nv('Error cases', 'server', 'could not start the local server: ' + e.message); } }
     log('error cases'); await errorCases(base);
     // after the error cases: those simulate a dead network and need cold module caches
-    log('ported features'); await portedFeatures();
+    log('ported features'); await portedFeatures(base);
     log('canaries'); canaries();
     // browser first (traceability needs two of its results)
     browserSuites();

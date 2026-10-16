@@ -5,14 +5,16 @@ Source: `docs/deploy/live-source-dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn/` (production 
 ## 1. Real changes vs noise
 Compared with this branch's starting point (commit `1be09e9`) after normalising minification and formatting (both sides minified with the same esbuild settings, short identifiers collapsed, whitespace removed). `api/` and `lib/` JavaScript files: 50 in the live tree.
 
+**Corrected count (second pass, stricter normalisation).** My first pass (7 noise / 27 functional) over-counted: four files differed only in how minified code writes shorthand properties and identifiers.
+
 | Class | Files |
 |---|---|
 | Identical | 14 |
-| **Noise only** (same code once minification is normalised) | **7**: `lib/excel-portfolio.js, lib/memo/doc.js, lib/memo/fmt.js, lib/memo/insiders.js, lib/memo/render-docx.js, lib/providers/index.js, lib/providers/licensed-stubs.js` |
-| **Functional differences** | **27** (9 of them are 2 to 8 changed lines: `api/comps, api/digest, api/health, api/mcp, lib/annual, lib/memo/diff, lib/memo/settings, lib/memo/template, lib/quarterly, lib/tearsheet`) |
+| **Noise only** (same code once minification is normalised) | **11**: `lib/excel-comps.js, lib/excel-portfolio.js, lib/memo/diff.js, lib/memo/doc.js, lib/memo/fmt.js, lib/memo/insiders.js, lib/memo/render-docx.js, lib/memo/render-pdf.js, lib/pdf-tearsheet.js, lib/providers/index.js, lib/providers/licensed-stubs.js` |
+| **Functional differences** | **23** |
 | **New files** | **2**: `lib/cover-shares.js`, `lib/memo/boutique.js` |
 
-So of the 36 files that differ, 7 are noise and 29 carry real content (27 changed, 2 new). The biggest are `lib/memo/stages.js` (116 changed lines), `lib/xbrl.js` (125), `lib/memo/docmodel.js` (119), `lib/sec.js` (109), `lib/memo/render-pdf.js` (50), `lib/memo/assemble.js`, `lib/memo/fin.js`, `lib/comps.js` (44 to 46 each).
+So of the 36 files that differ, **11 are noise and 25 carry real content** (23 changed, 2 new).
 
 ## 2. The three features, in plain English
 
@@ -38,5 +40,37 @@ Analyst commentary stays an optional prompt. **A real ticker that should show it
 | 6 Key Acquisition History | Only the yearly "acquisitions" cash figure in the management capital-allocation table, and 8-Ks in the catalyst list | **Not covered**: no acquisition-by-acquisition history, no Item 2.01 reading. |
 Boutique auto-fill would therefore add real content mainly for section 6, and some for 3 and 5. I have not ported it.
 
-## 4. Not ported (found, outside this request)
-Co-registrant merging in the same live `lib/sec.js` (Prologis, Inc. and Prologis, L.P. file one combined 10-Q; SEC lists its facts under the L.P. only, so PLD looked two months stale). It is a separate behaviour and not in this port; say if you want it.
+## 4. Co-registrant merging - PORTED (second step)
+Prologis, Inc. and Prologis, L.P. file one combined 10-Q. SEC lists the newest facts under the other registrant's CIK, so PLD looked a quarter stale (facts to 2026-03-31 while the 10-Q for 2026-06-30 is filed). The port merges only facts from the company's own filings that are missing from its record. **Real ticker: PLD** (facts now end 2026-06-30; 286 facts merged from CIK 0001045610); **O** (Realty Income) is the negative case: nothing merged, no lookup.
+
+## 5. Acquisition history (Director section 6) - ADDED, not a port
+New code (`lib/memo/acquisitions.js`), not taken from boutique.js. Quoted / sourced only: per-acquisition facts from the 10-K inline XBRL (consideration, goodwill, intangibles on the business-acquisition axis), yearly cash paid for acquisitions, and 8-K Item 2.01 filings with the filing's own completion sentence quoted verbatim. It sits inside section 6 ("Cash flow, shareholder returns and balance sheet"), so the Director template keeps its 13 sections. Tested on **JNJ** (Shockwave 12.6B, Halda 3.1B, Ambrx 1.8B; cash paid for acquisitions 17.5B in FY2025, 15.1B in FY2024; 8-K Item 2.01 for the Abiomed tender offer, 2022, and the Kenvue split-off, 2023) and **ABBV** (ImmunoGen 9.8B, Cerevel 8.7B; its only Item 2.01 filings are from 2020, outside the five-year window, so the list says none and why). The other boutique auto-fill sections (3 and 5) were not ported.
+
+## 6. The other changed live server files, classified by function
+Legend: **(a)** fixes data correctness; **(b)** cosmetic, label, or boutique-only change; **(c)** already covered by this branch; **noise** = identical code. Bold = ported in this branch.
+
+| File | Class | What it does |
+|---|---|---|
+| `lib/sec.js` | **(a) ported** | successor-registrant merging; co-registrant merging; `resolveFilerEntity` |
+| `lib/cover-shares.js` (new) | **(a) ported** | cover-page share counts (stale or missing companyfacts counts) |
+| `lib/providers/edgar.js` | **(a) ported** | uses cover shares and the successor-aware entity resolver |
+| `lib/xbrl.js` | **(a) ported (part)** | **D&A completeness** (depreciation-only tags understate EBITDA: ABBV 777M vs 7,869M), **largest-revenue element for the same period** (WMT 735.8B total revenues vs 728.5B net sales), cover shares. **Not ported:** "debt not assumed zero" rules (see below) |
+| `lib/memo/fin.js` | **(a) ported (part)** | **D&A completeness in the memo path** (same fix, fiscal-year and LTM), cover shares through the provider. Not ported: `debtMissing` |
+| `api/comps.js`, `api/digest.js`, `lib/tearsheet.js`, `lib/comps.js` | **(a) ported** | resolve the ticker with `resolveFilerEntity` so XOM-type successors work in comps, digest and tear sheet (they used the plain ticker CIK) |
+| `lib/annual.js`, `lib/quarterly.js` | **(a) ported** | use the revenue element that carries total revenue |
+| `lib/memo/sector.js` | **(a) ported (part)** | REIT revenue uses the largest-element rule. Labels ("SEC industry code ...") are (b) |
+| `lib/comps.js` (rest) | (a) **not ported** | guards that drop a peer whose LTM revenue is implausible against market cap or inconsistent with SEC calendar-year revenue (scale errors), and a margin period-mismatch guard. No real ticker in the 45 I scanned triggered them, so I could not test them on real data; port needs the builder's example |
+| debt handling in `lib/xbrl.js`, `lib/comps.js`, `lib/memo/fin.js`, `lib/memo/model.js`, `lib/memo/assemble.js`, `lib/memo/stages.js` | (a) **not ported** | "total debt NOT FOUND, not assumed to be zero" and an EV-to-equity bridge that refuses to compute without debt and cash. On real issuers this rule would suppress the valuation of debt-free companies: ISRG and MPWR never tag debt, CPRT and VRTX last tagged it in 2023 and 2011. Needs a recency rule (a debt element reported within about a year of the balance-sheet date) and a real example where debt was genuinely dropped |
+| `lib/memo/earnings_quality.js` | (b)/(c) | skips banks and insurers (c: this branch already does); computes accruals on fiscal-year rather than LTM figures (b: method variant) |
+| `api/memo.js` | (b)/(c) | boutique template validation and `format=summary` (b); assumption validation (c: `sanitizeAssumptions` is in `assemble.js`); filing-diff stage (c) |
+| `api/digest.js` (rest) | (b) | limitations wording and an optional extra-exhibit parameter |
+| `api/health.js` | (b) | reports whether an API key is set (diagnostic) |
+| `api/mcp.js` | (b) | peers default 5 to 6 in a tool description |
+| `lib/peers.js` | (b)/(c) | candidate score wording and a size-based 0-100 score; this branch ranks with `peerstats` similarity |
+| `lib/memo/assemble.js` (rest) | (b) | wording ("SEC industry code", "DATA SOURCE NOTE"), verification label |
+| `lib/memo/docmodel.js` | (b) | boutique sections (products, R&D rows, strategy, acquisitions) and label wording |
+| `lib/memo/stages.js` (rest) | (b) | runs boutique build; label wording; weighted-diluted share cross-check (covered by cover-shares) |
+| `lib/memo/render-xlsx.js` | (b) | boutique sheets and an IFERROR wrapper on formulas |
+| `lib/memo/template.js`, `lib/memo/settings.js` | (b) | boutique `auto` flags; template list |
+| `lib/memo/model.js` | (a, not ported) | the bridge guard above |
+| noise (11) | noise | `excel-comps, excel-portfolio, memo/diff, memo/doc, memo/fmt, memo/insiders, memo/render-docx, memo/render-pdf, pdf-tearsheet, providers/index, providers/licensed-stubs` |

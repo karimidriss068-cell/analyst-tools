@@ -1,0 +1,99 @@
+{
+ "cik": "0000200406",
+ "tenk": {
+  "accession": "0000200406-26-000016",
+  "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm",
+  "filed": "2026-02-11"
+ },
+ "oldest_filed": "2018-07-17",
+ "rows": [
+  {
+   "form": "10-K",
+   "filed": "2026-02-11",
+   "reportDate": "2025-12-28",
+   "accession": "0000200406-26-000016",
+   "primaryDoc": "jnj-20251228.htm",
+   "items": ""
+  },
+  {
+   "form": "10-K",
+   "filed": "2025-02-13",
+   "reportDate": "2024-12-29",
+   "accession": "0000200406-25-000038",
+   "primaryDoc": "jnj-20241229.htm",
+   "items": ""
+  },
+  {
+   "form": "10-K",
+   "filed": "2024-02-16",
+   "reportDate": "2023-12-31",
+   "accession": "0000200406-24-000013",
+   "primaryDoc": "jnj-20231231.htm",
+   "items": ""
+  },
+  {
+   "form": "8-K",
+   "filed": "2023-08-25",
+   "reportDate": "2023-08-23",
+   "accession": "0000200406-23-000086",
+   "primaryDoc": "jnj-20230823.htm",
+   "items": "2.01"
+  },
+  {
+   "form": "10-K",
+   "filed": "2023-02-16",
+   "reportDate": "2023-01-01",
+   "accession": "0000200406-23-000016",
+   "primaryDoc": "jnj-20230101.htm",
+   "items": ""
+  },
+  {
+   "form": "8-K",
+   "filed": "2022-12-22",
+   "reportDate": "2022-12-22",
+   "accession": "0001193125-22-311072",
+   "primaryDoc": "d428734d8k.htm",
+   "items": "1.01,2.01,7.01,9.01"
+  },
+  {
+   "form": "10-K",
+   "filed": "2022-02-17",
+   "reportDate": "2022-01-02",
+   "accession": "0000200406-22-000022",
+   "primaryDoc": "jnj-20220102.htm",
+   "items": ""
+  },
+  {
+   "form": "10-K",
+   "filed": "2021-02-22",
+   "reportDate": "2021-01-03",
+   "accession": "0000200406-21-000008",
+   "primaryDoc": "jnj-20210103.htm",
+   "items": ""
+  },
+  {
+   "form": "10-K",
+   "filed": "2020-02-18",
+   "reportDate": "2019-12-29",
+   "accession": "0000200406-20-000010",
+   "primaryDoc": "form10-k20191229.htm",
+   "items": ""
+  },
+  {
+   "form": "10-K",
+   "filed": "2019-02-20",
+   "reportDate": "2018-12-30",
+   "accession": "0000200406-19-000009",
+   "primaryDoc": "form10-k20181230.htm",
+   "items": ""
+  },
+  {
+   "form": "8-K",
+   "filed": "2018-07-17",
+   "reportDate": "2018-07-17",
+   "accession": "0000200406-18-000039",
+   "primaryDoc": "a8-k2018q2.htm",
+   "items": "2.02,9.01"
+  }
+ ]
+}

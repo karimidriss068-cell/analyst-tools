@@ -92,6 +92,15 @@ const keyOf = o => [o.accn, o.start || '', o.end, o.fp, o.form, o.frame || ''].j
     const f = await edgar.getFacts(ent);
     assert.equal(lastEnd(f), lastEnd(load('successor-facts.json')));
   });
+  await test('resolveFilerEntity (used by comps, digest and tear sheet as well as the memo) returns the predecessor with the evidence', async () => {
+    const sec = fresh();
+    const ent = await sec.resolveFilerEntity('XOM');
+    assert.equal(ent.cik, meta.predecessor_cik);
+    assert.equal(ent.successorOf.ticker_cik, meta.successor_cik);
+    assert.match(ent.successorOf.evidence, /accession prefix/);
+    const plain = await sec.resolveFilerEntity('XOM').then(e => e.cik);
+    assert.equal(plain, meta.predecessor_cik);
+  });
   await test('if the successor record cannot be fetched, the predecessor record is returned (no crash)', async () => {
     const sec = fresh();
     sec.registerSuccessor(meta.predecessor_cik, '0000999999');
