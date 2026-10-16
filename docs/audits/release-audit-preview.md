@@ -1,10 +1,10 @@
 # Release audit: preview deployment
 
-Run against **https://analyst-tools-gid8ertbe-karimidriss068-cells-projects.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
+Run against **https://analyst-tools-3b3krciat-karimidriss068-cells-projects.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
 
-Generated 2026-10-16 14:17:22 UTC by `npm run audit` (2.7 min). Branch `director-release`, commit fdcdb37.
+Generated 2026-10-16 14:53:38 UTC by `npm run audit` (2.8 min). Branch `director-release`, commit d826d62.
 
-**Result: PASS** - 242 PASS, 0 FAIL, 3 NOT VERIFIED (245 checks).
+**Result: PASS** - 251 PASS, 0 FAIL, 3 NOT VERIFIED (254 checks).
 
 Three outcomes only. **NOT VERIFIED** means the audit could not establish the result; each carries the reason and is never counted as PASS.
 
@@ -12,7 +12,7 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 |---|---|---|---|
 | Tag gate (frozen memos) | 28 | 0 | 0 |
 | Number register (frozen memos) | 7 | 0 | 0 |
-| Unit and integration tests | 33 | 0 | 0 |
+| Unit and integration tests | 34 | 0 | 0 |
 | Exports (Word, PDF, Excel, HTML) | 36 | 0 | 2 |
 | Security | 12 | 0 | 0 |
 | Error cases | 13 | 0 | 0 |
@@ -20,6 +20,7 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | Canaries (the gates must catch deliberate breakage) | 9 | 0 | 0 |
 | Browser (memo.html) | 58 | 0 | 0 |
 | Director traceability (F1-F7, live) | 34 | 0 | 0 |
+| Director review fixes (live JNJ deep memo) | 8 | 0 | 0 |
 | Preview deployment | 3 | 0 | 0 |
 | Accuracy (figures vs the 10-K's own statements) | 0 | 0 | 1 |
 
@@ -108,6 +109,7 @@ None.
 | test/coregistrant.js | 6 passed |
 | test/acquisitions.js | 9 passed |
 | test/cover-shares.js | 10 passed |
+| test/director-fixes.js | 20 passed |
 | test/da-revenue.js | 9 passed |
 | test/valuation-views.js | 28 passed |
 | test/release.js | 15 passed |
@@ -125,14 +127,14 @@ None.
 | Check | Evidence |
 |---|---|
 | well-formedness checker rejects unclosed, mismatched and bad-entity XML |  |
-| cvx-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 68 KB |
+| cvx-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 69 KB |
 | cvx-quick.pdf: loads, has pages | 11 pages |
 | cvx-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 293 numeric rows tagged |
-| cvx-quick.html: 13 numbered sections and every number in the rendered text is tagged | 181 KB |
+| cvx-quick.html: 13 numbered sections and every number in the rendered text is tagged | 183 KB |
 | jnj-deep.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 131 KB |
 | jnj-deep.pdf: loads, has pages | 27 pages |
 | jnj-deep.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 587 numeric rows tagged |
-| jnj-deep.html: 13 numbered sections and every number in the rendered text is tagged | 350 KB |
+| jnj-deep.html: 13 numbered sections and every number in the rendered text is tagged | 352 KB |
 | jpm-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 57 KB |
 | jpm-quick.pdf: loads, has pages | 9 pages |
 | jpm-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Model, Comps, Financials, Sector, Verification, Sources; 186 numeric rows tagged |
@@ -140,19 +142,19 @@ None.
 | ko-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 70 KB |
 | ko-quick.pdf: loads, has pages | 11 pages |
 | ko-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 292 numeric rows tagged |
-| ko-quick.html: 13 numbered sections and every number in the rendered text is tagged | 182 KB |
+| ko-quick.html: 13 numbered sections and every number in the rendered text is tagged | 184 KB |
 | o-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 69 KB |
 | o-quick.pdf: loads, has pages | 11 pages |
 | o-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Sector, Verification, Sources; 260 numeric rows tagged |
-| o-quick.html: 13 numbered sections and every number in the rendered text is tagged | 167 KB |
+| o-quick.html: 13 numbered sections and every number in the rendered text is tagged | 168 KB |
 | wmt-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 70 KB |
 | wmt-quick.pdf: loads, has pages | 11 pages |
 | wmt-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 302 numeric rows tagged |
-| wmt-quick.html: 13 numbered sections and every number in the rendered text is tagged | 184 KB |
-| xom-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 66 KB |
+| wmt-quick.html: 13 numbered sections and every number in the rendered text is tagged | 186 KB |
+| xom-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 67 KB |
 | xom-quick.pdf: loads, has pages | 10 pages |
 | xom-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 274 numeric rows tagged |
-| xom-quick.html: 13 numbered sections and every number in the rendered text is tagged | 169 KB |
+| xom-quick.html: 13 numbered sections and every number in the rendered text is tagged | 171 KB |
 | jpm-quick.xlsx: no error cells | 18 formulas, 0 error values stored |
 | cvx-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 | ko-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
@@ -165,15 +167,15 @@ None.
 
 | Check | Evidence |
 |---|---|
-| tracked file names | 519 tracked files: no .env, key, archive or certificate files |
+| tracked file names | 521 tracked files: no .env, key, archive or certificate files |
 | tracked file contents | no key, token or private-key patterns |
 | no AlphaSense material | no tracked source or test file mentions it |
-| git history | 33 commits, all added lines scanned: no secret patterns |
+| git history | 36 commits, all added lines scanned: no secret patterns |
 | .gitignore | covers .env, node_modules, *.tgz |
 | API key name absent from browser code | 16 files in public/ do not reference it |
 | npm audit | info 0, low 0, moderate 2, high 0, critical 0; 167 dependencies |
 | npm audit: moderate/low findings | listed, not failing: exceljs, uuid |
-| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 124 ms |
+| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 123 ms |
 | SEC User-Agent with contact | "AnalystTools/0.1 (educational test app; contact karimidriss068@gmail.com)" on all 24 requests |
 | SEC 429 handling | sec_rate_limited after 3 tries with back-off 7.3s |
 | no SEC request bypasses the limiter | 6 other fetch call sites, none targets sec.gov |
@@ -235,18 +237,18 @@ None.
 | desktop.no_horizontal_overflow | scrollWidth 1280 at 1280px |
 | desktop.peer_toggle | excluded LLY: included 3 -> 2 |
 | desktop.assumption_edit | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |
-| desktop.verification_panel | 170 numbers, 146 SEC links |
+| desktop.verification_panel | 171 numbers, 147 SEC links |
 | desktop.coverage_panel | 25 metrics; 19 found, 6 derived, 0 not available; silent gaps: 0. |
-| desktop.source_links | 47 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
-| desktop.word_download | JNJ_quick_memo_2026-10-16.docx 83 KB, zip header ok |
+| desktop.source_links | 54 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
+| desktop.word_download | JNJ_quick_memo_2026-10-16.docx 85 KB, zip header ok |
 | desktop.browser_errors | none |
 | mobile.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-16 |
 | mobile.no_horizontal_overflow | scrollWidth 390 at 390px |
 | mobile.peer_toggle | excluded LLY: included 3 -> 2 |
 | mobile.assumption_edit | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |
-| mobile.verification_panel | 170 numbers, 146 SEC links |
+| mobile.verification_panel | 171 numbers, 147 SEC links |
 | mobile.coverage_panel | 25 metrics; 19 found, 6 derived, 0 not available; silent gaps: 0. |
-| mobile.source_links | 47 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
+| mobile.source_links | 54 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
 | mobile.browser_errors | none |
 | desktop.page:/ | title "Analyst Tools — Turn any ticker into a c", 7 nav links, scrollWidth 1280 |
 | desktop.page:/memo | title "Generate a research memo — Analyst Tools", 7 nav links, scrollWidth 1280 |
@@ -292,8 +294,8 @@ None.
 | Check | Evidence |
 |---|---|
 | F1 What's going well | 5 items, e.g. Innovative Medicine / Oncology: revenue $25.4B, +22.1% vs prior year, 26.9% of revenue. |
-| F1 What's getting worse | 5 items, e.g. STELARA (Immunology): revenue $6.1B, -41.3%, 6.5% of revenue. |
-| F1 Key debate / what drives the stock | 3 items, e.g. The share price implies 13.5% annual growth for years 1-5, against a 5.6% revenue CAGR over the last 3 fiscal years (this uses PLACEHOLDER WACC and terminal growth, so treat the gap as a question, not a conclusion). |
+| F1 What's getting worse | 5 items, e.g. Q3 2026 GAAP diluted EPS $0.09 vs $2.12 a year earlier (-95.8%). The largest reconciling item between GAAP and adjusted net earnings in the company's own table is "Litigation related", $5.5B. |
+| F1 Key debate / what drives the stock | 3 items, e.g. The share price implies 13.4% annual growth for years 1-5, against a 5.6% revenue CAGR over the last 3 fiscal years (this uses PLACEHOLDER WACC and terminal growth, so treat the gap as a question, not a conclusion). |
 | F2 Major drugs / device businesses with growth | 5 contributors: DARZALEX, TREMFYA, CARVYKTI |
 | F2 Contribution to total growth | DARZALEX: 3.02 pp of 6.0% total growth |
 | F2 Link to profit and cash flow | 2 segments with profit / capex / D&A |
@@ -311,12 +313,12 @@ None.
 | F4 R&D not too low | $14,665M = 15.6% of revenue |
 | F5 No over/undervalued label on placeholders | call=null; placeholders=true |
 | F5 Which assumptions lead to which outcome | 5x5 grid at WACC 9.0% |
-| F5 Plain-words reverse DCF | At $256.82 the price implies 13.5% a year for 5 years (then fading to 2.5% by year 10) at a 9.0% discount rate (PLACEHOL |
+| F5 Plain-words reverse DCF | At $256.11 the price implies 13.4% a year for 5 years (then fading to 2.5% by year 10) at a 9.0% discount rate (PLACEHOL |
 | F5 Editable assumptions kept | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |
-| F6 Extreme valuations handled | P/E: n=3, 2 negative, 2 extreme excluded; limits {"ev_to_ebitda":60,"pe_ratio":80,"ev_to_revenue":30}; median+IQR |
+| F6 Extreme valuations handled | P/E: n=9, 0 negative, 2 extreme excluded; limits {"ev_to_ebitda":60,"pe_ratio":80,"ev_to_revenue":30}; median+IQR |
 | F6 Outliers listed and toggleable | excluded LLY: included 3 -> 2 |
-| F6 Similar business mix and growth | 8 peers scored; mix measured for 1, "not measured" for the rest |
-| F6 Visible "why this peer" | 7 included peers each with 4+ reasons |
+| F6 Similar business mix and growth | 17 peers scored; mix measured for 1, "not measured" for the rest |
+| F6 Visible "why this peer" | 11 included peers each with 5+ reasons |
 | F7 What changed in latest quarter | sales MATCH, eps MATCH |
 | F7 Banner when newer results exist | Newer results exist: the Q3 2026 earnings release was filed on 2026-10-13 (8-K 0000200406-26-000189), after th |
 | F7 Reported vs adjusted, GAAP-to-adjusted gap | 9 reconciling items; reported + items = adjusted: true |
@@ -325,6 +327,19 @@ None.
 | F7 Does it change the outlook | Guidance table: 5 of 5 items raised, 0 lowered, 0 unchanged versus July 29, 2026. |
 | Keep Sources shown | 14 section source lines; 0 [F] without a link |
 | Keep Honest "not found" | coverage silent gaps 0; 0 not-found lines, all coded |
+
+### Director review fixes (live JNJ deep memo)
+
+| Check | Evidence |
+|---|---|
+| opening story | getting worse #1: "Q3 2026 GAAP diluted EPS $0.09 vs $2.12 a year earlier (-95.8%). The largest reconciling item between GAAP and adjusted net earnings in the company's own table "; plausibility flags in "check the data": 2, in "getting worse": 0 |
+| peers | included LLY,MRK,PFE,ABBV,BMY,ABT,TEVA,REGN,MDT,SYK,ISRG; PFE included; MedTech segment peers MDT,SYK,ISRG; animal-health/tiny/oversized among included: 0/0/0; excluded with reason: VTRS,BHC,ZTS,OGN,MDLN,MMM |
+| NM in peer tables | 2 peer multiple(s) above the NM limits (60/80/30) in this run; printed as a number: 0 |
+| dividend per share | FY2025: reported $5.14, derived $5.10; newest-year cell in the table: "$5.14" |
+| approvals list | 14 rows, 0 not product+indication:  |
+| balance-sheet tag and share counts | balance-sheet rows tagged [F]: 5/5; share-count row: "Diluted shares (weighted) / FY ended 2025-12-28 / 2,429M shares / FOUND / WeightedAverageN" |
+| acquisitions cash consistent | section 6 vs capital-allocation table, relative differences: 0.00%, 0.00%, 0.00% |
+| verification headline | 188 figures are sourced to a filing; 26% of them also independently cross-checked. 8 other figures are not from a filing (price, rate and beta from secondary feeds, or an estimate) and are not counted in that percentage. |
 
 ### Preview deployment
 

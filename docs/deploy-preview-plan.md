@@ -169,3 +169,9 @@ Nothing here has promoted a preview, so production is untouched. If a later prom
 - `npm run audit` (local): 246 PASS, 0 FAIL, 3 NOT VERIFIED. `npm run audit -- --base <preview>`: 242 PASS, 0 FAIL, 3 NOT VERIFIED.
 - Checked on the preview: `/api/memo?info=version` returns 0.4.0; JNJ moat stage returns acquisition history (Shockwave Medical, sourced); PLD financials resolve through the co-registrant filing.
 - Note: an earlier local audit run showed 4 FAILs (`ERR_NETWORK_IO_SUSPENDED`, timeouts, runtime ~7,950 s). The Mac had gone to sleep mid-run. Re-run under `caffeinate`: 0 FAIL in 2 minutes. No check was changed.
+
+## Preview 4 (director review of the live JNJ deep memo: seven fixes)
+- URL: https://analyst-tools-3b3krciat-karimidriss068-cells-projects.vercel.app (target preview, no alias), version 0.4.0. Production unchanged: `dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn`, version 0.3.0. Nothing promoted, nothing pushed.
+- `npm run audit` (local): 255 PASS, 0 FAIL, 3 NOT VERIFIED. `npm run audit -- --base <preview>`: 251 PASS, 0 FAIL, 3 NOT VERIFIED. The 3 NOT VERIFIED are the same as before (Excel formula recalculation, Word/Acrobat rendering, 10-K snapshot freshness; the preview run lists the 8-figure check instead of snapshot freshness because it reads local snapshots).
+- The audit has a new group, "Director review fixes (live JNJ deep memo)": 8 checks on a live deep memo; all PASS on both runs.
+- Rollback is unchanged: see "Rollback note" above.

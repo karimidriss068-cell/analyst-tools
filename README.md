@@ -2,8 +2,8 @@
 
 <!-- AUDIT-RESULT -->
 > ## Final audit result (v0.4.0, `npm run audit`, 2026-10-16, branch `director-release`)
-> **Local checkout: 246 PASS, 0 FAIL, 3 NOT VERIFIED** (249 checks), report [docs/audits/release-audit.md](docs/audits/release-audit.md).
-> **Vercel preview: 242 PASS, 0 FAIL, 3 NOT VERIFIED** (245 checks; `npm run audit -- --base <preview url>`), report [docs/audits/release-audit-preview.md](docs/audits/release-audit-preview.md).
+> **Local checkout: 255 PASS, 0 FAIL, 3 NOT VERIFIED** (258 checks), report [docs/audits/release-audit.md](docs/audits/release-audit.md).
+> **Vercel preview: 251 PASS, 0 FAIL, 3 NOT VERIFIED** (254 checks; `npm run audit -- --base <preview url>`), report [docs/audits/release-audit-preview.md](docs/audits/release-audit-preview.md).
 > The 3 NOT VERIFIED are not counted as passes: (1) Excel formula results were not recalculated (no spreadsheet engine here); (2) the Word and PDF files were validated structurally and as images, not opened in Word or Acrobat; (3) the eight-figure accuracy check reads 10-K snapshots taken on 2026-10-15 and does not re-download.
 > **Preview only, production untouched.** Production runs a different line of development; two of its server features (successor-registrant merging, cover-page share counts) are now ported, boutique auto-fill is not. See [docs/deploy-preview-plan.md](docs/deploy-preview-plan.md) and [docs/deploy/live-features.md](docs/deploy/live-features.md).
 <!-- /AUDIT-RESULT -->
