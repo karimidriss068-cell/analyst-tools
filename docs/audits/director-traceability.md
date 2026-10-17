@@ -1,6 +1,6 @@
 # Director feedback traceability (re-checked by `npm run audit`)
 
-Branch `director-release`. Re-checked 2026-10-16 by `npm run audit` against live JNJ deep memo.
+Branch `director-release`. Re-checked 2026-10-17 by `npm run audit` against live JNJ deep memo.
 
 Evidence key: **T** = offline test (`npm test`, JNJ fixtures in `test/fixtures/jnj`); **L** = live local run for JNJ (real SEC data, memo JSON + DOCX inspected);
 **B** = browser-driven test of `memo.html` (none exist yet); **M** = multi-ticker (none yet).
@@ -27,7 +27,7 @@ Evidence key: **T** = offline test (`npm test`, JNJ fixtures in `test/fixtures/j
 | F4 | R&D not too low | `rdTotal` tag chain + plausibility | `test/jnj-phase1.js`, `test/plausibility.js` (T) | $14,665M = 15.6% of revenue | **PASS** |  |
 | F5 | No over/undervalued label on placeholders | `model.js valuationCall`; `assemble`; docmodel; xlsx formula | `test/valuation-labels.js` (T) | call=null; placeholders=true | **PASS** |  |
 | F5 | Which assumptions lead to each outcome | `valuationCall.outcomes` (text lines) | `test/valuation-labels.js` (T) | L: growth >= 15.7% or WACC <= 6.6% => undervalued | PARTIAL | text, not a table; no "what must happen in the business" translation |
-| F5 | Plain-words reverse DCF | `model.js reverseSummary` | `test/decision.js` (T) | At $255.60 the price implies 13.4% a year for 5 years (then fading to 2.5% by year 10) at a 9.0% discount rate (PLACEHOL | **PASS** |  |
+| F5 | Plain-words reverse DCF | `model.js reverseSummary` | `test/decision.js` (T) | At $255.56 the price implies 13.4% a year for 5 years (then fading to 2.5% by year 10) at a 9.0% discount rate (PLACEHOL | **PASS** |  |
 | F5 | Editable assumptions kept | `memo.html #atab` | none automated | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" | **PASS** |  |
 | F6 | Extreme valuations handled | `peerstats.js` NM thresholds, median/IQR | `test/peerstats.js` (T) | P/E: n=9, 0 negative, 2 extreme excluded; limits {"ev_to_ebitda":60,"pe_ratio":80,"ev_to_revenue":30}; median+IQR | **PASS** |  |
 | F6 | Outliers listed and toggleable | `peer-toggle` table in `memo.html`; `exclude`/`include` params | `test/peerstats.js`; `test/smoke-browser.js` (unticks a peer, Refresh valuation, asserts row state and statistics) | excluded LLY: included 3 -> 2 | **PASS** |  |

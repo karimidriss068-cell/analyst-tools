@@ -267,6 +267,22 @@ test('"N figures are sourced to a filing; X% also independently cross-checked", 
   assert.ok(render(m).includes(h.headline));
 });
 
+console.log('\n8 credit line');
+test('"Made by Karim Idriss" is on the site footer and in the HTML, Word, PDF and Excel exports', async () => {
+  assert.match(fs.readFileSync(path.join(__dirname, '..', 'public', 'app.js'), 'utf8'), /Made by Karim Idriss/);
+  const m = jnj(), st = sanitizeSettings({});
+  const model = sector.injectDoc(D.build(m, st, { prior: null }), m);
+  assert.ok(renderHtml(model, m, st).includes('Made by Karim Idriss'));
+  const JSZip = require('jszip');
+  const dz = await JSZip.loadAsync(await require('../lib/memo/render-docx').renderDocx(model, m, st));
+  const foot = await Promise.all(Object.keys(dz.files).filter(n => /footer/.test(n)).map(n => dz.file(n).async('string')));
+  assert.ok(foot.some(x => x.includes('Made by Karim Idriss')));
+  const xz = await JSZip.loadAsync(await require('../lib/memo/render-xlsx').renderXlsx(m, st));
+  const sheets = await Promise.all(Object.keys(xz.files).filter(n => /worksheets\/sheet\d+\.xml$/.test(n)).map(n => xz.file(n).async('string')));
+  assert.ok(sheets.some(x => x.includes('Made by Karim Idriss')));
+  assert.ok(/Made by Karim Idriss/.test(fs.readFileSync(path.join(__dirname, '..', 'lib', 'memo', 'render-pdf.js'), 'utf8')));
+});
+
 (async () => {
   for (const [n, fn] of queue) {
     try { await fn(); console.log('  PASS', n); pass++; } catch (e) { console.error('  FAIL', n, '-', e.message); fail++; }

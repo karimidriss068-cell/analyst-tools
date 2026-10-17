@@ -1,6 +1,6 @@
 # Release audit
 
-Generated 2026-10-16 20:04:53 UTC by `npm run audit` (2.3 min). Branch `director-release`, commit 4cc59a9.
+Generated 2026-10-17 15:16:49 UTC by `npm run audit` (2.4 min). Branch `director-release`, commit 6344583.
 
 **Result: PASS** - 256 PASS, 0 FAIL, 3 NOT VERIFIED (259 checks).
 
@@ -106,7 +106,7 @@ None.
 | test/coregistrant.js | 6 passed |
 | test/acquisitions.js | 9 passed |
 | test/cover-shares.js | 10 passed |
-| test/director-fixes.js | 20 passed |
+| test/director-fixes.js | 21 passed |
 | test/da-revenue.js | 9 passed |
 | test/valuation-views.js | 28 passed |
 | test/release.js | 15 passed |
@@ -154,9 +154,9 @@ None.
 | xom-quick.html: 13 numbered sections and every number in the rendered text is tagged | 171 KB |
 | jpm-quick.xlsx: no error cells | 18 formulas, 0 error values stored |
 | cvx-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
-| ko-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 | wmt-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 | xom-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
+| ko-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 | jnj-deep.xlsx: no error cells | 919 formulas, 0 error values stored |
 | o-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 
@@ -167,7 +167,7 @@ None.
 | tracked file names | 521 tracked files: no .env, key, archive or certificate files |
 | tracked file contents | no key, token or private-key patterns |
 | no AlphaSense material | no tracked source or test file mentions it |
-| git history | 38 commits, all added lines scanned: no secret patterns |
+| git history | 41 commits, all added lines scanned: no secret patterns |
 | .gitignore | covers .env, node_modules, *.tgz |
 | API key name absent from browser code | 16 files in public/ do not reference it |
 | npm audit | info 0, low 0, moderate 2, high 0, critical 0; 167 dependencies |
@@ -231,16 +231,16 @@ None.
 | test/smoke-browser.js | JNJ flow, drivers, release tables, peer toggle (desktop) |
 | test/smoke-phase4.js | settings NM limits -> memo -> 13-section tagged preview |
 | test/smoke-phase5.js | click-to-source, verification, coverage, AI off/on (mock) |
-| desktop.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-16 |
+| desktop.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-17 |
 | desktop.no_horizontal_overflow | scrollWidth 1280 at 1280px |
 | desktop.peer_toggle | excluded LLY: included 3 -> 2 |
 | desktop.assumption_edit | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |
 | desktop.verification_panel | 172 numbers, 147 SEC links |
 | desktop.coverage_panel | 25 metrics; 19 found, 6 derived, 0 not available; silent gaps: 0. |
 | desktop.source_links | 54 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
-| desktop.word_download | JNJ_quick_memo_2026-10-16.docx 85 KB, zip header ok |
+| desktop.word_download | JNJ_quick_memo_2026-10-17.docx 85 KB, zip header ok |
 | desktop.browser_errors | none |
-| mobile.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-16 |
+| mobile.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-17 |
 | mobile.no_horizontal_overflow | scrollWidth 390 at 390px |
 | mobile.peer_toggle | excluded LLY: included 3 -> 2 |
 | mobile.assumption_edit | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |
@@ -311,7 +311,7 @@ None.
 | F4 R&D not too low | $14,665M = 15.6% of revenue |
 | F5 No over/undervalued label on placeholders | call=null; placeholders=true |
 | F5 Which assumptions lead to which outcome | 5x5 grid at WACC 9.0% |
-| F5 Plain-words reverse DCF | At $255.60 the price implies 13.4% a year for 5 years (then fading to 2.5% by year 10) at a 9.0% discount rate (PLACEHOL |
+| F5 Plain-words reverse DCF | At $255.56 the price implies 13.4% a year for 5 years (then fading to 2.5% by year 10) at a 9.0% discount rate (PLACEHOL |
 | F5 Editable assumptions kept | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |
 | F6 Extreme valuations handled | P/E: n=9, 0 negative, 2 extreme excluded; limits {"ev_to_ebitda":60,"pe_ratio":80,"ev_to_revenue":30}; median+IQR |
 | F6 Outliers listed and toggleable | excluded LLY: included 3 -> 2 |
