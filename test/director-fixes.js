@@ -283,6 +283,58 @@ test('"Made by Karim Idriss" is on the site footer and in the HTML, Word, PDF an
   assert.ok(/Made by Karim Idriss/.test(fs.readFileSync(path.join(__dirname, '..', 'lib', 'memo', 'render-pdf.js'), 'utf8')));
 });
 
+console.log('\n9 one peer set at every depth');
+test('revenue mix (deep only) changes the similarity text but never who is included, so statistics are identical with and without it', async () => {
+  const orig = { rfe: sec.resolveFilerEntity, sf: sec.secFetch, gf: xbrl.getFundamentals, gp: prices.getPrices, pp: peers.pickPeers };
+  sec.resolveFilerEntity = async t => ({ ticker: t, cik: t, name: T[t].name });
+  sec.secFetch = async () => '<html></html>';
+  xbrl.getFundamentals = stubFundamentals;
+  prices.getPrices = async t => ({ price: T[t].px, asOf: '2026-10-15', source: 'stub' });
+  const pool = { 2834: ['LLY', 'MRK', 'PFE', 'ABBV', 'BMY', 'BHC', 'ZTS', 'ONC', 'ABT'] };
+  peers.pickPeers = async ({ sic, n }) => ({ peers: (pool[sic] || []).slice(0, n).map(tk => ({ ticker: tk, name: T[tk].name, cik: tk, size: T[tk].rev * 1e6, sic_match: 'exact SIC ' + sic })), sizeLabel: 'stub', candidates: 9, widened: false, targetSize: 97929e6 });
+  delete require.cache[require.resolve('../lib/comps')];
+  const { buildComps } = require('../lib/comps');
+  try {
+    const run = opts => buildComps({ ticker: 'JNJ', maxPeers: 8, extra: 6, ...opts });
+    const plain = await run({});
+    // a deep run whose revenue mix would, if it counted, push every peer below the similarity cut-off
+    const jnjMix = [{ label: 'Oncology', share: 0.5 }, { label: 'Immunology', share: 0.5 }];
+    const deep = await run({ targetMix: jnjMix, mixProvider: async () => [{ label: 'Retail banking', share: 1 }] });
+    const inc = c => c.peers.filter(p => p.included).map(p => p.ticker).sort().join();
+    assert.equal(inc(plain), inc(deep));
+    for (const k of ['ev_to_ebitda', 'pe_ratio', 'ev_to_revenue']) for (const f of ['n', 'median', 'q1', 'q3']) assert.equal(plain.stats_peers_only[k][f], deep.stats_peers_only[k][f], k + '.' + f);
+    assert.ok(deep.peers.some(p => p.why && p.why.some(w => /revenue mix not measured|revenue-mix overlap/.test(w))), 'the mix still appears as information at deep');
+  } finally { sec.resolveFilerEntity = orig.rfe; sec.secFetch = orig.sf; xbrl.getFundamentals = orig.gf; prices.getPrices = orig.gp; peers.pickPeers = orig.pp; delete require.cache[require.resolve('../lib/comps')]; }
+});
+test('excluding a peer removes it; the next candidate is not pulled in to replace it (the page also sends screened peers as excluded, which must not hold a place)', async () => {
+  const orig = { rfe: sec.resolveFilerEntity, sf: sec.secFetch, gf: xbrl.getFundamentals, gp: prices.getPrices, pp: peers.pickPeers };
+  sec.resolveFilerEntity = async t => ({ ticker: t, cik: t, name: T[t].name });
+  sec.secFetch = async () => '<html></html>';
+  xbrl.getFundamentals = stubFundamentals;
+  prices.getPrices = async t => ({ price: T[t].px, asOf: '2026-10-15', source: 'stub' });
+  const pool = { 2834: ['LLY', 'MRK', 'PFE', 'ABBV', 'BMY', 'BHC', 'ZTS', 'ONC', 'ABT'] };
+  peers.pickPeers = async ({ sic, n }) => ({ peers: (pool[sic] || []).slice(0, n).map(tk => ({ ticker: tk, name: T[tk].name, cik: tk, size: T[tk].rev * 1e6, sic_match: 'exact SIC ' + sic })), sizeLabel: 'stub', candidates: 9, widened: false, targetSize: 97929e6 });
+  delete require.cache[require.resolve('../lib/comps')];
+  const { buildComps } = require('../lib/comps');
+  try {
+    const inc = c => c.peers.filter(p => p.included).map(p => p.ticker);
+    const full = await buildComps({ ticker: 'JNJ', maxPeers: 5, extra: 6 });
+    assert.deepStrictEqual(inc(full), ['LLY', 'MRK', 'PFE', 'ABBV', 'BMY'], 'five used; ONC and ABT are beyond the limit');
+    const ex = await buildComps({ ticker: 'JNJ', maxPeers: 5, extra: 6, exclude: ['LLY', 'BHC', 'ZTS'] });
+    assert.deepStrictEqual(inc(ex), ['MRK', 'PFE', 'ABBV', 'BMY'], 'LLY is gone and nobody replaced it');
+    assert.equal(ex.peers.find(p => p.ticker === 'LLY').included, false);
+  } finally { sec.resolveFilerEntity = orig.rfe; sec.secFetch = orig.sf; xbrl.getFundamentals = orig.gf; prices.getPrices = orig.gp; peers.pickPeers = orig.pp; delete require.cache[require.resolve('../lib/comps')]; }
+});
+test('peer counts read "N considered, M used" per multiple, in quick and deep alike', () => {
+  for (const depth of ['quick', 'deep']) {
+    const m = jnj(); m.depth = depth;
+    const t = render(m);
+    const n = m.data.val.peers.length, ps = m.data.val.peer_stats;
+    assert.ok(t.includes(`EV/EBITDA ${n} considered, ${ps.ev_to_ebitda.n} used; P/E ${n} considered, ${ps.pe_ratio.n} used; EV/Revenue ${n} considered, ${ps.ev_to_revenue.n} used`), depth);
+    assert.ok(!/Peers n=/.test(t));
+  }
+});
+
 (async () => {
   for (const [n, fn] of queue) {
     try { await fn(); console.log('  PASS', n); pass++; } catch (e) { console.error('  FAIL', n, '-', e.message); fail++; }

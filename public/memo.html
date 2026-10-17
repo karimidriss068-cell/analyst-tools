@@ -386,7 +386,8 @@ function showPeerEditor(){
     sp.innerHTML='<b>'+esc(ticker)+'</b>'+(name?' <span style="color:#566057">'+esc(name.length>22?name.slice(0,22)+'\u2026':name)+'</span>':'')+' <a href="#" class="chip-x" style="color:#9b2226;text-decoration:none;font-weight:700;margin-left:2px" aria-label="remove '+esc(ticker)+'">\u00d7</a>';
     chips.appendChild(sp);
   }
-  for(const p of peers)addChip(p.ticker,p.name);
+  /* only peers the user supplied are pinned; an automatic set stays automatic (screens on, exclusions applied) when Refresh is pressed */
+  if(/^user-supplied/.test(method))for(const p of peers)addChip(p.ticker,p.name);
   chips.onclick=e=>{const a=e.target.closest('.chip-x');if(!a)return;e.preventDefault();a.closest('[data-t]').remove();refreshCandButtons()};
   function refreshCandButtons(){
     const set=new Set(selectedTickers());

@@ -628,6 +628,18 @@ function reviewFixes(memo, live) {
   chk('verification headline', () => { const h = (memo.verification && memo.verification.headline) || ''; return { ok: /^All \d+ figures are sourced to a filing; \d+% also independently cross-checked\.$/.test(h) || /^\d+ figures are sourced to a filing; \d+% of them also independently cross-checked\./.test(h), d: h || 'missing' }; });
 }
 
+// ---------------------------------------------------------------- K. quick and deep use one peer set (live)
+function quickDeepPeers() {
+  const G = 'Peers: quick and deep agree (live JNJ, JPM, XOM)';
+  const r = spawnSync(process.execPath, ['test/quick-deep-peers.js'], { cwd: root, encoding: 'utf8', timeout: 1500000, env: { ...process.env, SMOKE_PORT: '3947' } });
+  const lines = (r.stdout + r.stderr).split('\n');
+  for (const t of ['JNJ', 'JPM', 'XOM']) {
+    const l = lines.find(x => new RegExp('(PASS|FAIL) ' + t + ':').test(x));
+    if (!l) { fail(G, t, 'test produced no line: ' + (r.stderr || r.stdout).slice(0, 200)); continue; }
+    (/PASS/.test(l) ? pass : fail)(G, t, l.replace(/^\s*(PASS|FAIL) /, '').slice(0, 300));
+  }
+}
+
 // ---------------------------------------------------------------- report
 function report(meta) {
   const S = ['PASS', 'FAIL', 'NOT VERIFIED'];
@@ -694,6 +706,7 @@ function report(meta) {
     if (!memo) { memo = loadFixtures().find(f => /jnj/.test(f.name)).memo; src = 'frozen JNJ deep memo (live run unavailable)'; }
     const rows = await traceability(memo, browserRes);
     reviewFixes(memo, src.startsWith('live'));
+    if (wantLive) quickDeepPeers(); else for (const t of ['JNJ', 'JPM', 'XOM']) nv('Peers: quick and deep agree (live JNJ, JPM, XOM)', t, 'offline mode: reads live SEC and price data');
     if (!NOWRITE && src.startsWith('live') && !BASE) writeTraceability(rows, src);
     else if (!src.startsWith('live')) nv('Director traceability (F1-F7, live)', 'live output', 'no live memo could be produced in this run (' + memoWhy + '); rows above were checked against the frozen fixture and the traceability file was not updated');
     if (BASE) await previewChecks(base);

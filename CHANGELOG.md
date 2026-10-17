@@ -29,6 +29,9 @@ Built in response to a Wall Street director's review of the JNJ memo. Seven revi
 - **Smaller**: FY balance-sheet table tagged [F]; share counts printed without "$"; acquisitions cash was $17.5B (a rounded note figure) in one place and $17,541M in another: the finest-precision fact now wins everywhere.
 - **Verification headline**: "N figures are sourced to a filing; X% of them also independently cross-checked", with price / rate / beta figures and estimates counted apart instead of folded into N.
 
+### One peer set at every depth
+- Quick, standard and deep now select the same peers and report the same medians (they used to use 3, 5 and 8 peers, so one ticker had several medians). Revenue-mix overlap no longer decides inclusion. Peer counts read "17 considered, 8 used" per multiple. Test: `test/quick-deep-peers.js` (live JNJ, JPM, XOM; also run by the audit).
+
 ### Fixed
 - Operating profit, dividends, ROIC and R&D for JNJ (the director's four complaints): see `docs/before-after-jnj.md`.
 - R&D intensity read from a sub-line (0.1%) instead of total R&D.
