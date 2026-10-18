@@ -1,8 +1,8 @@
 # Release audit: preview deployment
 
-Run against **https://analyst-tools-c5366hy9g-karimidriss068-cells-projects.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
+Run against **https://analyst-tools-iiobtbglv-karimidriss068-cells-projects.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
 
-Generated 2026-10-18 13:01:29 UTC by `npm run audit` (3.6 min). Branch `director-release`, commit b0e28df.
+Generated 2026-10-18 13:14:31 UTC by `npm run audit` (3.7 min). Branch `director-release`, commit 175de2f.
 
 **Result: PASS** - 255 PASS, 0 FAIL, 3 NOT VERIFIED (258 checks).
 
@@ -168,15 +168,15 @@ None.
 
 | Check | Evidence |
 |---|---|
-| tracked file names | 522 tracked files: no .env, key, archive or certificate files |
+| tracked file names | 524 tracked files: no .env, key, archive or certificate files |
 | tracked file contents | no key, token or private-key patterns |
 | no AlphaSense material | no tracked source or test file mentions it |
-| git history | 43 commits, all added lines scanned: no secret patterns |
+| git history | 45 commits, all added lines scanned: no secret patterns |
 | .gitignore | covers .env, node_modules, *.tgz |
 | API key name absent from browser code | 16 files in public/ do not reference it |
 | npm audit | info 0, low 0, moderate 2, high 0, critical 0; 167 dependencies |
 | npm audit: moderate/low findings | listed, not failing: exceljs, uuid |
-| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 119 ms |
+| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 124 ms |
 | SEC User-Agent with contact | "AnalystTools/0.1 (educational test app; contact karimidriss068@gmail.com)" on all 24 requests |
 | SEC 429 handling | sec_rate_limited after 3 tries with back-off 7.3s |
 | no SEC request bypasses the limiter | 6 other fetch call sites, none targets sec.gov |
