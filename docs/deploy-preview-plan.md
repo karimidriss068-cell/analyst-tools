@@ -195,3 +195,9 @@ Nothing here has promoted a preview, so production is untouched. If a later prom
 - Audit with `--expect-prod dpl_7d3mvUmSLTWCDj7B45qv9V4hdoih`: 255 PASS, 0 FAIL, 3 NOT VERIFIED; the quick-vs-deep peer group passes 3 of 3 on production.
 - Lesson for the next promotion: take the expected id from `vercel inspect analyst-tools.vercel.app` after the alias is set, not from the preview.
 - Rollback target before this promotion: `dpl_5qmP9yGczj7St3c12yCma4fYuGJb` (0.4.0, previous peer logic); the original 0.3.0 production is still `dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn`.
+
+## Preview 5 (final build: no invented numbers) - NOT promoted
+- URL: https://analyst-tools-1ouskbh8u-karimidriss068-cells-projects.vercel.app (`dpl_5Cb3WQxFcGJbp8nYhitxtxAiukHp`, target preview, no alias). Production is unchanged: `dpl_7d3mvUmSLTWCDj7B45qv9V4hdoih` (previous 0.4.0 build).
+- `npm run audit` (local): 300 PASS, 0 FAIL, 3 NOT VERIFIED. Against the preview (`--expect-prod dpl_7d3mvUmS...`): 296 PASS, 0 FAIL, 3 NOT VERIFIED.
+- One-call memo timings on the preview (60 s limit): JNJ quick 14.6 s, standard 9.5 s, deep 20.0 s; PEP quick 8.9 s, standard 8.3 s, deep 8.7 s. Slowest single stage: valuation, 8.6 s. Word export of the JNJ deep memo took 15.9-28.0 s in two runs.
+- Awaiting "promote".
