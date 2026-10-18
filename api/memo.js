@@ -10,6 +10,9 @@
 // Nothing is stored. Settings (firm name, logo, labels) arrive with each request and are used only to render that response.
 const { wrap, sendJson, sendFile, q, readBody, ApiError, DISCLAIMER, baseUrl } = require('../lib/http');
 const { makeCtx, runStage, STAGES, DEPTH } = require('../lib/memo/stages');
+const { T, withDeadline } = require('../lib/timeouts');
+// resolving the ticker and reading the filing index must not hang the request either
+const ctxWithin = work => withDeadline(work, T.ctxDeadlineMs(), 'context_timeout', `SEC EDGAR did not answer within ${Math.round(T.ctxDeadlineMs() / 1000)} s while looking up the company; nothing was guessed. Try again in a minute.`);
 const { assemble, VERSION } = require('../lib/memo/assemble');
 const { sanitizeSettings } = require('../lib/memo/settings');
 const { diffSnapshots } = require('../lib/memo/diff');
@@ -63,7 +66,7 @@ function assumptionsFromQuery(p) {
 
 async function runAllStages(ticker, depth, peers, provider, exclude = '', include = '', nm = null) {
   let ctx;
-  try { ctx = await makeCtx({ ticker, depth, peers, provider, exclude, include, nm }); } catch (e) { if (e && e.code === 'provider_not_implemented') throw new ApiError(501, e.code, e.message); throw e; }
+  try { ctx = await ctxWithin(() => makeCtx({ ticker, depth, peers, provider, exclude, include, nm })); } catch (e) { if (e && e.code === 'provider_not_implemented') throw new ApiError(501, e.code, e.message); throw e; }
   const modules = {};
   await Promise.all(STAGES.map(async st => { try { modules[st] = await runStage(st, ctx); } catch (e) { modules[st] = { module: st, ok: false, error: e.message }; } }));
   return modules;
@@ -101,7 +104,7 @@ module.exports = wrap(async (req, res) => {
     const b = post ? await body(req) : {};
     const ticker = tickerOf(b.ticker || p.ticker), depth = depthOf(b.depth || p.depth);
     let ctx;
-    try { ctx = await makeCtx({ ticker, depth, peers: peersOf(b.peers || p.peers), exclude: peersOf(b.exclude || p.exclude), include: peersOf(b.include || p.include), nm: b.nm || p.nm || null, provider: p.provider }); } catch (e) { if (e && e.code === 'provider_not_implemented') throw new ApiError(501, e.code, e.message); throw e; }
+    try { ctx = await ctxWithin(() => makeCtx({ ticker, depth, peers: peersOf(b.peers || p.peers), exclude: peersOf(b.exclude || p.exclude), include: peersOf(b.include || p.include), nm: b.nm || p.nm || null, provider: p.provider })); } catch (e) { if (e && e.code === 'provider_not_implemented') throw new ApiError(501, e.code, e.message); throw e; }
     let out;
     try { out = await runStage(stage, ctx); } catch (e) { if (e instanceof ApiError) throw e; out = { module: stage, ok: false, error: e.message, counts: { verified: 0, total: 0, notfound: 0 }, numbers: [], checks: [], gaps: [], sources: [] }; }
     return sendJson(res, 200, { ...out, ticker, depth, disclaimer: DISCLAIMER });
