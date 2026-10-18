@@ -201,3 +201,10 @@ Nothing here has promoted a preview, so production is untouched. If a later prom
 - `npm run audit` (local): 300 PASS, 0 FAIL, 3 NOT VERIFIED. Against the preview (`--expect-prod dpl_7d3mvUmS...`): 296 PASS, 0 FAIL, 3 NOT VERIFIED.
 - One-call memo timings on the preview (60 s limit): JNJ quick 14.6 s, standard 9.5 s, deep 20.0 s; PEP quick 8.9 s, standard 8.3 s, deep 8.7 s. Slowest single stage: valuation, 8.6 s. Word export of the JNJ deep memo took 15.9-28.0 s in two runs.
 - Awaiting "promote".
+
+## Production promotion 2026-10-18 (0.5.0: hard limits, final build)
+- Conditions checked before promoting: audit 0 FAIL (local 305 PASS / 0 FAIL / 3 NOT VERIFIED; preview `nd44itvr4` 301 / 0 / 3); slowest of five runs 22.5 s (limit 45 s); no user-visible "director", "Epoch" or "TD" in the served files or in the HTML, Word, PDF and Excel memos (the 3 remaining "director" strings are server code that parses filings: `lib/digest.js`, `lib/memo/docmodel.js`, `lib/memo/insiders.js`).
+- Timings on the preview, five runs each, under `caffeinate -dimsu` on AC power, no sleep event in the macOS log during the window: Realty Income quick memo 8.3-9.3 s; Realty Income deep memo 8.4-11.7 s; JNJ deep Word export 15.9-22.5 s.
+- `vercel promote` of preview `nd44itvr4` built production deployment `dpl_3asWqynqALivqN9hGaVi9SYPLuVe` (`lk2oqffuz`); `vercel alias set` pointed `analyst-tools.vercel.app` at it. `vercel inspect analyst-tools.vercel.app` confirmed that id, target production, version 0.5.0.
+- `npm run audit -- --base https://analyst-tools.vercel.app --expect-prod dpl_3asWqynqALivqN9hGaVi9SYPLuVe`: 301 PASS, 0 FAIL, 3 NOT VERIFIED.
+- **Rollback target**: `dpl_7d3mvUmSLTWCDj7B45qv9V4hdoih` (0.4.0, `gd1h8kphy`): `vercel rollback https://analyst-tools-gd1h8kphy-karimidriss068-cells-projects.vercel.app`, or `vercel alias set` with that URL; audit with `--expect-prod dpl_7d3mvUmSLTWCDj7B45qv9V4hdoih --expect-prod-version 0.4.0`. The original 0.3.0 is `dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn`.
