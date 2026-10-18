@@ -1,10 +1,10 @@
 # Release audit: preview deployment
 
-Run against **https://analyst-tools.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
+Run against **https://analyst-tools-c5366hy9g-karimidriss068-cells-projects.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
 
-Generated 2026-10-16 21:04:57 UTC by `npm run audit` (2.8 min). Branch `director-release`, commit 638864c.
+Generated 2026-10-18 13:01:29 UTC by `npm run audit` (3.6 min). Branch `director-release`, commit b0e28df.
 
-**Result: PASS** - 252 PASS, 0 FAIL, 3 NOT VERIFIED (255 checks).
+**Result: PASS** - 255 PASS, 0 FAIL, 3 NOT VERIFIED (258 checks).
 
 Three outcomes only. **NOT VERIFIED** means the audit could not establish the result; each carries the reason and is never counted as PASS.
 
@@ -21,6 +21,7 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | Browser (memo.html) | 58 | 0 | 0 |
 | Director traceability (F1-F7, live) | 34 | 0 | 0 |
 | Director review fixes (live JNJ deep memo) | 8 | 0 | 0 |
+| Peers: quick and deep agree (live JNJ, JPM, XOM) | 3 | 0 | 0 |
 | Preview deployment | 3 | 0 | 0 |
 | Accuracy (figures vs the 10-K's own statements) | 0 | 0 | 1 |
 
@@ -109,7 +110,7 @@ None.
 | test/coregistrant.js | 6 passed |
 | test/acquisitions.js | 9 passed |
 | test/cover-shares.js | 10 passed |
-| test/director-fixes.js | 20 passed |
+| test/director-fixes.js | 24 passed |
 | test/da-revenue.js | 9 passed |
 | test/valuation-views.js | 28 passed |
 | test/release.js | 15 passed |
@@ -158,8 +159,8 @@ None.
 | jpm-quick.xlsx: no error cells | 18 formulas, 0 error values stored |
 | cvx-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 | ko-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
-| xom-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 | wmt-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
+| xom-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 | jnj-deep.xlsx: no error cells | 919 formulas, 0 error values stored |
 | o-quick.xlsx: no error cells | 919 formulas, 0 error values stored |
 
@@ -167,15 +168,15 @@ None.
 
 | Check | Evidence |
 |---|---|
-| tracked file names | 521 tracked files: no .env, key, archive or certificate files |
+| tracked file names | 522 tracked files: no .env, key, archive or certificate files |
 | tracked file contents | no key, token or private-key patterns |
 | no AlphaSense material | no tracked source or test file mentions it |
-| git history | 39 commits, all added lines scanned: no secret patterns |
+| git history | 43 commits, all added lines scanned: no secret patterns |
 | .gitignore | covers .env, node_modules, *.tgz |
 | API key name absent from browser code | 16 files in public/ do not reference it |
 | npm audit | info 0, low 0, moderate 2, high 0, critical 0; 167 dependencies |
 | npm audit: moderate/low findings | listed, not failing: exceljs, uuid |
-| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 124 ms |
+| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 119 ms |
 | SEC User-Agent with contact | "AnalystTools/0.1 (educational test app; contact karimidriss068@gmail.com)" on all 24 requests |
 | SEC 429 handling | sec_rate_limited after 3 tries with back-off 7.3s |
 | no SEC request bypasses the limiter | 6 other fetch call sites, none targets sec.gov |
@@ -234,22 +235,22 @@ None.
 | test/smoke-browser.js | JNJ flow, drivers, release tables, peer toggle (desktop) |
 | test/smoke-phase4.js | settings NM limits -> memo -> 13-section tagged preview |
 | test/smoke-phase5.js | click-to-source, verification, coverage, AI off/on (mock) |
-| desktop.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-16 |
+| desktop.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-18 |
 | desktop.no_horizontal_overflow | scrollWidth 1280 at 1280px |
-| desktop.peer_toggle | excluded LLY: included 3 -> 2 |
+| desktop.peer_toggle | excluded LLY: included 11 -> 10 |
 | desktop.assumption_edit | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |
 | desktop.verification_panel | 171 numbers, 147 SEC links |
 | desktop.coverage_panel | 25 metrics; 19 found, 6 derived, 0 not available; silent gaps: 0. |
-| desktop.source_links | 54 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
-| desktop.word_download | JNJ_quick_memo_2026-10-16.docx 85 KB, zip header ok |
+| desktop.source_links | 51 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
+| desktop.word_download | JNJ_quick_memo_2026-10-18.docx 85 KB, zip header ok |
 | desktop.browser_errors | none |
-| mobile.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-16 |
+| mobile.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-18 |
 | mobile.no_horizontal_overflow | scrollWidth 390 at 390px |
-| mobile.peer_toggle | excluded LLY: included 3 -> 2 |
+| mobile.peer_toggle | excluded LLY: included 11 -> 10 |
 | mobile.assumption_edit | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |
 | mobile.verification_panel | 171 numbers, 147 SEC links |
 | mobile.coverage_panel | 25 metrics; 19 found, 6 derived, 0 not available; silent gaps: 0. |
-| mobile.source_links | 54 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
+| mobile.source_links | 51 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
 | mobile.browser_errors | none |
 | desktop.page:/ | title "Analyst Tools — Turn any ticker into a c", 7 nav links, scrollWidth 1280 |
 | desktop.page:/memo | title "Generate a research memo — Analyst Tools", 7 nav links, scrollWidth 1280 |
@@ -317,7 +318,7 @@ None.
 | F5 Plain-words reverse DCF | At $255.56 the price implies 13.4% a year for 5 years (then fading to 2.5% by year 10) at a 9.0% discount rate (PLACEHOL |
 | F5 Editable assumptions kept | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |
 | F6 Extreme valuations handled | P/E: n=9, 0 negative, 2 extreme excluded; limits {"ev_to_ebitda":60,"pe_ratio":80,"ev_to_revenue":30}; median+IQR |
-| F6 Outliers listed and toggleable | excluded LLY: included 3 -> 2 |
+| F6 Outliers listed and toggleable | excluded LLY: included 11 -> 10 |
 | F6 Similar business mix and growth | 17 peers scored; mix measured for 1, "not measured" for the rest |
 | F6 Visible "why this peer" | 11 included peers each with 5+ reasons |
 | F7 What changed in latest quarter | sales MATCH, eps MATCH |
@@ -341,6 +342,14 @@ None.
 | balance-sheet tag and share counts | balance-sheet rows tagged [F]: 5/5; share-count row: "Diluted shares (weighted) / FY ended 2025-12-28 / 2,429M shares / FOUND / WeightedAverageN" |
 | acquisitions cash consistent | section 6 vs capital-allocation table, relative differences: 0.00%, 0.00%, 0.00% |
 | verification headline | 188 figures are sourced to a filing; 26% of them also independently cross-checked. 8 other figures are not from a filing (price, rate and beta from secondary feeds, or an estimate) and are not counted in that percentage. |
+
+### Peers: quick and deep agree (live JNJ, JPM, XOM)
+
+| Check | Evidence |
+|---|---|
+| JNJ | JNJ: 17 considered, included 11; medians EV/EBITDA 19.33, P/E 30.53, EV/Rev 4.82 (n 11/9/11) identical at quick and deep |
+| JPM | JPM: 14 considered, included 7; medians EV/EBITDA null, P/E 11.83, EV/Rev null (n 0/7/0) identical at quick and deep |
+| XOM | XOM: 10 considered, included 4; medians EV/EBITDA 8.59, P/E 18.06, EV/Rev 1.65 (n 3/4/4) identical at quick and deep |
 
 ### Preview deployment
 
