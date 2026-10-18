@@ -188,3 +188,10 @@ Nothing here has promoted a preview, so production is untouched. If a later prom
 - JNJ and XOM html / docx / pdf / xlsx exports returned HTTP 200 on production.
 - Deleted previews gid8ertbe, lslzfxhz2, nh41wq6bo (all confirmed target preview first).
 - **Rollback target is now** `dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn` (0.3.0), URL `https://analyst-tools-f5sml22gq-karimidriss068-cells-projects.vercel.app`. Use `vercel rollback` or `vercel alias set <that url> analyst-tools.vercel.app`, then audit with `--expect-prod dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn` (the default).
+
+## Production promotion 2026-10-18 (peer fix, credit line only in the site footer)
+- Promoted preview `dpl_DMUAFvXCeyWXQ1UyPYHGsVBpKgX9` (`iiobtbglv`). `vercel promote` builds a NEW production deployment, so production is `dpl_7d3mvUmSLTWCDj7B45qv9V4hdoih` (`gd1h8kphy`), not the preview's id; `vercel alias set` was then run for `analyst-tools.vercel.app`. Version 0.4.0.
+- Audit with `--expect-prod dpl_DMUAFvXC...` (the preview's id): 254 PASS, 1 FAIL, 3 NOT VERIFIED. The one FAIL was the production-id check ("production is dpl_7d3mvUmS..., expected dpl_DMUAFvXC..."): an audit-state mismatch, because promote assigns a new id. No rollback.
+- Audit with `--expect-prod dpl_7d3mvUmSLTWCDj7B45qv9V4hdoih`: 255 PASS, 0 FAIL, 3 NOT VERIFIED; the quick-vs-deep peer group passes 3 of 3 on production.
+- Lesson for the next promotion: take the expected id from `vercel inspect analyst-tools.vercel.app` after the alias is set, not from the preview.
+- Rollback target before this promotion: `dpl_5qmP9yGczj7St3c12yCma4fYuGJb` (0.4.0, previous peer logic); the original 0.3.0 production is still `dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn`.
