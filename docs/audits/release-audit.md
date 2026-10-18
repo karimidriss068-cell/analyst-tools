@@ -1,6 +1,6 @@
 # Release audit
 
-Generated 2026-10-17 16:49:12 UTC by `npm run audit` (4.1 min). Branch `director-release`, commit 3c6ddb9.
+Generated 2026-10-18 13:09:43 UTC by `npm run audit` (4.2 min). Branch `director-release`, commit b04ecfa.
 
 **Result: PASS** - 259 PASS, 0 FAIL, 3 NOT VERIFIED (262 checks).
 
@@ -165,15 +165,15 @@ None.
 
 | Check | Evidence |
 |---|---|
-| tracked file names | 521 tracked files: no .env, key, archive or certificate files |
+| tracked file names | 524 tracked files: no .env, key, archive or certificate files |
 | tracked file contents | no key, token or private-key patterns |
 | no AlphaSense material | no tracked source or test file mentions it |
-| git history | 42 commits, all added lines scanned: no secret patterns |
+| git history | 44 commits, all added lines scanned: no secret patterns |
 | .gitignore | covers .env, node_modules, *.tgz |
 | API key name absent from browser code | 16 files in public/ do not reference it |
 | npm audit | info 0, low 0, moderate 2, high 0, critical 0; 167 dependencies |
 | npm audit: moderate/low findings | listed, not failing: exceljs, uuid |
-| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 123 ms |
+| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 124 ms |
 | SEC User-Agent with contact | "AnalystTools/0.1 (educational test app; contact karimidriss068@gmail.com)" on all 24 requests |
 | SEC 429 handling | sec_rate_limited after 3 tries with back-off 7.3s |
 | no SEC request bypasses the limiter | 6 other fetch call sites, none targets sec.gov |
@@ -232,16 +232,16 @@ None.
 | test/smoke-browser.js | JNJ flow, drivers, release tables, peer toggle (desktop) |
 | test/smoke-phase4.js | settings NM limits -> memo -> 13-section tagged preview |
 | test/smoke-phase5.js | click-to-source, verification, coverage, AI off/on (mock) |
-| desktop.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-17 |
+| desktop.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-18 |
 | desktop.no_horizontal_overflow | scrollWidth 1280 at 1280px |
 | desktop.peer_toggle | excluded LLY: included 11 -> 10 |
 | desktop.assumption_edit | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |
 | desktop.verification_panel | 172 numbers, 147 SEC links |
 | desktop.coverage_panel | 25 metrics; 19 found, 6 derived, 0 not available; silent gaps: 0. |
 | desktop.source_links | 51 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
-| desktop.word_download | JNJ_quick_memo_2026-10-17.docx 85 KB, zip header ok |
+| desktop.word_download | JNJ_quick_memo_2026-10-18.docx 85 KB, zip header ok |
 | desktop.browser_errors | none |
-| mobile.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-17 |
+| mobile.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-18 |
 | mobile.no_horizontal_overflow | scrollWidth 390 at 390px |
 | mobile.peer_toggle | excluded LLY: included 11 -> 10 |
 | mobile.assumption_edit | base growth 12%, WACC 8%: "Weighted DCF / share$194.37" -> "Weighted DCF / share$249.41" |

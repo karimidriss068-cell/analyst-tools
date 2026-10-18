@@ -1,6 +1,6 @@
 # Director feedback traceability (re-checked by `npm run audit`)
 
-Branch `director-release`. Re-checked 2026-10-17 by `npm run audit` against live JNJ deep memo.
+Branch `director-release`. Re-checked 2026-10-18 by `npm run audit` against live JNJ deep memo.
 
 Evidence key: **T** = offline test (`npm test`, JNJ fixtures in `test/fixtures/jnj`); **L** = live local run for JNJ (real SEC data, memo JSON + DOCX inspected);
 **B** = browser-driven test of `memo.html` (none exist yet); **M** = multi-ticker (none yet).

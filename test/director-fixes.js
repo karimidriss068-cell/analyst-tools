@@ -267,20 +267,42 @@ test('"N figures are sourced to a filing; X% also independently cross-checked", 
   assert.ok(render(m).includes(h.headline));
 });
 
+// text of a PDF made by pdf-lib: inflate every stream and decode the hex strings shown by Tj, in drawing order
+function pdfText(bytes) {
+  const zlib = require('zlib'), raw = Buffer.from(bytes).toString('latin1'), out = [];
+  for (const m of raw.matchAll(/stream\r?\n([\s\S]*?)\r?\nendstream/g)) {
+    let t; try { t = zlib.inflateSync(Buffer.from(m[1], 'latin1')).toString('latin1'); } catch (e) { continue; }
+    // the letter-spaced footer line is drawn one glyph at a time, so the whole stream's glyphs are joined, in drawing order
+    out.push([...t.matchAll(/<([0-9A-Fa-f]+)>\s*Tj/g)].map(h => Buffer.from(h[1], 'hex').toString('latin1')).join(''));
+  }
+  return out.join('\n');
+}
 console.log('\n8 credit line');
-test('"Made by Karim Idriss" is on the site footer and in the HTML, Word, PDF and Excel exports', async () => {
-  assert.match(fs.readFileSync(path.join(__dirname, '..', 'public', 'app.js'), 'utf8'), /Made by Karim Idriss/);
+test('"Made by Karim Idriss" is in the site footer (every page loads it) and in NO memo format: HTML, Word, PDF, Excel', async () => {
+  const CREDIT = 'Made by Karim Idriss';
+  // site: the footer is built by app.js's AT.nav(), and every page calls it (test/smoke-pages.js checks the rendered footer on all 12 pages)
+  assert.ok(fs.readFileSync(path.join(__dirname, '..', 'public', 'app.js'), 'utf8').includes(CREDIT));
+  const pages = fs.readdirSync(path.join(__dirname, '..', 'public')).filter(f => f.endsWith('.html'));
+  assert.equal(pages.length, 12);
+  for (const f of pages) assert.ok(/AT\.nav\(/.test(fs.readFileSync(path.join(__dirname, '..', 'public', f), 'utf8')), f + ' does not build the site footer');
+  // memo outputs: not in any of them (also not in the metadata / properties)
   const m = jnj(), st = sanitizeSettings({});
   const model = sector.injectDoc(D.build(m, st, { prior: null }), m);
-  assert.ok(renderHtml(model, m, st).includes('Made by Karim Idriss'));
+  assert.ok(!renderHtml(model, m, st).includes(CREDIT), 'html');
   const JSZip = require('jszip');
-  const dz = await JSZip.loadAsync(await require('../lib/memo/render-docx').renderDocx(model, m, st));
-  const foot = await Promise.all(Object.keys(dz.files).filter(n => /footer/.test(n)).map(n => dz.file(n).async('string')));
-  assert.ok(foot.some(x => x.includes('Made by Karim Idriss')));
-  const xz = await JSZip.loadAsync(await require('../lib/memo/render-xlsx').renderXlsx(m, st));
-  const sheets = await Promise.all(Object.keys(xz.files).filter(n => /worksheets\/sheet\d+\.xml$/.test(n)).map(n => xz.file(n).async('string')));
-  assert.ok(sheets.some(x => x.includes('Made by Karim Idriss')));
-  assert.ok(/Made by Karim Idriss/.test(fs.readFileSync(path.join(__dirname, '..', 'lib', 'memo', 'render-pdf.js'), 'utf8')));
+  const allText = async buf => { const z = await JSZip.loadAsync(buf); return (await Promise.all(Object.keys(z.files).filter(n => !z.files[n].dir && /\.(xml|rels)$/.test(n)).map(n => z.file(n).async('string')))).join('\n'); };
+  assert.ok(!(await allText(await require('../lib/memo/render-docx').renderDocx(model, m, st))).includes(CREDIT), 'docx');
+  assert.ok(!(await allText(await require('../lib/memo/render-xlsx').renderXlsx(m, st))).includes(CREDIT), 'xlsx');
+  const pdf = await require('../lib/memo/render-pdf').renderPdf(model, m, st);
+  const { PDFDocument } = require('pdf-lib');
+  const doc = await PDFDocument.load(pdf.bytes);
+  assert.ok(!/Karim/.test(`${doc.getAuthor()} ${doc.getCreator()} ${doc.getProducer()} ${doc.getTitle()}`), 'pdf metadata');
+  // PDF page text is drawn as hex-coded glyph strings ("<52> Tj") inside compressed content streams: decode them, then search the text
+  assert.ok(!/karim/i.test(pdfText(pdf.bytes).replace(/\s+/g, '')), 'pdf page text');
+  // the extractor can see the footer: it finds the firm name that is drawn the same way
+  assert.ok(pdfText(pdf.bytes).replace(/\s+/g, '').toUpperCase().includes(sanitizeSettings({}).firm.replace(/\s+/g, '').slice(0, 12).toUpperCase()), 'extractor sees nothing');
+  // the source of the renderers has no credit string at all
+  for (const f of ['render-html.js', 'render-docx.js', 'render-pdf.js', 'render-xlsx.js']) assert.ok(!/Karim/.test(fs.readFileSync(path.join(__dirname, '..', 'lib', 'memo', f), 'utf8')), f);
 });
 
 console.log('\n9 one peer set at every depth');

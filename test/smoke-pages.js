@@ -33,8 +33,9 @@ const ASSETS = ['/favicon.svg', '/favicon-32.png', '/favicon-16.png', '/apple-to
           const sw = await pg.evaluate(() => document.documentElement.scrollWidth);
           const title = await pg.title();
           const nav = await pg.$$eval('#nav .links a', as => as.map(a => a.getAttribute('href')));
-          const ok = r.status() === 200 && !errs.length && !failed.length && sw <= vp.width + 2 && nav.length >= 6 && /Analyst Tools/.test(title);
-          check(`${name}.page:${p}`, ok, ok ? `title "${title.slice(0, 40)}", ${nav.length} nav links, scrollWidth ${sw}` : `HTTP ${r.status()} errors=${JSON.stringify(errs.slice(0, 2))} failed=${JSON.stringify(failed.slice(0, 2))} scrollWidth=${sw} title="${title}" nav=${nav.length}`);
+          const credit = await pg.$$eval('footer .fine', fs => fs.some(f => /Made by Karim Idriss/.test(f.textContent))); // site footer credit on every page
+          const ok = r.status() === 200 && !errs.length && !failed.length && sw <= vp.width + 2 && nav.length >= 6 && /Analyst Tools/.test(title) && credit;
+          check(`${name}.page:${p}`, ok, ok ? `title "${title.slice(0, 40)}", ${nav.length} nav links, scrollWidth ${sw}` : `HTTP ${r.status()} errors=${JSON.stringify(errs.slice(0, 2))} failed=${JSON.stringify(failed.slice(0, 2))} scrollWidth=${sw} title="${title}" nav=${nav.length} footerCredit=${credit}`);
         } catch (e) { check(`${name}.page:${p}`, false, e.message); }
         await pg.close();
       }
