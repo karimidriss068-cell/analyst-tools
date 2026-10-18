@@ -12,12 +12,13 @@ const concept = (t) => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures
 const fy = (arr, end) => arr.filter(o => o.end === end && o.form === '10-K' && o.fp === 'FY' && (Date.parse(o.end) - Date.parse(o.start)) / 864e5 > 340).pop().val;
 
 const ctxFor = fin => ({ cfg: { years: 5, item1: 400 }, ent: { ticker: 'JNJ' }, sub: jnjSub, rows: [], fin: async () => fin, tenK: async () => ({ ok: false, reason: 'offline' }), prov: { getFacts: async () => jnjFacts() }, src: c => ({ kind: 'sec', accn: c.accn }), formOf: () => '10-K', link: () => null, today: '2026-10-14' });
-let D, FIN, MOAT;
+let D, D0, FIN, MOAT;
 test('setup', async () => {
   const fin = applyPlausibility(buildFin(jnjFacts(), jnjSub, 5));
   FIN = (await stageFinancials(ctxFor(fin))).out;
   MOAT = (await stageMoat(ctxFor(fin))).out;
-  D = buildDecision({ fin: FIN, moat: MOAT, assumptions: M.sanitizeAssumptions(null, M.defaultAssumptions({ revCagr: 0.06, ltmGrowth: 0.05 })).assumptions, capm: null });
+  D = buildDecision({ fin: FIN, moat: MOAT, assumptions: M.sanitizeAssumptions({ scenarios: { base: { growth: 0.05, wacc: 0.085, tg: 0.02 } } }, M.defaultAssumptions()).assumptions, capm: null });
+  D0 = buildDecision({ fin: FIN, moat: MOAT, assumptions: M.sanitizeAssumptions(null, M.defaultAssumptions()).assumptions, capm: null });
 });
 console.log('\nItem 5: decision numbers');
 test('FY2025 free cash flow = operating cash flow - capex, from the fixture', () => {
@@ -50,26 +51,30 @@ test('net debt = total debt - cash & short-term investments, trend shown', () =>
   if (r.net_debt) assert.equal(r.net_debt.v, r.debt.v - r.cash.v);
   assert.ok(D.rows.some(x => x.net_debt));
 });
-test('ROIC vs cost of capital: spread uses the placeholder WACC and says so', () => {
+test('ROIC vs cost of capital: the spread uses the WACC the user set, and is empty when none is set', () => {
   const r = D.rows.find(x => x.roic);
   assert.ok(r, 'ROIC present now that operating income is derived');
-  assert.equal(D.cost_of_capital.basis, 'placeholder');
+  assert.equal(D.cost_of_capital.basis, 'user'); assert.equal(D.cost_of_capital.value, 0.085);
   assert.ok(Math.abs(r.roic_spread.v - (r.roic.v - D.cost_of_capital.value)) < 1e-12);
+  assert.strictEqual(D0.cost_of_capital, null, 'no WACC set: no cost of capital');
+  assert.ok(D0.rows.every(x => x.roic_spread == null), 'no WACC set: no ROIC spread');
+  assert.ok(D0.rows.some(x => x.roic), 'ROIC itself is a filed-figure ratio and stays');
 });
 test('a figure that is missing stays null with a reason (never invented)', () => {
-  const x = buildDecision({ fin: { years: [{ fy: 2025, end: '2025-12-28', netIncome: { v: 10, accn: 'a' }, dividends: null, fcf: null }] }, moat: null, assumptions: { scenarios: { base: { wacc: 0.09 } }, provenance: { base: { wacc: 'placeholder' } } } });
+  const x = buildDecision({ fin: { years: [{ fy: 2025, end: '2025-12-28', netIncome: { v: 10, accn: 'a' }, dividends: null, fcf: null }] }, moat: null, assumptions: { scenarios: { base: { wacc: 0.09 } }, provenance: { base: { wacc: 'user' } } } });
   assert.equal(x.rows[0].payout_fcf, null); assert.ok(x.rows[0].missing.includes('payout_fcf'));
 });
 
 console.log('\nItem 6: 3-year projection');
-const a = M.sanitizeAssumptions(null, M.defaultAssumptions({ revCagr: 0.06, ltmGrowth: 0.05 })).assumptions;
-test('projection is revenue x margin, three years, placeholders labelled', () => {
+const a = M.sanitizeAssumptions({ scenarios: { base: { growth: 0.05, wacc: 0.085, tg: 0.02 } } }, M.defaultAssumptions()).assumptions;
+test('projection is revenue x margin, three years, from your base-case growth and the filed LTM margin', () => {
   const p = M.projection3({ rev0: 100, fcf0: 20, assumptions: a });
   assert.equal(p.rows.length, 3);
   const g = a.scenarios.base.growth;
   assert.ok(Math.abs(p.rows[0].revenue - 100 * (1 + g)) < 1e-9);
   assert.ok(Math.abs(p.rows[0].fcf - p.rows[0].revenue * 0.20) < 1e-9);
-  assert.equal(p.basis, 'placeholder');
+  assert.equal(p.basis, 'base-case');
+  assert.equal(M.projection3({ rev0: 100, fcf0: 20, assumptions: M.sanitizeAssumptions(null, M.defaultAssumptions()).assumptions }).available, false, 'no growth set: no projection');
 });
 test('user growth/margin per year override the defaults and change the basis to user', () => {
   const p = M.projection3({ rev0: 100, fcf0: 20, assumptions: a, user: { growth: [0.10, 0.05, 0.0], margin: [0.22, 0.22, 0.21] } });
@@ -92,6 +97,6 @@ test('implied growth reproduces the price when re-inserted (price 200)', () => {
   const chk = M.dcf({ ...vm.base, g: vm.reverse.impliedGrowth, tg: b.tg, mT: vm.m0 + b.marginDelta, wacc: b.wacc }).perShare;
   assert.ok(Math.abs(chk - 200) < 0.01);
   const txt = M.reverseSummary(vm, 200, a);
-  assert.ok(/implies|implied/i.test(txt.headline) && /placeholder/i.test(txt.note), JSON.stringify(txt));
+  assert.ok(/implies|implied/i.test(txt.headline) && /your/i.test(txt.note) && !/placeholder/i.test(JSON.stringify(txt)), JSON.stringify(txt));
 });
 (async () => { let pass = 0, fail = 0; for (const [n, fn] of queue) { try { await fn(); if (n !== 'setup') console.log('  PASS', n); pass++; } catch (e) { console.error('  FAIL', n, '-', e.message); fail++; } } console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0); })();

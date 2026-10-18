@@ -1,0 +1,111 @@
+{
+ "as_of": "2026-10-15",
+ "source": "local memo run (quick depth): SEC XBRL + secondary price feed; values in USD",
+ "tickers": {
+  "JNJ": {
+   "price": 253.28,
+   "rev0": 97929000000,
+   "fcf0": 22244000000,
+   "debt": 49036000000,
+   "cash": 20758000000,
+   "shares": 2409898597,
+   "rev_cagr": 0.05599284954178807,
+   "rev_cagr_years": 3,
+   "ltm_growth": 0.08186519414497329,
+   "dividends": 12381000000,
+   "buybacks": 5953000000,
+   "revenue_history": [
+    {
+     "fy": 2025,
+     "revenue": 94193000000
+    },
+    {
+     "fy": 2024,
+     "revenue": 88821000000
+    },
+    {
+     "fy": 2023,
+     "revenue": 85159000000
+    },
+    {
+     "fy": 2022,
+     "revenue": 79990000000
+    },
+    {
+     "fy": 2021,
+     "revenue": 78740000000
+    }
+   ]
+  },
+  "ABBV": {
+   "price": 283.4,
+   "rev0": 64386000000,
+   "fcf0": 18210000000,
+   "debt": 70822000000,
+   "cash": 6569000000,
+   "shares": 1767117285,
+   "rev_cagr": 0.017525049181538188,
+   "rev_cagr_years": 3,
+   "ltm_growth": 0.11214628380727243,
+   "dividends": 11657000000,
+   "buybacks": 980000000,
+   "revenue_history": [
+    {
+     "fy": 2025,
+     "revenue": 61160000000
+    },
+    {
+     "fy": 2024,
+     "revenue": 56334000000
+    },
+    {
+     "fy": 2023,
+     "revenue": 54318000000
+    },
+    {
+     "fy": 2022,
+     "revenue": 58054000000
+    },
+    {
+     "fy": 2021,
+     "revenue": 56197000000
+    }
+   ]
+  },
+  "MSFT": {
+   "price": 539.44,
+   "rev0": 331839000000,
+   "fcf0": 66987000000,
+   "debt": 40294000000,
+   "cash": 76843000000,
+   "shares": 7425545491,
+   "rev_cagr": 0.1612397915820203,
+   "rev_cagr_years": 3,
+   "ltm_growth": 0.17788686799846665,
+   "dividends": 26445000000,
+   "buybacks": 22271000000,
+   "revenue_history": [
+    {
+     "fy": 2026,
+     "revenue": 331839000000
+    },
+    {
+     "fy": 2025,
+     "revenue": 281724000000
+    },
+    {
+     "fy": 2024,
+     "revenue": 245122000000
+    },
+    {
+     "fy": 2023,
+     "revenue": 211915000000
+    },
+    {
+     "fy": 2022,
+     "revenue": 198270000000
+    }
+   ]
+  }
+ }
+}

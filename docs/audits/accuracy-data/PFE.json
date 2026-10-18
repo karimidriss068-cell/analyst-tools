@@ -1,0 +1,130 @@
+{
+  "ticker": "PFE",
+  "filing": {
+    "form": "10-K",
+    "accession": "0000078003-26-000026",
+    "period": "2025-12-31",
+    "filed": "2026-02-26",
+    "file": "10-k-0000078003-26-000026.htm",
+    "sha256": "87d48a0fdda3f17e11448e6ae3b3a9f633f4e086e5ea407519d868ed31c9589e",
+    "exhibits": []
+  },
+  "tool_period_end": "2025-12-31",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 62579000000,
+      "filing_row": "Total revenues",
+      "where": "Item 8, Consolidated Statements of Operations Pfizer Inc (table #114), row \"Total revenues\"",
+      "status": "MATCH",
+      "filing_value": 62579000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 14244000000,
+      "filing_row": "Total revenues 62579 less Cost of sales 16067, Selling, informational and administrative expenses 13794, Research and development expenses 10437, Acquired in-process research and development expenses 1613, Amortization of intangible assets 4874, Restructuring charges and certain acquisition-related costs 1550",
+      "where": "Item 8, income statement: no operating-income line is presented",
+      "status": "EXPLAINED",
+      "note": "Filing does not present operating income. Independent build from the statement's own rows: Total revenues 62579 less Cost of sales 16067, Selling, informational and administrative expenses 13794, Research and development expenses 10437, Acquired in-process research and development expenses 1613, Amortization of intangible assets 4874, Restructuring charges and certain acquisition-related costs 1550 = 14,244 (millions). Tool value is DERIVED (Operating income (derived) = pretax income - non-operating items presented on the income statement (Other (income)/deductions net) = 7,520 - (-6,724) = 14,244 USD m). Pre-tax income row \"Income from continuing operations before provision/(benefit) for taxes on income\" 7520 vs tool 7520 -> MATCH.",
+      "filing_value": 14244000000
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 7771000000,
+      "filing_row": "Net income attributable to Pfizer Inc. common shareholders",
+      "where": "Item 8, Consolidated Statements of Operations Pfizer Inc (table #114), row \"Net income attributable to Pfizer Inc. common shareholders\"",
+      "status": "MATCH",
+      "filing_value": 7771000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 1.36,
+      "filing_row": "Net income attributable to Pfizer Inc. common shareholders (under \"Earnings per common share--diluted :\")",
+      "where": "Item 8, Consolidated Statements of Operations Pfizer Inc (table #114), header section",
+      "status": "MATCH",
+      "filing_value": 1.36,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 11704000000,
+      "filing_row": "Net cash provided by/(used in) operating activities",
+      "where": "Item 8, Consolidated Statements of Cash Flows Pfizer Inc (table #122), row \"Net cash provided by/(used in) operating activities\"",
+      "status": "MATCH",
+      "filing_value": 11704000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": 2629000000,
+      "filing_row": "Purchases of property, plant and equipment",
+      "where": "Item 8, Consolidated Statements of Cash Flows Pfizer Inc (table #122), row \"Purchases of property, plant and equipment\"",
+      "status": "MATCH",
+      "filing_value": -2629000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 1.72,
+      "filing_row": "Cash dividends declared, per share: $ 1.72",
+      "where": "Item 8, table #120 (amount in equity-statement label)",
+      "status": "MATCH",
+      "filing_value": 1.72,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 64795000000,
+      "filing_row": "Short-term borrowings, including current portion of long-term debt: 2025-$ 2,997 ; 2024-$ 3,747 = 3154 + Long-term debt = 61641",
+      "where": "Item 8, Consolidated Balance Sheets Pfizer Inc (table #118), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 64795000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 114,
+      "heading": "Consolidated Statements of Operations Pfizer Inc",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 32
+    },
+    "balance": {
+      "table_index": 118,
+      "heading": "Consolidated Balance Sheets Pfizer Inc",
+      "years": [
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 42
+    },
+    "cashflow": {
+      "table_index": 122,
+      "heading": "Consolidated Statements of Cash Flows Pfizer Inc",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 47
+    }
+  },
+  "notes": []
+}

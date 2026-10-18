@@ -1,0 +1,130 @@
+{
+  "ticker": "T",
+  "filing": {
+    "form": "10-K",
+    "accession": "0000732717-26-000120",
+    "period": "2025-12-31",
+    "filed": "2026-02-09",
+    "file": "10-k-0000732717-26-000120.htm",
+    "sha256": "dc6c6fdded82ce79b1c12306bd8d67139eedd44cc0b15505cf09723351ef6ade",
+    "exhibits": []
+  },
+  "tool_period_end": "2025-12-31",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 125648000000,
+      "filing_row": "Total operating revenues",
+      "where": "Item 8, income statement (table #70), row \"Total operating revenues\"",
+      "status": "MATCH",
+      "filing_value": 125648000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 24162000000,
+      "filing_row": "Operating Income",
+      "where": "Item 8, income statement (table #70), row \"Operating Income\"",
+      "status": "MATCH",
+      "filing_value": 24162000000,
+      "delta": 0
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 21953000000,
+      "filing_row": "Net Income Attributable to AT&T",
+      "where": "Item 8, income statement (table #70), row \"Net Income Attributable to AT&T\"",
+      "status": "MATCH",
+      "filing_value": 21953000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 3.04,
+      "filing_row": "Diluted Earnings Per Share Attributable to Common Stock",
+      "where": "Item 8, income statement (table #70), row label",
+      "status": "MATCH",
+      "filing_value": 3.04,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 40284000000,
+      "filing_row": "Net Cash Provided by Operating Activities",
+      "where": "Item 8, consolidated financial statements (table #76), row \"Net Cash Provided by Operating Activities\"",
+      "status": "MATCH",
+      "filing_value": 40284000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": 20842000000,
+      "filing_row": "Capital expenditures",
+      "where": "Item 8, consolidated financial statements (table #76), row \"Capital expenditures\"",
+      "status": "MATCH",
+      "filing_value": -20842000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 1.11,
+      "filing_row": "Common stock dividends ($ 1.11 , $ 1.11 and $ 1.11 per share in 2025, 2024 and 2023)",
+      "where": "Item 8, table #78 (amount in equity-statement label)",
+      "status": "MATCH",
+      "filing_value": 1.11,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 136100000000,
+      "filing_row": "Debt maturing within one year = 9011 + Long-Term Debt = 127089",
+      "where": "Item 8, consolidated financial statements (table #74), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 136100000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 70,
+      "heading": null,
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 29
+    },
+    "balance": {
+      "table_index": 74,
+      "heading": "consolidated financial statements",
+      "years": [
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 46
+    },
+    "cashflow": {
+      "table_index": 76,
+      "heading": "consolidated financial statements",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 49
+    }
+  },
+  "notes": []
+}

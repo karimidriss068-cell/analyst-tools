@@ -1,0 +1,130 @@
+{
+  "ticker": "UNH",
+  "filing": {
+    "form": "10-K",
+    "accession": "0000731766-26-000062",
+    "period": "2025-12-31",
+    "filed": "2026-03-02",
+    "file": "10-k-0000731766-26-000062.htm",
+    "sha256": "137c618708b9bb6536b61c1f92bbf64f4ab2fcf1f03d93ef82eb3051af1b2c3a",
+    "exhibits": []
+  },
+  "tool_period_end": "2025-12-31",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 447567000000,
+      "filing_row": "Total revenues",
+      "where": "Item 8, Consolidated Statements of Operations (table #22), row \"Total revenues\"",
+      "status": "MATCH",
+      "filing_value": 447567000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 18964000000,
+      "filing_row": "Earnings from operations",
+      "where": "Item 8, Consolidated Statements of Operations (table #22), row \"Earnings from operations\"",
+      "status": "MATCH",
+      "filing_value": 18964000000,
+      "delta": 0
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 12056000000,
+      "filing_row": "Net earnings attributable to UnitedHealth Group common shareholders",
+      "where": "Item 8, Consolidated Statements of Operations (table #22), row \"Net earnings attributable to UnitedHealth Group common shareholders\"",
+      "status": "MATCH",
+      "filing_value": 12056000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 13.23,
+      "filing_row": "Diluted",
+      "where": "Item 8, Consolidated Statements of Operations (table #22), row label",
+      "status": "MATCH",
+      "filing_value": 13.23,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 19697000000,
+      "filing_row": "Cash flows from operating activities",
+      "where": "Item 8, Consolidated Statements of Cash Flows (table #25), row \"Cash flows from operating activities\"",
+      "status": "MATCH",
+      "filing_value": 19697000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": 3622000000,
+      "filing_row": "Purchases of property, equipment and capitalized software",
+      "where": "Item 8, Consolidated Statements of Cash Flows (table #25), row \"Purchases of property, equipment and capitalized software\"",
+      "status": "MATCH",
+      "filing_value": -3622000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 8.73,
+      "filing_row": "Cash dividends paid on common shares ($ 8.73 per share)",
+      "where": "Item 8, table #24 (amount in equity-statement label)",
+      "status": "MATCH",
+      "filing_value": 8.73,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 78389000000,
+      "filing_row": "Short-term borrowings and current maturities of long-term debt = 6069 + Long-term debt, less current maturities = 72320",
+      "where": "Item 8, Consolidated Balance Sheets (table #21), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 78389000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 22,
+      "heading": "Consolidated Statements of Operations",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 29
+    },
+    "balance": {
+      "table_index": 21,
+      "heading": "Consolidated Balance Sheets",
+      "years": [
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 38
+    },
+    "cashflow": {
+      "table_index": 25,
+      "heading": "Consolidated Statements of Cash Flows",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 51
+    }
+  },
+  "notes": []
+}

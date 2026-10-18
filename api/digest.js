@@ -1,6 +1,6 @@
 'use strict';
 const { wrap, sendJson, readBody, q, ApiError, DISCLAIMER } = require('../lib/http');
-const { resolveTicker, getFacts, getSubmissions, filingUrl } = require('../lib/sec');
+const { resolveFilerEntity, getFacts, getSubmissions, filingUrl } = require('../lib/sec');
 const { latestFiling, docText } = require('../lib/filings');
 const { analyseText } = require('../lib/digest');
 const { keyNumbers } = require('../lib/quarterly');
@@ -22,7 +22,7 @@ module.exports = wrap(async (req, res) => {
   const out = { ok: true, mode: transcript ? 'transcript' : 'filing', source: {}, how_to_use: 'This API returns structured EVIDENCE (quotes, counts, XBRL numbers). An LLM (e.g. a Custom GPT) should write the narrative summary from these fields and cite the quotes; it must not add numbers that are not present here.' };
   let ticker = null, ent = null, asOf = p.as_of && /^\d{4}-\d{2}-\d{2}$/.test(p.as_of) ? p.as_of : null;
   if (p.as_of && !asOf) throw new ApiError(400, 'bad_as_of', 'as_of must be YYYY-MM-DD (cap for the quarter the call discussed).');
-  if (p.ticker) { ent = await resolveTicker(p.ticker); ticker = ent.ticker; }
+  if (p.ticker) { ent = await resolveFilerEntity(p.ticker); ticker = ent.ticker; }
 
   let text, isTranscript = false;
   if (transcript) {

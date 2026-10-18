@@ -20,13 +20,15 @@
   const jset = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
 
   /* ---------- settings (firm branding) ---------- */
-  AT.DEFAULT_SETTINGS = { firm: '', analyst: '', accent: '#b08d57', logo: '', ratings: { under: 'Undervalued', fair: 'Fairly valued', over: 'Overvalued' }, disclaimer: '', depth: 'standard', template: 'default' };
+  AT.DEFAULT_SETTINGS = { firm: '', analyst: '', accent: '#b08d57', logo: '', ratings: { under: 'Undervalued', fair: 'Fairly valued', over: 'Overvalued' }, disclaimer: '', depth: 'standard', template: 'full', nm: { ev_ebitda: 60, pe: 80, ev_rev: 30 } };
+  // user-editable "not meaningful" limits for peer multiples (Settings); sent to the server as EV/EBITDA,P/E,EV/Revenue
+  AT.nmParam = () => { const n = AT.settings.get().nm || {}; const d = AT.DEFAULT_SETTINGS.nm; const v = (x, k) => (isFinite(Number(x)) && Number(x) >= 1 && Number(x) <= 1000 ? Number(x) : d[k]); return [v(n.ev_ebitda, 'ev_ebitda'), v(n.pe, 'pe'), v(n.ev_rev, 'ev_rev')].join(','); };
   AT.settings = {
-    get() { const s = jget(LS.settings, {}); const o = { ...AT.DEFAULT_SETTINGS, ...s, ratings: { ...AT.DEFAULT_SETTINGS.ratings, ...(s.ratings || {}) } }; if (!/^#[0-9a-f]{6}$/i.test(o.accent) || o.accent.toLowerCase() === '#1f3a5f') o.accent = AT.DEFAULT_SETTINGS.accent; /* #1f3a5f was the pre-redesign default */ return o; },
+    get() { const s = jget(LS.settings, {}); const o = { ...AT.DEFAULT_SETTINGS, ...s, ratings: { ...AT.DEFAULT_SETTINGS.ratings, ...(s.ratings || {}) } }; if (!['full', 'default', 'boutique'].includes(o.template)) o.template = 'full'; /* settings saved under an older template name */ if (!/^#[0-9a-f]{6}$/i.test(o.accent) || o.accent.toLowerCase() === '#1f3a5f') o.accent = AT.DEFAULT_SETTINGS.accent; /* #1f3a5f was the pre-redesign default */ return o; },
     set(s) { return jset(LS.settings, s); },
     clear() { localStorage.removeItem(LS.settings); },
     // what is actually sent to the server with a render request (logo is a data URL, <=200 KB, sent per request, never stored)
-    forRequest(withLogo = true) { const s = AT.settings.get(); const o = { firm: s.firm, analyst: s.analyst, accent: s.accent, ratings: s.ratings, disclaimer: s.disclaimer, template: s.template === 'boutique' ? 'boutique' : 'default' }; if (withLogo && s.logo) o.logo = s.logo; return o; },
+    forRequest(withLogo = true) { const s = AT.settings.get(); const o = { firm: s.firm, analyst: s.analyst, accent: s.accent, ratings: s.ratings, disclaimer: s.disclaimer, template: ['default', 'boutique'].includes(s.template) ? s.template : 'full' }; if (withLogo && s.logo) o.logo = s.logo; return o; },
   };
   AT.peerSets = {
     get() { return jget(LS.peers, {}); },
@@ -85,16 +87,20 @@
   /* ---------- nav / footer ---------- */
   const MARK = '<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><circle cx="17" cy="17" r="16"/><circle cx="17" cy="17" r="12.5" stroke-opacity=".45"/><path d="M10.5 24 17 9l6.5 15M13 19.2h8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   AT.nav = function (active) {
-    const links = [['/memo', 'Memo'], ['/compare', 'Compare'], ['/watchlist', 'Watchlist'], ['/portfolio', 'Portfolio'], ['/how-it-works', 'How it works'], ['/tools', 'Tools']];
+    const links = [['/memo', 'Memo'], ['/compare', 'Compare'], ['/watchlist', 'Watchlist'], ['/portfolio', 'Portfolio'], ['/tools', 'Tools'], ['/how-it-works', 'How it works'], ['/settings', 'Settings']];
     const s = AT.settings.get();
     AT.applyAccent(s.accent);
     const el = document.createElement('div'); el.className = 'nav'; el.id = 'nav';
-    el.innerHTML = '<div class="w"><a class="brand" href="/"><i>' + MARK + '</i><span>' + esc(s.firm || 'Analyst Tools') + '</span></a><button class="burger" aria-label="Menu" aria-expanded="false">Menu</button><div class="links">' + links.map(([h, t]) => '<a href="' + h + '"' + (h === active ? ' class="on" aria-current="page"' : '') + '>' + t + '</a>').join('') + '</div></div>';
+    el.innerHTML = '<div class="w"><a class="brand" href="/"><i>' + MARK + '</i><span>' + esc(s.firm || 'Analyst Tools') + '</span></a><button class="burger" aria-label="Menu" aria-controls="navlinks" aria-expanded="false">Menu</button><div class="links" id="navlinks">' + links.map(([h, t]) => '<a href="' + h + '"' + (h === active ? ' class="on" aria-current="page"' : '') + '>' + t + '</a>').join('') + '</div></div>';
     document.body.insertBefore(el, document.body.firstChild);
+    // skip link to the main landmark (merged from the live site)
+    document.querySelectorAll('a.skip').forEach(a => a.remove());
+    const mainEl = document.querySelector('main');
+    if (mainEl) { if (!mainEl.id) mainEl.id = 'main'; mainEl.setAttribute('tabindex', '-1'); const sk = document.createElement('a'); sk.className = 'skip'; sk.href = '#' + mainEl.id; sk.textContent = 'Skip to content'; document.body.insertBefore(sk, el); }
     el.querySelector('.burger').onclick = () => { el.classList.toggle('open'); el.querySelector('.burger').setAttribute('aria-expanded', el.classList.contains('open')); };
     const f = document.createElement('footer');
     const fl = [['/memo', 'Generate memo'], ['/compare', 'Compare companies'], ['/watchlist', 'Watchlist'], ['/portfolio', 'Portfolio review'], ['/tools', 'More tools'], ['/how-it-works', 'How it works'], ['/accuracy', 'Accuracy audit'], ['/settings', 'Settings'], ['/docs', 'Docs'], ['/claude', 'Claude chat'], ['/privacy', 'Privacy']];
-    f.innerHTML = '<div class="w"><div class="fgrid"><div><div class="fbrand">' + MARK + '<span>' + esc(s.firm || 'Analyst Tools') + '</span></div><p class="tag">Turn a ticker into a cited research memo.</p><p><b style="color:var(--gold-l);font-weight:600">Not investment advice.</b> For educational/informational use only. Data from SEC EDGAR and free public feeds may be delayed, incomplete or wrong; verify every figure against the cited filing.</p><p>Narrative is rule-based and labeled; nothing is invented — what cannot be found is shown as “not found”, with the reason.</p></div><nav class="flinks" aria-label="Footer">' + fl.map(([h, t]) => '<a href="' + h + '">' + t + '</a>').join('') + '</nav></div><div class="fine"><span>© 2026 Analyst Tools · Test build by Karim Idriss</span><span>Sources: <b>SEC EDGAR</b> · free public feeds · no AI model calls</span></div></div>';
+    f.innerHTML = '<div class="w"><div class="fgrid"><div><div class="fbrand">' + MARK + '<span>' + esc(s.firm || 'Analyst Tools') + '</span></div><p class="tag">Turn a ticker into a cited research memo.</p><p><b style="color:var(--gold-l);font-weight:600">Not investment advice.</b> For educational/informational use only. Data from SEC EDGAR and free public feeds may be delayed, incomplete or wrong; verify every figure against the cited filing.</p><p>Narrative is rule-based and labeled; nothing is invented — what cannot be found is shown as “not found”, with the reason.</p></div><nav class="flinks" aria-label="Footer">' + fl.map(([h, t]) => '<a href="' + h + '">' + t + '</a>').join('') + '</nav></div><div class="fine"><span>© 2026 Analyst Tools · Made by Karim Idriss</span><span>Sources: <b>SEC EDGAR</b> · free public feeds · no AI model calls</span></div></div>';
     document.body.appendChild(f);
     AT.reveal();
   };
@@ -127,7 +133,7 @@
       onStage && onStage(key, 'run');
       const t0 = Date.now(); let res = null, lastErr = null;
       for (let attempt = 0; attempt < 2 && !res; attempt++) {
-        try { res = await AT.api('/api/memo?stage=' + key, { method: 'POST', body: { ticker, depth, peers: peers || '' } }); } catch (e) { lastErr = e; if (e.status && e.status < 500 && e.status !== 429) break; }
+        try { res = await AT.api('/api/memo?stage=' + key, { method: 'POST', body: { ticker, depth, peers: peers || '', nm: AT.nmParam() } }); } catch (e) { lastErr = e; if (e.status && e.status < 500 && e.status !== 429) break; }
       }
       if (!res) { modules[key] = { module: key, ok: false, error: lastErr ? lastErr.message : 'failed' }; onStage && onStage(key, 'bad', { error: lastErr && lastErr.message, ms: Date.now() - t0 }); if (key === 'filings' && lastErr && lastErr.status === 404) throw lastErr; if (key === 'filings' && lastErr && lastErr.status === 400) throw lastErr; continue; }
       modules[key] = res; v += res.counts.verified; t += res.counts.total;
@@ -139,7 +145,7 @@
   AT.assemble = async function ({ ticker, depth, modules, assumptions, sector }) { const j = await AT.api('/api/memo?stage=assemble', { method: 'POST', body: { ticker, depth, modules, assumptions, sector: sector || 'auto' } }); return j.memo; };
 
   /* ---------- downloads ---------- */
-  const EXT = { docx: 'docx', pdf: 'pdf', xlsx: 'xlsx', json: 'json', snapshot: 'snapshot.json' };
+  const EXT = { docx: 'docx', pdf: 'pdf', xlsx: 'xlsx', json: 'json', snapshot: 'snapshot.json', html: 'html' };
   AT.render = async function (format, memo, { prior, settings } = {}) {
     const r = await AT.api('/api/memo?format=' + format, { method: 'POST', body: { memo, settings: settings || AT.settings.forRequest(), prior: prior || undefined }, raw: true, timeout: 70000 });
     if (!r.ok) { const j = await r.json().catch(() => null); throw new Error((j && j.error && j.error.message) || 'Render failed (HTTP ' + r.status + ')'); }
@@ -174,6 +180,7 @@
     px: (v) => (v == null || !isFinite(v) ? 'n/a' : '$' + Number(v).toFixed(2)),
     pct: (v, d = 1) => (v == null || !isFinite(v) ? 'n/a' : (v * 100).toFixed(d) + '%'),
     x: (v, d = 1) => (v == null || !isFinite(v) ? 'n/a' : Number(v).toFixed(d) + 'x'),
+    n1: (v) => (v == null || !isFinite(v) ? 'n/a' : Number(v).toFixed(1)),
   };
 
   /* ---------- URL (share link) helpers ---------- */

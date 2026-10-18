@@ -1,0 +1,130 @@
+{
+  "ticker": "HD",
+  "filing": {
+    "form": "10-K",
+    "accession": "0001628280-26-019436",
+    "period": "2026-02-01",
+    "filed": "2026-03-18",
+    "file": "10-k-0001628280-26-019436.htm",
+    "sha256": "a376e40f9700a4668aff7940b0a551ffef40bad2c05ed2ef1be96fb7c6219be2",
+    "exhibits": []
+  },
+  "tool_period_end": "2026-02-01",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 164683000000,
+      "filing_row": "Net sales",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF EARNINGS (table #61), row \"Net sales\"",
+      "status": "MATCH",
+      "filing_value": 164683000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 20890000000,
+      "filing_row": "Operating income",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF EARNINGS (table #61), row \"Operating income\"",
+      "status": "MATCH",
+      "filing_value": 20890000000,
+      "delta": 0
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 14156000000,
+      "filing_row": "Net earnings",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF EARNINGS (table #61), row \"Net earnings\"",
+      "status": "MATCH",
+      "filing_value": 14156000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 14.23,
+      "filing_row": "Diluted earnings per share",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF EARNINGS (table #61), row label",
+      "status": "MATCH",
+      "filing_value": 14.23,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 16325000000,
+      "filing_row": "Net cash provided by operating activities",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF CASH FLOWS (table #67), row \"Net cash provided by operating activities\"",
+      "status": "MATCH",
+      "filing_value": 16325000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": 3679000000,
+      "filing_row": "Capital expenditures",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF CASH FLOWS (table #67), row \"Capital expenditures\"",
+      "status": "MATCH",
+      "filing_value": -3679000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 9.2,
+      "filing_row": "Cash dividends per share",
+      "where": "Item 8, table #119 (table row with year columns)",
+      "status": "MATCH",
+      "filing_value": 9.2,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 55772000000,
+      "filing_row": "Current installments of long-term debt = 4967 + Short-term debt = 4464 + Long-term debt, excluding current installments = 46341",
+      "where": "Item 8, CONSOLIDATED BALANCE SHEETS (table #59), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 55772000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 61,
+      "heading": "CONSOLIDATED STATEMENTS OF EARNINGS",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 21
+    },
+    "balance": {
+      "table_index": 59,
+      "heading": "CONSOLIDATED BALANCE SHEETS",
+      "years": [
+        2026,
+        2025
+      ],
+      "scale": 1000000,
+      "rows": 39
+    },
+    "cashflow": {
+      "table_index": 67,
+      "heading": "CONSOLIDATED STATEMENTS OF CASH FLOWS",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 39
+    }
+  },
+  "notes": []
+}

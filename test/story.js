@@ -20,7 +20,7 @@ test('setup', async () => {
   const MOAT = (await stageMoat(ctxFor(fin))).out;
   MOAT.segments = Seg.revenueBreakdown(fs.readFileSync(path.join(__dirname, 'fixtures/jnj/10k/main.htm'), 'utf8'), '2025-12-28');
   MOAT.segments.source = { kind: 'sec', accn: '0000200406-26-000016', form: '10-K', filed: '2026-02-11', url: 'x' };
-  const a = M.sanitizeAssumptions(null, M.defaultAssumptions({ revCagr: 0.06, ltmGrowth: 0.05 })).assumptions;
+  const a = M.sanitizeAssumptions({ scenarios: { base: { growth: 0.05, wacc: 0.085, tg: 0.02 } } }, M.defaultAssumptions()).assumptions;
   const inputs = { rev0: 97.9e9, fcf0: 21e9, debt: 49.9e9, cash: 20.1e9, pref: 0, mi: 0, shares: 2.43e9, financial: false };
   const vm = M.valuate({ inputs, assumptions: a, price: 253.91 });
   memo = { data: { fin: FIN, moat: MOAT, rk: { flags: [] } }, target: { rev_growth: 0.07, op_margin: 0.265 }, decision: buildDecision({ fin: FIN, moat: MOAT, assumptions: a }), reverse_summary: M.reverseSummary(vm, 253.91, a), outcomes: M.valuationCall(vm, 253.91, a).outcomes, call: null, assumptions_are_placeholders: true, model: { ...vm, assumptions: a } };
@@ -44,10 +44,10 @@ test('every item has a tag in FACT / ESTIMATE and at least one sourced number', 
     assert.ok(it.numbers.length >= 1, 'no numbers: ' + it.text);
   }
 });
-test('key debate is built from the reverse DCF vs history and is labelled ESTIMATE with placeholder noted', () => {
+test('key debate is built from the reverse DCF vs history and is labelled ESTIMATE and names your WACC and terminal growth', () => {
   const d = story.key_debate.find(x => /implies/i.test(x.text));
   assert.ok(d, JSON.stringify(story.key_debate.map(x => x.text)));
-  assert.equal(d.tag, 'ESTIMATE'); assert.ok(/placeholder/i.test(d.text));
+  assert.equal(d.tag, 'ESTIMATE'); assert.ok(/your WACC/i.test(d.text) && !/placeholder/i.test(d.text));
 });
 test('no valuation label or recommendation appears in the story', () => {
   const all = JSON.stringify(story).toLowerCase();

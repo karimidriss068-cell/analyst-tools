@@ -1,0 +1,277 @@
+{
+  "ticker": "O",
+  "name": "REALTY INCOME CORP",
+  "sic": "6798",
+  "financial": false,
+  "fy_end": "2025-12-31",
+  "ltm_end": "2026-06-30",
+  "newest_period_on_edgar": "2026-06-30",
+  "rows": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 5749377000,
+      "tag": "Revenues",
+      "accn": "0000726728-26-000011",
+      "form": "10-K",
+      "filed": "2026-02-25"
+    },
+    {
+      "key": "grossProfit",
+      "label": "Gross profit",
+      "period": "FY ended 2025-12-31",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_DISCLOSED",
+      "detail": "No XBRL element for gross profit exists in any filing of this company; it does not appear to report this item. The primary 10-K income statement has no such row (notes were not searched), so it is treated as not disclosed."
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "period": "FY ended 2025-12-31",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_TAGGED",
+      "detail": "No recognised XBRL tag for operating income in any filing (looked at OperatingIncomeLoss)."
+    },
+    {
+      "key": "da",
+      "label": "Depreciation & amortization",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 2524200000,
+      "tag": "DepreciationDepletionAndAmortization",
+      "accn": "0000726728-26-000011",
+      "form": "10-K",
+      "filed": "2026-02-25"
+    },
+    {
+      "key": "ebitda",
+      "label": "EBITDA",
+      "period": "FY ended 2025-12-31",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_TAGGED",
+      "detail": "Inputs for ebitda (operating income and D&A) are not both available."
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 1058590000,
+      "tag": "NetIncomeLoss",
+      "accn": "0000726728-26-000011",
+      "form": "10-K",
+      "filed": "2026-02-25"
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 1.17,
+      "tag": "EarningsPerShareDiluted",
+      "accn": "0000726728-26-000011",
+      "form": "10-K",
+      "filed": "2026-02-25"
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 3994754000,
+      "tag": "NetCashProvidedByUsedInOperatingActivities",
+      "accn": "0000726728-26-000011",
+      "form": "10-K",
+      "filed": "2026-02-25"
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 131800000,
+      "tag": "PaymentsForCapitalImprovements",
+      "accn": "0000726728-26-000011",
+      "form": "10-K",
+      "filed": "2026-02-25"
+    },
+    {
+      "key": "fcf",
+      "label": "Free cash flow",
+      "period": "FY ended 2025-12-31",
+      "state": "DERIVED",
+      "value": 3862954000,
+      "formula": "operating cash flow - capital expenditure",
+      "components": [
+        "NetCashProvidedByUsedInOperatingActivities",
+        "PaymentsForCapitalImprovements"
+      ],
+      "accn": "0000726728-26-000011"
+    },
+    {
+      "key": "rd",
+      "label": "R&D expense",
+      "period": "FY ended 2025-12-31",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_DISCLOSED",
+      "detail": "No XBRL element for r&d expense exists in any filing of this company; it does not appear to report this item. The primary 10-K income statement has no such row (notes were not searched), so it is treated as not disclosed."
+    },
+    {
+      "key": "sbc",
+      "label": "Share-based compensation",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 30770000,
+      "tag": "ShareBasedCompensation",
+      "accn": "0000726728-26-000011",
+      "form": "10-K",
+      "filed": "2026-02-25"
+    },
+    {
+      "key": "dividends",
+      "label": "Dividends paid (cash flow)",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 2920895000,
+      "tag": "PaymentsOfDividendsCommonStock",
+      "accn": "0000726728-26-000011",
+      "form": "10-K",
+      "filed": "2026-02-25"
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 3.217,
+      "tag": "CommonStockDividendsPerShareCashPaid",
+      "accn": "0000726728-26-000011",
+      "form": "10-K",
+      "filed": "2026-02-25"
+    },
+    {
+      "key": "buybacks",
+      "label": "Share repurchases",
+      "period": "FY ended 2025-12-31",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_DISCLOSED",
+      "detail": "Latest tagged period 2026-06-30 (PaymentsForRepurchaseOfCommonStock) does not cover the latest fiscal year. The primary 10-K cash-flow statement has no such row (notes were not searched), so it is treated as not disclosed."
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 516800000,
+      "tag": "CommercialPaper",
+      "accn": "0000726728-26-000011",
+      "form": "10-K",
+      "filed": "2026-02-25"
+    },
+    {
+      "key": "cash",
+      "label": "Cash & short-term investments",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 434842000,
+      "tag": "CashAndCashEquivalentsAtCarryingValue",
+      "accn": "0000726728-26-000011",
+      "form": "10-K",
+      "filed": "2026-02-25"
+    },
+    {
+      "key": "assets",
+      "label": "Total assets",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 72795612000,
+      "tag": "Assets",
+      "accn": "0000726728-26-000011",
+      "form": "10-K",
+      "filed": "2026-02-25"
+    },
+    {
+      "key": "equity",
+      "label": "Shareholders' equity",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 39438695000,
+      "tag": "StockholdersEquity",
+      "accn": "0000726728-26-000011",
+      "form": "10-K",
+      "filed": "2026-02-25"
+    },
+    {
+      "key": "dilShares",
+      "label": "Diluted shares (weighted)",
+      "period": "FY ended 2025-12-31",
+      "state": "FOUND",
+      "value": 908334000,
+      "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+      "accn": "0000726728-26-000011",
+      "form": "10-K",
+      "filed": "2026-02-25"
+    },
+    {
+      "key": "ltm.revenue",
+      "label": "Revenue (LTM)",
+      "period": "LTM = FY(2025-12-31) + YTD(2026-01-01..2026-06-30) - prior YTD",
+      "state": "FOUND",
+      "value": 6054932000,
+      "tag": "Revenues",
+      "formula": null,
+      "accn": "0000726728-26-000048",
+      "ltm": true
+    },
+    {
+      "key": "ltm.operatingIncome",
+      "label": "Operating income (LTM)",
+      "period": "n/a",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_TAGGED",
+      "detail": "Fiscal-year figure is not available: No recognised XBRL tag for operating income in any filing (looked at OperatingIncomeLoss)."
+    },
+    {
+      "key": "ltm.netIncome",
+      "label": "Net income (LTM)",
+      "period": "LTM = FY(2025-12-31) + YTD(2026-01-01..2026-06-30) - prior YTD [tag NetIncomeLossAvailableToCommonStockholdersBasic used because preferred tag NetIncomeLoss has no current-year YTD in XBRL]",
+      "state": "FOUND",
+      "value": 1267577000,
+      "tag": "NetIncomeLossAvailableToCommonStockholdersBasic",
+      "formula": null,
+      "accn": "0000726728-26-000048",
+      "ltm": true
+    },
+    {
+      "key": "ltm.fcf",
+      "label": "Free cash flow (LTM)",
+      "period": "LTM = FY(2025-12-31) + YTD(2026-01-01..2026-06-30) - prior YTD",
+      "state": "DERIVED",
+      "value": 4000024000,
+      "tag": "OCF - capex",
+      "formula": "OCF - capex",
+      "accn": "0000726728-26-000048",
+      "ltm": true
+    },
+    {
+      "key": "ltm.ebitda",
+      "label": "EBITDA (LTM)",
+      "period": "n/a",
+      "state": "NOT_AVAILABLE",
+      "reason": "NOT_TAGGED",
+      "detail": "Fiscal-year figure is not available: Inputs for ebitda (operating income and D&A) are not both available."
+    }
+  ],
+  "counts": {
+    "FOUND": 16,
+    "DERIVED": 2,
+    "NOT_AVAILABLE": 7
+  },
+  "by_reason": {
+    "NOT_DISCLOSED": 3,
+    "NOT_TAGGED": 4
+  },
+  "silent_gaps": 0
+}

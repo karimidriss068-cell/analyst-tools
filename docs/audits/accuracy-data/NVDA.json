@@ -1,0 +1,130 @@
+{
+  "ticker": "NVDA",
+  "filing": {
+    "form": "10-K",
+    "accession": "0001045810-26-000021",
+    "period": "2026-01-25",
+    "filed": "2026-02-25",
+    "file": "10-k-0001045810-26-000021.htm",
+    "sha256": "fb28f1cc7917525e03bf8d363b226e1eedcbd749f768effd48255bc7212a6fa3",
+    "exhibits": []
+  },
+  "tool_period_end": "2026-01-25",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 215938000000,
+      "filing_row": "Revenue",
+      "where": "Item 8, Consolidated Statements of Income (In millions, except per shar (table #20), row \"Revenue\"",
+      "status": "MATCH",
+      "filing_value": 215938000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 130387000000,
+      "filing_row": "Operating income",
+      "where": "Item 8, Consolidated Statements of Income (In millions, except per shar (table #20), row \"Operating income\"",
+      "status": "MATCH",
+      "filing_value": 130387000000,
+      "delta": 0
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 120067000000,
+      "filing_row": "Net income",
+      "where": "Item 8, Consolidated Statements of Income (In millions, except per shar (table #20), row \"Net income\"",
+      "status": "MATCH",
+      "filing_value": 120067000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 4.9,
+      "filing_row": "Diluted",
+      "where": "Item 8, Consolidated Statements of Income (In millions, except per shar (table #20), row label",
+      "status": "MATCH",
+      "filing_value": 4.9,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 102718000000,
+      "filing_row": "Net cash provided by operating activities",
+      "where": "Item 8, Consolidated Statements of Cash Flows (In millions) (table #24), row \"Net cash provided by operating activities\"",
+      "status": "MATCH",
+      "filing_value": 102718000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": 6042000000,
+      "filing_row": "Purchases related to property and equipment and intangible assets",
+      "where": "Item 8, Consolidated Statements of Cash Flows (In millions) (table #24), row \"Purchases related to property and equipment and intangible assets\"",
+      "status": "MATCH",
+      "filing_value": -6042000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 0.04,
+      "filing_row": "Cash dividends declared and paid ($ 0.04 per common share)",
+      "where": "Item 8, table #23 (amount in equity-statement label)",
+      "status": "MATCH",
+      "filing_value": 0.04,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 8468000000,
+      "filing_row": "Short-term debt = 999 + Long-term debt = 7469",
+      "where": "Item 8, Consolidated Balance Sheets (In millions, except par value) (table #22), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 8468000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 20,
+      "heading": "Consolidated Statements of Income (In millions, except per shar",
+      "years": [
+        2026,
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 23
+    },
+    "balance": {
+      "table_index": 22,
+      "heading": "Consolidated Balance Sheets (In millions, except par value)",
+      "years": [
+        2026,
+        2025
+      ],
+      "scale": 1000000,
+      "rows": 36
+    },
+    "cashflow": {
+      "table_index": 24,
+      "heading": "Consolidated Statements of Cash Flows (In millions)",
+      "years": [
+        2026,
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 43
+    }
+  },
+  "notes": []
+}

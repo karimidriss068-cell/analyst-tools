@@ -1,0 +1,14 @@
+{
+ "ticker": "JNJ",
+ "cik": "0000200406",
+ "form": "10-Q",
+ "accession": "0000200406-26-000153",
+ "filed": "2026-07-23",
+ "weighted": {
+  "val": 2443900000,
+  "end": "2026-06-28",
+  "tag": "WeightedAverageNumberOfDilutedSharesOutstanding"
+ },
+ "cover_facts": 1,
+ "contexts": 1
+}

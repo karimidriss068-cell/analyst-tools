@@ -2,7 +2,7 @@
 const { wrap, sendJson, sendFile, baseUrl, q, ApiError, DISCLAIMER } = require('../lib/http');
 const { buildComps, publicResult } = require('../lib/comps');
 const { listPeerCandidates } = require('../lib/peers');
-const { resolveTicker } = require('../lib/sec');
+const { resolveFilerEntity } = require('../lib/sec');
 const { getFundamentals } = require('../lib/xbrl');
 
 module.exports = wrap(async (req, res) => {
@@ -11,7 +11,7 @@ module.exports = wrap(async (req, res) => {
   if (!ticker) throw new ApiError(400, 'missing_ticker', 'Query parameter "ticker" is required, e.g. /api/comps?ticker=AAPL');
   // Goal 5 starter: scored peer candidate list (editable UI can pin via ?peers=)
   if (p.candidates === '1' || p.candidates === 'true') {
-    const ent = await resolveTicker(ticker);
+    const ent = await resolveFilerEntity(ticker);
     const f = await getFundamentals(ent.cik);
     const financial = !!(f.sic && /^(6)/.test(String(f.sic)) && Number(f.sic) <= 6799);
     const listed = await listPeerCandidates({

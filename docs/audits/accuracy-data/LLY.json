@@ -1,0 +1,130 @@
+{
+  "ticker": "LLY",
+  "filing": {
+    "form": "10-K",
+    "accession": "0000059478-26-000013",
+    "period": "2025-12-31",
+    "filed": "2026-02-12",
+    "file": "10-k-0000059478-26-000013.htm",
+    "sha256": "74dca9c58ef4f5b1f4f5186ef8d856f6ec575562ba5394ef14ba0aa50418471d",
+    "exhibits": []
+  },
+  "tool_period_end": "2025-12-31",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 65179000000,
+      "filing_row": "Revenue",
+      "where": "Item 8, Consolidated Statements of Operations ELI LILLY AND COMPANY AND (table #23), row \"Revenue\"",
+      "status": "MATCH",
+      "filing_value": 65179000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 26302000000,
+      "filing_row": "Revenue 65179 less Cost of sales 11052, Research and development 13337, Marketing, selling, and administrative 11094, Acquired in-process research and development 2910, Asset impairment, restructuring, and other special charges 484",
+      "where": "Item 8, income statement: no operating-income line is presented",
+      "status": "EXPLAINED",
+      "note": "Filing does not present operating income. Independent build from the statement's own rows: Revenue 65179 less Cost of sales 11052, Research and development 13337, Marketing, selling, and administrative 11094, Acquired in-process research and development 2910, Asset impairment, restructuring, and other special charges 484 = 26,302 (millions). Tool value is DERIVED (Operating income (derived) = pretax income - non-operating items presented on the income statement (Other net, (income) expense) = 25,731 - (-571) = 26,302 USD m). Pre-tax income row \"Income before income taxes\" 25731 vs tool 25731 -> MATCH.",
+      "filing_value": 26302000000
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 20640000000,
+      "filing_row": "Net income",
+      "where": "Item 8, Consolidated Statements of Operations ELI LILLY AND COMPANY AND (table #23), row \"Net income\"",
+      "status": "MATCH",
+      "filing_value": 20640000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 22.95,
+      "filing_row": "Diluted",
+      "where": "Item 8, Consolidated Statements of Operations ELI LILLY AND COMPANY AND (table #23), row label",
+      "status": "MATCH",
+      "filing_value": 22.95,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 16813000000,
+      "filing_row": "Net Cash Provided by Operating Activities",
+      "where": "Item 8, Consolidated Statements of Cash Flows ELI LILLY AND COMPANY AND (table #27), row \"Net Cash Provided by Operating Activities\"",
+      "status": "MATCH",
+      "filing_value": 16813000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": 7841000000,
+      "filing_row": "Purchases of property and equipment",
+      "where": "Item 8, Consolidated Statements of Cash Flows ELI LILLY AND COMPANY AND (table #27), row \"Purchases of property and equipment\"",
+      "status": "MATCH",
+      "filing_value": -7841000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 6.23,
+      "filing_row": "Cash dividends declared per share: $ 6.23",
+      "where": "Item 8, table #26 (amount in equity-statement label)",
+      "status": "MATCH",
+      "filing_value": 6.23,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 42503000000,
+      "filing_row": "Short-term borrowings and current maturities of long-term debt = 1635 + Long-term debt = 40868",
+      "where": "Item 8, Consolidated Balance Sheets ELI LILLY AND COMPANY AND SUBSIDIARIES (table #25), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 42503000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 23,
+      "heading": "Consolidated Statements of Operations ELI LILLY AND COMPANY AND",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 20
+    },
+    "balance": {
+      "table_index": 25,
+      "heading": "Consolidated Balance Sheets ELI LILLY AND COMPANY AND SUBSIDIARIES",
+      "years": [
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 42
+    },
+    "cashflow": {
+      "table_index": 27,
+      "heading": "Consolidated Statements of Cash Flows ELI LILLY AND COMPANY AND",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 38
+    }
+  },
+  "notes": []
+}

@@ -1,0 +1,107 @@
+{
+ "cik": "0001551152",
+ "tenk": {
+  "accession": "0001551152-26-000008",
+  "url": "https://www.sec.gov/Archives/edgar/data/1551152/000155115226000008/abbv-20251231.htm",
+  "filed": "2026-02-20"
+ },
+ "oldest_filed": "2017-05-09",
+ "rows": [
+  {
+   "form": "10-K",
+   "filed": "2026-02-20",
+   "reportDate": "2025-12-31",
+   "accession": "0001551152-26-000008",
+   "primaryDoc": "abbv-20251231.htm",
+   "items": ""
+  },
+  {
+   "form": "10-K",
+   "filed": "2025-02-14",
+   "reportDate": "2024-12-31",
+   "accession": "0001551152-25-000020",
+   "primaryDoc": "abbv-20241231.htm",
+   "items": ""
+  },
+  {
+   "form": "10-K",
+   "filed": "2024-02-20",
+   "reportDate": "2023-12-31",
+   "accession": "0001551152-24-000011",
+   "primaryDoc": "abbv-20231231.htm",
+   "items": ""
+  },
+  {
+   "form": "10-K",
+   "filed": "2023-02-17",
+   "reportDate": "2022-12-31",
+   "accession": "0001551152-23-000011",
+   "primaryDoc": "abbv-20221231.htm",
+   "items": ""
+  },
+  {
+   "form": "10-K",
+   "filed": "2022-02-18",
+   "reportDate": "2021-12-31",
+   "accession": "0001551152-22-000007",
+   "primaryDoc": "abbv-20211231.htm",
+   "items": ""
+  },
+  {
+   "form": "10-K",
+   "filed": "2021-02-19",
+   "reportDate": "2020-12-31",
+   "accession": "0001551152-21-000008",
+   "primaryDoc": "abbv-20201231.htm",
+   "items": ""
+  },
+  {
+   "form": "8-K/A",
+   "filed": "2020-05-14",
+   "reportDate": "2020-05-08",
+   "accession": "0001104659-20-061687",
+   "primaryDoc": "tm2019527-1_8ka.htm",
+   "items": "2.01,9.01"
+  },
+  {
+   "form": "8-K",
+   "filed": "2020-05-08",
+   "reportDate": "2020-05-08",
+   "accession": "0001104659-20-058837",
+   "primaryDoc": "tm2018740d2_8k.htm",
+   "items": "2.01,2.03,3.02,5.02,8.01,9.01"
+  },
+  {
+   "form": "10-K",
+   "filed": "2020-02-21",
+   "reportDate": "2019-12-31",
+   "accession": "0001551152-20-000007",
+   "primaryDoc": "abbv-20191231x10k.htm",
+   "items": ""
+  },
+  {
+   "form": "10-K",
+   "filed": "2019-02-27",
+   "reportDate": "2018-12-31",
+   "accession": "0001551152-19-000008",
+   "primaryDoc": "abbv-20181231x10k.htm",
+   "items": ""
+  },
+  {
+   "form": "10-K",
+   "filed": "2018-02-16",
+   "reportDate": "2017-12-31",
+   "accession": "0001551152-18-000014",
+   "primaryDoc": "abbv-20171231x10k.htm",
+   "items": ""
+  },
+  {
+   "form": "8-K",
+   "filed": "2017-05-09",
+   "reportDate": "2017-05-05",
+   "accession": "0001104659-17-031175",
+   "primaryDoc": "a17-12687_18k.htm",
+   "items": "5.07"
+  }
+ ]
+}

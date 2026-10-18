@@ -1,0 +1,130 @@
+{
+  "ticker": "WMT",
+  "filing": {
+    "form": "10-K",
+    "accession": "0000104169-26-000055",
+    "period": "2026-01-31",
+    "filed": "2026-03-13",
+    "file": "10-k-0000104169-26-000055.htm",
+    "sha256": "007ebf906052d87ff82defaa8162ceae3d5be7fedc8a330831a5bd40a85d5e6d",
+    "exhibits": []
+  },
+  "tool_period_end": "2026-01-31",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 706413000000,
+      "filing_row": "Net sales",
+      "where": "Item 8, Consolidated Statements of Income (table #46), row \"Net sales\"",
+      "status": "MATCH",
+      "filing_value": 706413000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 29825000000,
+      "filing_row": "Operating income",
+      "where": "Item 8, Consolidated Statements of Income (table #46), row \"Operating income\"",
+      "status": "MATCH",
+      "filing_value": 29825000000,
+      "delta": 0
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 21893000000,
+      "filing_row": "Consolidated net income attributable to Walmart",
+      "where": "Item 8, Consolidated Statements of Income (table #46), row \"Consolidated net income attributable to Walmart\"",
+      "status": "MATCH",
+      "filing_value": 21893000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 2.73,
+      "filing_row": "Diluted net income per common share attributable to Walmart",
+      "where": "Item 8, Consolidated Statements of Income (table #46), row label",
+      "status": "MATCH",
+      "filing_value": 2.73,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 41565000000,
+      "filing_row": "Net cash provided by operating activities",
+      "where": "Item 8, Consolidated Statements of Cash Flows (table #50), row \"Net cash provided by operating activities\"",
+      "status": "MATCH",
+      "filing_value": 41565000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": 26642000000,
+      "filing_row": "Payments for property and equipment",
+      "where": "Item 8, Consolidated Statements of Cash Flows (table #50), row \"Payments for property and equipment\"",
+      "status": "MATCH",
+      "filing_value": -26642000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 0.94,
+      "filing_row": "Dividends declared per common share",
+      "where": "Item 8, table #46 (table row with year columns)",
+      "status": "MATCH",
+      "filing_value": 0.94,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 44762000000,
+      "filing_row": "Short-term borrowings = 6596 + Long-term debt due within one year = 3542 + Long-term debt = 34624",
+      "where": "Item 8, Consolidated Balance Sheets (table #48), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 44762000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 46,
+      "heading": "Consolidated Statements of Income",
+      "years": [
+        2026,
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 28
+    },
+    "balance": {
+      "table_index": 48,
+      "heading": "Consolidated Balance Sheets",
+      "years": [
+        2026,
+        2025
+      ],
+      "scale": 1000000,
+      "rows": 40
+    },
+    "cashflow": {
+      "table_index": 50,
+      "heading": "Consolidated Statements of Cash Flows",
+      "years": [
+        2026,
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 41
+    }
+  },
+  "notes": []
+}

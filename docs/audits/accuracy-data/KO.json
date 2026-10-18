@@ -1,0 +1,130 @@
+{
+  "ticker": "KO",
+  "filing": {
+    "form": "10-K",
+    "accession": "0001628280-26-010047",
+    "period": "2025-12-31",
+    "filed": "2026-02-20",
+    "file": "10-k-0001628280-26-010047.htm",
+    "sha256": "80c08faf236424f6484be703d263c6f50255d96c596c1f050a10f7cbc13c6ae5",
+    "exhibits": []
+  },
+  "tool_period_end": "2025-12-31",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 47941000000,
+      "filing_row": "Net Operating Revenues",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF INCOME (In millions except per share (table #23), row \"Net Operating Revenues\"",
+      "status": "MATCH",
+      "filing_value": 47941000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 13762000000,
+      "filing_row": "Operating Income",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF INCOME (In millions except per share (table #23), row \"Operating Income\"",
+      "status": "MATCH",
+      "filing_value": 13762000000,
+      "delta": 0
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 13107000000,
+      "filing_row": "Net Income Attributable to Shareowners of The Coca-Cola Company",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF INCOME (In millions except per share (table #23), row \"Net Income Attributable to Shareowners of The Coca-Cola Company\"",
+      "status": "MATCH",
+      "filing_value": 13107000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 3.04,
+      "filing_row": "Diluted Net Income Per Share 1",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF INCOME (In millions except per share (table #23), row label",
+      "status": "MATCH",
+      "filing_value": 3.04,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 7408000000,
+      "filing_row": "Net Cash Provided by Operating Activities",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions) (table #26), row \"Net Cash Provided by Operating Activities\"",
+      "status": "MATCH",
+      "filing_value": 7408000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": 2112000000,
+      "filing_row": "Purchases of property, plant and equipment",
+      "where": "Item 8, CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions) (table #26), row \"Purchases of property, plant and equipment\"",
+      "status": "MATCH",
+      "filing_value": -2112000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 2.04,
+      "filing_row": "label: \"Dividends (per share - $2.04 , $1.94 and $1.84 in 2025\"",
+      "where": "Item 8, table #27 (amount list in label)",
+      "status": "MATCH",
+      "filing_value": 2.04,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 45492000000,
+      "filing_row": "Loans and notes payable = 1551 + Current maturities of long-term debt = 1822 + Long-term debt = 42119",
+      "where": "Item 8, CONSOLIDATED BALANCE SHEETS (In millions except par value) (table #25), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 45492000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 23,
+      "heading": "CONSOLIDATED STATEMENTS OF INCOME (In millions except per share",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 21
+    },
+    "balance": {
+      "table_index": 25,
+      "heading": "CONSOLIDATED BALANCE SHEETS (In millions except par value)",
+      "years": [
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 40
+    },
+    "cashflow": {
+      "table_index": 26,
+      "heading": "CONSOLIDATED STATEMENTS OF CASH FLOWS (In millions)",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 40
+    }
+  },
+  "notes": []
+}

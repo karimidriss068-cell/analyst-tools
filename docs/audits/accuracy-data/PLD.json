@@ -1,0 +1,130 @@
+{
+  "ticker": "PLD",
+  "filing": {
+    "form": "10-K",
+    "accession": "0001193125-26-051453",
+    "period": "2025-12-31",
+    "filed": "2026-02-13",
+    "file": "10-k-0001193125-26-051453.htm",
+    "sha256": "77d915265e5782ba41ff3e508e9d8622829480fee20de447204c12a5df642f98",
+    "exhibits": []
+  },
+  "tool_period_end": "2025-12-31",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 8790127000,
+      "filing_row": "Total revenues",
+      "where": "Item 8, Consolidated Financial Statements (table #47), row \"Total revenues\"",
+      "status": "MATCH",
+      "filing_value": 8790127000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 4357864000,
+      "filing_row": "Operating income",
+      "where": "Item 8, Consolidated Financial Statements (table #47), row \"Operating income\"",
+      "status": "MATCH",
+      "filing_value": 4357864000,
+      "delta": 0
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 3328231000,
+      "filing_row": "Net earnings attributable to controlling interests",
+      "where": "Item 8, Consolidated Financial Statements (table #47), row \"Net earnings attributable to controlling interests\"",
+      "status": "MATCH",
+      "filing_value": 3328231000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 3.56,
+      "filing_row": "Net earnings per share attributable to common stockholders - Diluted",
+      "where": "Item 8, Consolidated Financial Statements (table #47), row label",
+      "status": "MATCH",
+      "filing_value": 3.56,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 5008434000,
+      "filing_row": "Net cash provided by (used in) operating activities",
+      "where": "Item 8, Consolidated Financial Statements (table #55), row \"Net cash provided by (used in) operating activities\"",
+      "status": "MATCH",
+      "filing_value": 5008434000,
+      "delta": 0
+    },
+    {
+      "key": "assets",
+      "label": "Total assets",
+      "tool": 98724256000,
+      "filing_row": "Total assets",
+      "where": "Item 8, balance statement (table #46), row \"Total assets\"",
+      "status": "MATCH",
+      "filing_value": 98724256000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 4.04,
+      "filing_row": "Dividends ($ 4.04 per common share) and other distributions",
+      "where": "Item 8, table #49 (amount in equity-statement label)",
+      "status": "MATCH",
+      "filing_value": 4.04,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 35037073000,
+      "filing_row": "Debt = 35037073",
+      "where": "Item 8, balance sheet (table #46), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 35037073000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 47,
+      "heading": "Consolidated Financial Statements",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000,
+      "rows": 35
+    },
+    "balance": {
+      "table_index": 46,
+      "heading": null,
+      "years": [
+        2025,
+        2024
+      ],
+      "scale": 1000,
+      "rows": 29
+    },
+    "cashflow": {
+      "table_index": 55,
+      "heading": "Consolidated Financial Statements",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000,
+      "rows": 50
+    }
+  },
+  "notes": []
+}

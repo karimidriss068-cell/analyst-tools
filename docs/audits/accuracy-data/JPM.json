@@ -1,0 +1,131 @@
+{
+  "ticker": "JPM",
+  "filing": {
+    "form": "10-K",
+    "accession": "0001628280-26-008131",
+    "period": "2025-12-31",
+    "filed": "2026-02-13",
+    "file": "10-k-0001628280-26-008131.htm",
+    "sha256": "f9fb86ae8034269cae82a1f5424ebd846b004c98135af261453cebf83c96e361",
+    "exhibits": []
+  },
+  "tool_period_end": "2025-12-31",
+  "figures": [
+    {
+      "key": "nii",
+      "label": "Net interest income",
+      "tool": 95443000000,
+      "filing_row": "Net interest income",
+      "where": "Item 8, Consolidated statements of income (table #328), row \"Net interest income\"",
+      "status": "MATCH",
+      "filing_value": 95443000000,
+      "delta": 0
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 57048000000,
+      "filing_row": "Net income",
+      "where": "Item 8, Consolidated statements of income (table #328), row \"Net income\"",
+      "status": "MATCH",
+      "filing_value": 57048000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 20.02,
+      "filing_row": "Diluted earnings per share",
+      "where": "Item 8, Consolidated statements of income (table #328), row \"Diluted earnings per share (row label)\"",
+      "status": "MATCH",
+      "filing_value": 20.02,
+      "delta": 0
+    },
+    {
+      "key": "assets",
+      "label": "Total assets",
+      "tool": 4424900000000,
+      "filing_row": "Total assets (a)",
+      "where": "Item 8, Consolidated balance sheets (table #332), row \"Total assets (a)\"",
+      "status": "MATCH",
+      "filing_value": 4424900000000,
+      "delta": 0
+    },
+    {
+      "key": "deposits",
+      "label": "Total deposits",
+      "tool": 2559320000000,
+      "filing_row": "Deposits (included $ 20,930 and $ 33,768 at fair value)",
+      "where": "Item 8, Consolidated balance sheets (table #332), row \"Deposits (included $ 20,930 and $ 33,768 at fair value)\"",
+      "status": "MATCH",
+      "filing_value": 2559320000000,
+      "delta": 0
+    },
+    {
+      "key": "equity",
+      "label": "Shareholders' equity",
+      "tool": 362438000000,
+      "filing_row": "Total stockholders' equity",
+      "where": "Item 8, Consolidated balance sheets (table #332), row \"Total stockholders' equity\"",
+      "status": "MATCH",
+      "filing_value": 362438000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 5.8,
+      "filing_row": "Cash dividends declared per share",
+      "where": "Item 8, table #64 (table row with year columns)",
+      "status": "MATCH",
+      "filing_value": 5.8,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt (short-term borrowings + long-term debt)",
+      "tool": 499982000000,
+      "filing_row": "Short-term borrowings (included $ 32,460 and  = 64776 + Long-term debt (included $ 134,559 and $ 100, = 435206",
+      "where": "Item 8, balance sheet (table #332), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 499982000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 328,
+      "heading": "Consolidated statements of income",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 34
+    },
+    "balance": {
+      "table_index": 332,
+      "heading": "Consolidated balance sheets",
+      "years": [
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 37
+    },
+    "cashflow": {
+      "table_index": 337,
+      "heading": "Consolidated statements of cash flows",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 56
+    }
+  },
+  "sector": "financial",
+  "notes": []
+}

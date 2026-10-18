@@ -19,7 +19,7 @@ Fallback if the script cannot run: use Claude's built-in document creation (Word
 4. If no file creation is available, say so and give the key tables in chat instead.
 
 ## Connector download links (no sandbox needed)
-`get_download_link` with kind `memo_docx`, `memo_xlsx`, `memo_pdf`, `tearsheet_pdf`, `comps_xlsx` returns URLs that generate the files from live data when the USER opens them in a browser. Say plainly: these are machine-generated from default/placeholder assumptions and are NOT your reconciled memo; the reconciled analysis is the chat memo (and the Word/Excel built from it above).
+`get_download_link` with kind `memo_docx`, `memo_xlsx`, `memo_pdf`, `tearsheet_pdf`, `comps_xlsx` returns URLs that generate the files from live data when the USER opens them in a browser. Say plainly: these are machine-generated from filings and the user's own inputs (no default assumptions) and are NOT your reconciled memo; the reconciled analysis is the chat memo (and the Word/Excel built from it above).
 
 ## Final message wording
-"Files produced in this chat: memo.docx (built from the memo above), model.xlsx (live formulas; N formulas checked, 0 errors). Not produced: <anything not made>. Connector links: <urls> (generic placeholder assumptions)."
+"Files produced in this chat: memo.docx (built from the memo above), model.xlsx (live formulas; N formulas checked, 0 errors). Not produced: <anything not made>. Connector links: <urls> (no default assumptions)."

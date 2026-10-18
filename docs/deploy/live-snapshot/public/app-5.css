@@ -1,0 +1,64 @@
+#det details{border:1px solid var(--line);background:var(--paper);padding:6px 20px;margin:10px 0;border-radius:2px;transition:border-color .25s}
+#det details[open]{border-color:var(--gold)}
+#det summary{font-family:var(--sans);text-transform:none;letter-spacing:.02em;font-size:14px!important;color:var(--ink);padding:12px 0}
+#det summary .note{margin-left:8px}
+.sec-head h2 em{font-style:italic;font-weight:400}
+/* ---------- UI audit 2026-10-06: helpers that pages already use ---------- */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--gold-l);color:var(--ink);padding:10px 16px;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-radius:2px;transition:top .2s}
+.skip:focus{top:10px;color:var(--ink)}
+.field-help{font-size:12.5px;line-height:1.55;color:var(--mut);margin:6px 0 0}
+.card>.field-help:first-of-type{margin-top:0}
+.hero .field-help{color:#b9cbc1;font-size:13px;margin:12px 0 0}
+.opt{font-weight:500;letter-spacing:.06em;text-transform:none;color:var(--mut)}
+.term{border-bottom:1px dotted currentColor;cursor:help}
+.go-row,.dl-row{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:18px}
+.go-row button,.go-row .btn,.dl-row button,.dl-row .btn{margin:0}
+.dl-row.secondary{margin-top:10px}
+.dl-panel{background:linear-gradient(180deg,#fffaf0,var(--paper));border:1px solid rgba(var(--gold-a),.5);padding:20px 22px 18px;margin:18px 0 8px}
+.dl-panel h3{margin-top:0;font:500 24px/1.2 var(--serif);letter-spacing:0;text-transform:none;color:var(--ink)}
+.card .links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:10px}
+.tiles{grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}
+.tmpl-line{margin:12px 0 0}
+#peer-add-t{font:500 15px/1.2 var(--sans);letter-spacing:.08em;padding:10px 12px;width:120px!important}
+#peer-add-t::placeholder{font-size:14px;font-style:normal;letter-spacing:.02em}
+.extras{border-top:1px solid var(--line);margin-top:18px;padding-top:4px}
+.extras[open]{padding-bottom:6px}
+/* developer details (API blocks) */
+details.dev{border-top:1px dashed var(--line2);margin-top:20px;padding-top:4px}
+details.dev>summary{color:var(--mut)}
+details.dev h3:first-of-type{margin-top:10px}
+/* jump links on long pages (Tools) */
+.jump{position:sticky;top:68px;z-index:5;background:rgba(247,245,238,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.jump a[aria-current]{color:var(--ink)}
+/* home: depth chips on the dark hero */
+.depth-chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;max-width:560px}
+.depth-chips .chip{flex:1 1 150px;margin:0;text-align:left;background:rgba(255,255,255,.05);color:var(--ivory);border:1px solid rgba(255,255,255,.22);padding:12px 14px;text-transform:none;letter-spacing:0;font:400 12.5px/1.4 var(--sans);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.depth-chips .chip b{display:block;font:500 20px/1.1 var(--serif);color:var(--ivory);margin-bottom:3px}
+.depth-chips .chip span{display:block;color:#b9cbc1}
+.hero .depth-chips .chip:hover{background:rgba(255,255,255,.1);color:var(--ivory);border-color:var(--gold-l)}
+.depth-chips .chip.on{background:rgba(var(--gold-a),.16);border-color:var(--gold-l)}
+.depth-chips .chip.on b{color:var(--gold-l)}
+.depth-chips .chip.on b::after{content:" ✓";font:600 12px/1 var(--sans);color:var(--gold-l)}
+.path-sec{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:22px}
+.path-sec a{color:#dbe3de;font-size:13.5px;text-decoration-color:rgba(var(--gold-a),.6)}
+.path-sec a:hover{color:#fff;text-decoration-color:var(--gold-l)}
+.path-sec::before{content:"Or try:";color:#a9bbb1;font-size:13.5px}
+/* home "how it works" steps (not links) */
+.feat.steps::after{display:none}
+.feat.steps:hover{transform:none;box-shadow:none;border-color:var(--line)}
+.feat.steps:hover::before{transform:scaleX(0)}
+.feat.steps:hover .ic,.feat .ic.step-n{background:transparent;color:var(--gold-d)}
+.feat .ic.step-n{display:flex;font:500 22px/1 var(--serif);color:var(--gold-d)}
+/* dark headers: inline code + links readable */
+.phead code,.hero code{background:rgba(255,255,255,.1);color:var(--ivory)}
+/* prose pages: cards and grids keep their own spacing */
+.prose .card>h2:first-child{margin-top:0;padding-top:0;border-top:0}
+.prose .grid{margin-bottom:22px}
+/* small screens */
+@media(max-width:600px){.card{padding:22px 18px 20px}.depth-chips{gap:8px}.depth-chips .chip{display:flex;align-items:baseline;gap:10px;padding:10px 12px}.depth-chips .chip b{font-size:18px;margin:0;flex:0 0 auto}.depth-chips .chip span{font-size:12px}.hero .meta span{display:inline}.hero .meta span+span::before{display:inline;margin:0 8px}.specimen{max-width:330px;margin:0 auto;padding:24px 22px 20px}.specimen .sp-t{font-size:24px}.pillars{grid-template-columns:1fr 1fr}.pillars>div{padding:18px 14px;border-left:0}.pillars>div:nth-child(even){border-left:1px solid var(--line2)}.pillars>div:nth-child(2){border-top:0}.pillars b{font-size:36px}.pillars span{font-size:9.5px;letter-spacing:.14em}.feat{padding:22px 20px}.feat .ic{margin-bottom:14px}.dl-row .btn.big,.dl-row button{flex:1 1 100%}.go-row .btn.big{flex:1 1 100%}.depth-chips .chip{flex-basis:100%}.jump{top:0;position:relative}.tile b{font-size:24px}}
+main:focus{outline:none}
+#t{max-width:340px}
+.hero .chips-l{margin:22px 0 8px;color:#d0dad4}.chips-l+.depth-chips{margin-top:0}
+.savebar{position:sticky;bottom:0;z-index:6;background:rgba(247,245,238,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:4px 0 14px;margin-top:8px}
+@media(min-width:901px) and (max-width:1100px){.nav .links a{padding:9px 7px;letter-spacing:.1em;font-size:11px}.nav .links a::after{left:7px;right:7px}.nav .brand{font-size:18px;letter-spacing:.1em}}
+.tickbar label{color:var(--ivory)}

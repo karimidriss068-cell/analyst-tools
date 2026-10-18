@@ -1,0 +1,130 @@
+{
+  "ticker": "CVX",
+  "filing": {
+    "form": "10-K",
+    "accession": "0000093410-26-000078",
+    "period": "2025-12-31",
+    "filed": "2026-02-24",
+    "file": "10-k-0000093410-26-000078.htm",
+    "sha256": "997c038868810e996241c3723f74bbd6adc6a629eb53c4a2d58539862bb1a1f7",
+    "exhibits": []
+  },
+  "tool_period_end": "2025-12-31",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 184432000000,
+      "filing_row": "Sales and other operating revenues",
+      "where": "Item 8, Consolidated Statement of Income Financial Table of Contents M (table #152), row \"Sales and other operating revenues\"",
+      "status": "MATCH",
+      "filing_value": 184432000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 21273000000,
+      "filing_row": "Total Revenues and Other Income 189031 less Purchased crude oil and products 108214, Operating expenses 28005, Selling, general and administrative expenses 5126, Exploration expenses 1051, Depreciation, depletion and amortization 20132, Taxes other than on income 5230",
+      "where": "Item 8, income statement: no operating-income line is presented",
+      "status": "EXPLAINED",
+      "note": "Filing does not present operating income. Independent build from the statement's own rows: Total Revenues and Other Income 189031 less Purchased crude oil and products 108214, Operating expenses 28005, Selling, general and administrative expenses 5126, Exploration expenses 1051, Depreciation, depletion and amortization 20132, Taxes other than on income 5230 = 21,273 (millions). Tool value is DERIVED (Operating income (derived) = pretax income - non-operating items presented on the income statement (Interest and debt expense; Other components of net periodic benefit costs) = 19,743 - (-1,530) = 21,273 USD m). Pre-tax income row \"Income (Loss) Before Income Tax Expense\" 19743 vs tool 19743 -> MATCH.",
+      "filing_value": 21273000000
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 12299000000,
+      "filing_row": "Net Income (Loss) Attributable to Chevron Corporation",
+      "where": "Item 8, Consolidated Statement of Income Financial Table of Contents M (table #152), row \"Net Income (Loss) Attributable to Chevron Corporation\"",
+      "status": "MATCH",
+      "filing_value": 12299000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 6.63,
+      "filing_row": "- Diluted",
+      "where": "Item 8, Consolidated Statement of Income Financial Table of Contents M (table #152), row label",
+      "status": "MATCH",
+      "filing_value": 6.63,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 33939000000,
+      "filing_row": "Net Cash Provided by Operating Activities",
+      "where": "Item 8, Consolidated Statement of Cash Flows Financial Table of Conten (table #158), row \"Net Cash Provided by Operating Activities\"",
+      "status": "MATCH",
+      "filing_value": 33939000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": 17347000000,
+      "filing_row": "Capital expenditures",
+      "where": "Item 8, Consolidated Statement of Cash Flows Financial Table of Conten (table #158), row \"Capital expenditures\"",
+      "status": "MATCH",
+      "filing_value": -17347000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 6.84,
+      "filing_row": "Cash dividends ($ 6.84 per share)",
+      "where": "Item 8, table #160 (amount in equity-statement label)",
+      "status": "MATCH",
+      "filing_value": 6.84,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 40758000000,
+      "filing_row": "Short-term debt = 977 + Long-term debt 1 = 39781",
+      "where": "Item 8, Consolidated Balance Sheet Financial Table of Contents Millions of (table #156), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 40758000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 152,
+      "heading": "Consolidated Statement of Income Financial Table of Contents M",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 27
+    },
+    "balance": {
+      "table_index": 156,
+      "heading": "Consolidated Balance Sheet Financial Table of Contents Millions of",
+      "years": [
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 49
+    },
+    "cashflow": {
+      "table_index": 158,
+      "heading": "Consolidated Statement of Cash Flows Financial Table of Conten",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 39
+    }
+  },
+  "notes": []
+}

@@ -1,0 +1,130 @@
+{
+  "ticker": "XOM",
+  "filing": {
+    "form": "10-K",
+    "accession": "0000034088-26-000045",
+    "period": "2025-12-31",
+    "filed": "2026-02-18",
+    "file": "10-k-0000034088-26-000045.htm",
+    "sha256": "dd21f6f148f031d6b484887bc9fdf81c13c43e713482e6247954f1966e908605",
+    "exhibits": []
+  },
+  "tool_period_end": "2025-12-31",
+  "figures": [
+    {
+      "key": "revenue",
+      "label": "Revenue",
+      "tool": 332238000000,
+      "filing_row": "Total revenues and other income",
+      "where": "Item 8, CONSOLIDATED STATEMENT OF INCOME (table #173), row \"Total revenues and other income\"",
+      "status": "MATCH",
+      "filing_value": 332238000000,
+      "delta": 0
+    },
+    {
+      "key": "operatingIncome",
+      "label": "Operating income",
+      "tool": 42271000000,
+      "filing_row": "Total revenues and other income 332238 less Crude oil and product purchases 184248, Production and manufacturing expenses 42424, Selling, general and administrative expenses 11128, Depreciation and depletion (includes impairments) 25993, Exploration expenses, including dry holes 1007, Other taxes and duties 25167",
+      "where": "Item 8, income statement: no operating-income line is presented",
+      "status": "EXPLAINED",
+      "note": "Filing does not present operating income. Independent build from the statement's own rows: Total revenues and other income 332238 less Crude oil and product purchases 184248, Production and manufacturing expenses 42424, Selling, general and administrative expenses 11128, Depreciation and depletion (includes impairments) 25993, Exploration expenses, including dry holes 1007, Other taxes and duties 25167 = 42,271 (millions). Tool value is DERIVED (Operating income (derived) = pretax income - non-operating items presented on the income statement (Non-service pension and postretirement benefit expense; Interest expense) = 41,268 - (-1,003) = 42,271 USD m). Pre-tax income row \"Income (loss) before income taxes\" 41268 vs tool 41268 -> MATCH.",
+      "filing_value": 42271000000
+    },
+    {
+      "key": "netIncome",
+      "label": "Net income",
+      "tool": 28844000000,
+      "filing_row": "Net income (loss) attributable to ExxonMobil",
+      "where": "Item 8, CONSOLIDATED STATEMENT OF INCOME (table #173), row \"Net income (loss) attributable to ExxonMobil\"",
+      "status": "MATCH",
+      "filing_value": 28844000000,
+      "delta": 0
+    },
+    {
+      "key": "eps",
+      "label": "Diluted EPS",
+      "tool": 6.7,
+      "filing_row": "Earnings (loss) per common share - assuming dilution (dollars)",
+      "where": "Item 8, CONSOLIDATED STATEMENT OF INCOME (table #173), row label",
+      "status": "MATCH",
+      "filing_value": 6.7,
+      "delta": 0
+    },
+    {
+      "key": "ocf",
+      "label": "Operating cash flow",
+      "tool": 51970000000,
+      "filing_row": "Net cash provided by operating activities",
+      "where": "Item 8, CONSOLIDATED STATEMENT OF CASH FLOWS (table #179), row \"Net cash provided by operating activities\"",
+      "status": "MATCH",
+      "filing_value": 51970000000,
+      "delta": 0
+    },
+    {
+      "key": "capex",
+      "label": "Capital expenditure",
+      "tool": 28358000000,
+      "filing_row": "Additions to property, plant, and equipment",
+      "where": "Item 8, CONSOLIDATED STATEMENT OF CASH FLOWS (table #179), row \"Additions to property, plant, and equipment\"",
+      "status": "MATCH",
+      "filing_value": -28358000000,
+      "delta": 0
+    },
+    {
+      "key": "dps",
+      "label": "Dividends per share",
+      "tool": 4,
+      "filing_row": "Dividends paid per common share (dollars)",
+      "where": "Item 8, table #188 (table row with year columns)",
+      "status": "MATCH",
+      "filing_value": 4,
+      "delta": 0
+    },
+    {
+      "key": "debt",
+      "label": "Total debt",
+      "tool": 43537000000,
+      "filing_row": "Notes and loans payable = 9296 + Long-term debt = 34241",
+      "where": "Item 8, CONSOLIDATED BALANCE SHEET (table #177), debt rows summed",
+      "status": "MATCH",
+      "filing_value": 43537000000,
+      "delta": 0
+    }
+  ],
+  "statements": {
+    "income": {
+      "table_index": 173,
+      "heading": "CONSOLIDATED STATEMENT OF INCOME",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 23
+    },
+    "balance": {
+      "table_index": 177,
+      "heading": "CONSOLIDATED BALANCE SHEET",
+      "years": [
+        2025,
+        2024
+      ],
+      "scale": 1000000,
+      "rows": 37
+    },
+    "cashflow": {
+      "table_index": 179,
+      "heading": "CONSOLIDATED STATEMENT OF CASH FLOWS",
+      "years": [
+        2025,
+        2024,
+        2023
+      ],
+      "scale": 1000000,
+      "rows": 45
+    }
+  },
+  "notes": []
+}

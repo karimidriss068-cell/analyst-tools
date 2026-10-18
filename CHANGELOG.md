@@ -1,0 +1,67 @@
+# Changelog
+
+## 0.5.0 - final build (preview first, then production)
+
+Everything below the "Final build" and "One peer set" headings of 0.4.0 plus:
+- **Nothing can hang.** Every outbound request and every stage has a hard limit under the 60 s Vercel limit and ends as a clean failure with a reason: SEC 12 s per attempt and 15 s overall (it was 25 s x 3 attempts = 75 s; measured), price feed 8 s per attempt and 14 s overall (it could take 45 s), news and FRED 8 s, looking up the company 15 s, each stage 35 s (a timed-out stage is a FETCH_FAILED module; the memo says which section and why). Limits live in `lib/timeouts.js` and can be lowered by environment variable. `test/hung-upstream.js` simulates an upstream that accepts and goes silent: SEC, prices, news, FRED, a stage, and the whole API in every format all fail in about a second with a reason; a second test fails the build if any `fetch()` lacks a timeout.
+- **The two stalls were the laptop sleeping, not the tool**: macOS logged clamshell sleeps of 453 s and 1,073 s on battery at exactly those moments (Realty Income 456 s, JNJ deep Word 1,086 s), and both exceeded their own curl time limits, which only happens when the whole machine is suspended. See docs/stall-investigation.md.
+- **The "reviewer wording" test checks only the tool's own words**: text that is the company's (verbatim filing passages, e.g. "Board of Directors") is recognised from the memo's own data and exempt; the tool's wording is still caught even next to such text.
+- The audit takes `--expect-prod-version`.
+
+## 0.4.0 - director-release (deployed to production 2026-10-16/18)
+
+Built in response to a Wall Street director's review of the JNJ memo. Seven review points (F1-F7) are implemented and re-checked by `npm run audit`.
+
+### Added
+- **13-section memo** (default template `director`): opening story, business, growth drivers, latest quarter, financial profile, cash flow and returns, peers, valuation, moat, management, risks, catalysts, gaps / methodology / sources. Classic (12) and boutique (13) layouts remain selectable.
+- **Tags on every number**: `[F]` fact, `[E]` estimate, `[O]` opinion. A test fails the build for any untagged number; every `[F]` is a link to its filing, with the section named in the link title.
+- **Not found is never blank**: `NOT FOUND [CODE]` with NOT_TAGGED, NOT_APPLICABLE_SECTOR, DATA_LAG, NOT_DISCLOSED, LAYOUT_NOT_RECOGNIZED or FETCH_FAILED.
+- **Growth drivers (F2)**: readable product names, contribution to total growth, segment profit / capex / D&A, verbatim competition passage, and pipeline / regulatory / launch statements quoted from the MD&A (including the printed approvals table) and the latest earnings release.
+- **Cash flow and returns (F3)**: free cash flow, dividends and buybacks with payout ratios, share count and net debt trends, ROIC vs a labelled cost of capital, editable 3-year projection, three cases with dividend cover.
+- **Valuation (F5)**: no over- or undervalued label unless you set growth, WACC and terminal growth; assumption-to-outcome grid; plain-words reverse DCF.
+- **Peers (F6)**: similarity score with a visible "why this peer", automatic exclusion below 0.35, include / exclude toggles, median and interquartile range, "not meaningful" limits (editable in Settings), revenue mix "not measured" when labels do not match.
+- **Latest quarter (F7)**: reported vs adjusted with the company's own reconciliation, reported vs operational growth, guidance changes quoted, cross-checked against the 10-Q XBRL; figures that disagree are withheld.
+- **Verification log and coverage report** inside the memo page; coverage also in section 13.
+- **Optional AI commentary** behind a provider interface (`lib/ai/`): off by default; needs `AI_NARRATIVE=on` and `ANTHROPIC_API_KEY`; input / output token caps, daily spend cap, rate limit, kill switch; every sentence validated against computed numbers and tagged `[O]` or `[E]`.
+- **HTML export** (`format=html`) and an in-page "Preview the 13-section memo".
+- **Excel**: `Memo` sheet (every row tagged) and a Tag column on `Verification`.
+- **Refresh pipeline**: `npm run refresh` (snapshots, conditional fetches), tag registry, coverage report (`npm run coverage`), independent accuracy check (`npm run verify`).
+- **`npm run audit`**: tests, browser tests (desktop and 390 px), tag gate and register checks, export validation, security scan, error cases, canaries, F1-F7 re-check. Writes `docs/audits/release-audit.md`.
+
+### Director review of the live JNJ deep memo (seven fixes, `test/director-fixes.js`)
+- **Opening story**: the latest-quarter GAAP EPS (else net income) move of 10% or more leads "getting worse", with its cause taken from the company's own reconciliation (JNJ: GAAP EPS $0.09 vs $2.12, largest reconciling item "Litigation related", $5.5B). Used only when the release row agrees with the 10-Q XBRL and the reconciliation adds up. Plausibility flags (net income +91%) moved to a separate "Check the data" list.
+- **Peers**: (a) business-mix screen for a large issuer (market cap >= $50B or revenue >= $30B): animal health, peers below 5% of the target's market cap or revenue, and debt-dominated peers (EV >= 3x market cap) are shown in the table but excluded, with the reason; (b) MedTech peers (up to 3, from SIC 3841 / 3842 / 3845, nearest in size to the segment) when the 10-K segments include MedTech; 3M is named as not a device business; (c) PFE was missing because the EDGAR SIC 2834 list stopped at 1,200 names (the SIC has about 1,900): paging raised; (d) ADS issuers: BeOne's market cap was $546B because the price is per ADS and the share count is of ordinary shares; the ratio is now read from the 10-K cover ("each representing 13 Ordinary Shares") and market cap is $41.9B; a market cap above 300x revenue is not used; (e) regression found while testing: the Berkshire 1,500:1 Class A/B conversion was being tried on every two-class issuer and gave Medline a share count 1,500x too large; it is now restricted to Berkshire's CIK.
+- **NM**: a multiple above the editable limit prints NM in the peer tables (Word, PDF, HTML, web editor) and in the Excel Comps sheet; excluded peers show "excl." there so MIN / MEDIAN / MAX skip them.
+- **Dividend per share**: the reported per-share tag (JNJ $5.14) is shown; the derived figure ($5.10) only for years where the issuer has no such tag.
+- **Regulatory approvals**: header fragments and per-market tick marks dropped; product + indication rows only, with the filing link for the full table.
+- **Smaller**: FY balance-sheet table tagged [F]; share counts printed without "$"; acquisitions cash was $17.5B (a rounded note figure) in one place and $17,541M in another: the finest-precision fact now wins everywhere.
+- **Verification headline**: "N figures are sourced to a filing; X% of them also independently cross-checked", with price / rate / beta figures and estimates counted apart instead of folded into N.
+
+### One peer set at every depth
+- Quick, standard and deep now select the same peers and report the same medians (they used to use 3, 5 and 8 peers, so one ticker had several medians). Revenue-mix overlap no longer decides inclusion. Peer counts read "17 considered, 8 used" per multiple. Test: `test/quick-deep-peers.js` (live JNJ, JPM, XOM; also run by the audit).
+
+### Final build: no invented numbers (growth drivers, empty valuation, history, shareholder yield)
+- **Rule**: every number is in a filing, or computed from filed figures with the formula shown, or typed in by the user; each carries [F]/[E]/[O] and a source. Anything that needs judgment is blank and says "not set". Tests: `test/no-defaults.js` (no numeric default for growth, WACC, terminal growth, margin change, probabilities or the label threshold anywhere in the source; a memo made with no input has no forward-looking output; every register entry has a source or a formula), `test/growth-history-yield.js`.
+- **Wording**: no "director" (any case), "Epoch" or "TD" anywhere a user can see: site, template names, settings, API, skill documents, and all four memo formats. Template renamed "Full research memo (13 sections)"; the old id is accepted and mapped. `test/no-reviewer-words.js`, plus an audit group that searches the served files and live memos.
+- **What drove growth**: revenue by segment and by area for two fiscal years from the inline XBRL, YoY growth and each line's contribution to total growth in percentage points (the lines add up to total growth exactly; a computed "other / eliminations" row covers revenue the members do not), and the filing's own MD&A explanation of each move, quoted verbatim where it exists. The "why" stays an [ANALYST TO COMPLETE] box.
+- **Valuation**: the reverse DCF comes first and needs no assumption of yours (implied years 1-5 growth over a range of WACC and terminal growth, no cell marked). The company's own 3- and 5-year revenue growth, operating and FCF margins and FCF conversion follow, labelled historical, not a forecast. The forward DCF is empty: base-case growth, WACC and terminal growth are yours to enter (bear / bull, margin change, probabilities and the label threshold are optional and also blank). Removed: the default 9% WACC, 2.5% terminal growth, bear / base / bull spreads, 25/50/25 weights, the 15% label threshold, the history-derived default growth, and the CAPM cost of equity (it needed an assumed 5% equity risk premium). The sensitivity grid is a fixed range with no base-case cell.
+- **Shareholder yield**: (dividends paid + net share repurchases + net debt paydown) / market cap, with components, years, filings and tags; beside FCF yield and FCF conversion (FCF / net income).
+- **API**: `bear_growth`, `bear_wacc`, `bear_tg`, `bull_growth`, `bull_wacc`, `bull_tg`, `margin` and `threshold` join `growth`, `wacc`, `tg` and `probs` as the user's own inputs.
+- **Audit**: the F3 / F5 rows now check both modes (empty by default; features appear once test inputs are typed in); new group checks for the growth table, history, yield, empty valuation, order of section 8, and the typed-inputs path; the quick-vs-deep peer test now includes PEP.
+- **Tools**: `scripts/refresh-memo-fixtures.js` re-freezes the real test memos from live data.
+
+### Fixed
+- Operating profit, dividends, ROIC and R&D for JNJ (the director's four complaints): see `docs/before-after-jnj.md`.
+- R&D intensity read from a sub-line (0.1%) instead of total R&D.
+- Percent values stored 100x too large in three register entries; two figures without a source; `.env` not ignored.
+- Debt, revenue and operating-income readers for issuers that present them differently on the statement face (HD, KO, XOM, CAT, IBM and others; see `docs/audits/accuracy.md`).
+- Peer table showed extreme multiples in statistics; mobile result view was 883 px wide.
+
+### Changed
+- Default memo template is now `director`.
+- The legacy live narrative paths (`generateNarrative`, story prose) were removed; the only AI path is `lib/ai/`.
+- `scripts/build-dist.js` no longer sweeps `docs/`, `snapshots/` or `config/` into a deployment.
+- Version 0.3.0 -> 0.4.0.
+
+### Known limits
+See `docs/known-limits.md`. Not deployed; see `docs/deploy-preview-plan.md`.
