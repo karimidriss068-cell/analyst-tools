@@ -1,6 +1,6 @@
 # Release audit
 
-Generated 2026-10-18 15:14:46 UTC by `npm run audit` (4.9 min). Branch `director-release`, commit b619922.
+Generated 2026-10-18 15:36:43 UTC by `npm run audit` (5.7 min). Branch `director-release`, commit d04ea09.
 
 **Result: PASS** - 300 PASS, 0 FAIL, 3 NOT VERIFIED (303 checks).
 
@@ -41,21 +41,21 @@ None.
 
 | Check | Evidence |
 |---|---|
-| cvx-quick.json / full | 290 numeric units, all tagged, every [F] a link |
-| cvx-quick.json / default | 244 numeric units, all tagged, every [F] a link |
-| cvx-quick.json / boutique | 250 numeric units, all tagged, every [F] a link |
+| cvx-quick.json / full | 292 numeric units, all tagged, every [F] a link |
+| cvx-quick.json / default | 246 numeric units, all tagged, every [F] a link |
+| cvx-quick.json / boutique | 252 numeric units, all tagged, every [F] a link |
 | cvx-quick.json has 13 sections | 13 sections |
-| jnj-deep.json / full | 599 numeric units, all tagged, every [F] a link |
-| jnj-deep.json / default | 546 numeric units, all tagged, every [F] a link |
-| jnj-deep.json / boutique | 552 numeric units, all tagged, every [F] a link |
+| jnj-deep.json / full | 605 numeric units, all tagged, every [F] a link |
+| jnj-deep.json / default | 552 numeric units, all tagged, every [F] a link |
+| jnj-deep.json / boutique | 558 numeric units, all tagged, every [F] a link |
 | jnj-deep.json has 13 sections | 13 sections |
 | jpm-quick.json / full | 176 numeric units, all tagged, every [F] a link |
 | jpm-quick.json / default | 150 numeric units, all tagged, every [F] a link |
 | jpm-quick.json / boutique | 155 numeric units, all tagged, every [F] a link |
 | jpm-quick.json has 13 sections | 13 sections |
-| ko-quick.json / full | 287 numeric units, all tagged, every [F] a link |
-| ko-quick.json / default | 243 numeric units, all tagged, every [F] a link |
-| ko-quick.json / boutique | 249 numeric units, all tagged, every [F] a link |
+| ko-quick.json / full | 312 numeric units, all tagged, every [F] a link |
+| ko-quick.json / default | 268 numeric units, all tagged, every [F] a link |
+| ko-quick.json / boutique | 274 numeric units, all tagged, every [F] a link |
 | ko-quick.json has 13 sections | 13 sections |
 | o-quick.json / full | 240 numeric units, all tagged, every [F] a link |
 | o-quick.json / default | 203 numeric units, all tagged, every [F] a link |
@@ -77,7 +77,7 @@ None.
 | cvx-quick.json | 160 numbers: status, source, display = value, counts reconcile |
 | jnj-deep.json | 222 numbers: status, source, display = value, counts reconcile |
 | jpm-quick.json | 93 numbers: status, source, display = value, counts reconcile |
-| ko-quick.json | 154 numbers: status, source, display = value, counts reconcile |
+| ko-quick.json | 159 numbers: status, source, display = value, counts reconcile |
 | o-quick.json | 127 numbers: status, source, display = value, counts reconcile |
 | wmt-quick.json | 156 numbers: status, source, display = value, counts reconcile |
 | xom-quick.json | 143 numbers: status, source, display = value, counts reconcile |
@@ -93,7 +93,7 @@ None.
 | test/valuation-labels.js | 16 passed |
 | test/decision.js | 14 passed |
 | test/quarter.js | 12 passed |
-| test/segments.js | 12 passed |
+| test/segments.js | 13 passed |
 | test/story.js | 13 passed |
 | test/registry.js | 184 passed |
 | test/refresh.js | 17 passed |
@@ -131,20 +131,20 @@ None.
 | well-formedness checker rejects unclosed, mismatched and bad-entity XML |  |
 | cvx-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 73 KB |
 | cvx-quick.pdf: loads, has pages | 11 pages |
-| cvx-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Model, Comps, Financials, Verification, Sources; 287 numeric rows tagged |
-| cvx-quick.html: 13 numbered sections and every number in the rendered text is tagged | 200 KB |
-| jnj-deep.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 135 KB |
+| cvx-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Model, Comps, Financials, Verification, Sources; 289 numeric rows tagged |
+| cvx-quick.html: 13 numbered sections and every number in the rendered text is tagged | 201 KB |
+| jnj-deep.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 137 KB |
 | jnj-deep.pdf: loads, has pages | 27 pages |
-| jnj-deep.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Model, Comps, Financials, Verification, Sources; 594 numeric rows tagged |
-| jnj-deep.html: 13 numbered sections and every number in the rendered text is tagged | 382 KB |
+| jnj-deep.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Model, Comps, Financials, Verification, Sources; 600 numeric rows tagged |
+| jnj-deep.html: 13 numbered sections and every number in the rendered text is tagged | 386 KB |
 | jpm-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 57 KB |
 | jpm-quick.pdf: loads, has pages | 9 pages |
 | jpm-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Model, Comps, Financials, Sector, Verification, Sources; 175 numeric rows tagged |
 | jpm-quick.html: 13 numbered sections and every number in the rendered text is tagged | 138 KB |
-| ko-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 73 KB |
+| ko-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 78 KB |
 | ko-quick.pdf: loads, has pages | 12 pages |
-| ko-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Model, Comps, Financials, Verification, Sources; 284 numeric rows tagged |
-| ko-quick.html: 13 numbered sections and every number in the rendered text is tagged | 200 KB |
+| ko-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Model, Comps, Financials, Verification, Sources; 309 numeric rows tagged |
+| ko-quick.html: 13 numbered sections and every number in the rendered text is tagged | 214 KB |
 | o-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 70 KB |
 | o-quick.pdf: loads, has pages | 11 pages |
 | o-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Model, Comps, Financials, Sector, Verification, Sources; 238 numeric rows tagged |
@@ -157,14 +157,14 @@ None.
 | xom-quick.pdf: loads, has pages | 11 pages |
 | xom-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Model, Comps, Financials, Verification, Sources; 263 numeric rows tagged |
 | xom-quick.html: 13 numbered sections and every number in the rendered text is tagged | 185 KB |
-| jnj-deep+full-inputs.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 146 KB |
-| jnj-deep+full-inputs.pdf: loads, has pages | 29 pages |
-| jnj-deep+full-inputs.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 664 numeric rows tagged |
-| jnj-deep+full-inputs.html: 13 numbered sections and every number in the rendered text is tagged | 399 KB |
-| jnj-deep+base-only.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 143 KB |
-| jnj-deep+base-only.pdf: loads, has pages | 28 pages |
-| jnj-deep+base-only.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 640 numeric rows tagged |
-| jnj-deep+base-only.html: 13 numbered sections and every number in the rendered text is tagged | 394 KB |
+| jnj-deep+full-inputs.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 147 KB |
+| jnj-deep+full-inputs.pdf: loads, has pages | 30 pages |
+| jnj-deep+full-inputs.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 670 numeric rows tagged |
+| jnj-deep+full-inputs.html: 13 numbered sections and every number in the rendered text is tagged | 403 KB |
+| jnj-deep+base-only.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 144 KB |
+| jnj-deep+base-only.pdf: loads, has pages | 29 pages |
+| jnj-deep+base-only.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 646 numeric rows tagged |
+| jnj-deep+base-only.html: 13 numbered sections and every number in the rendered text is tagged | 397 KB |
 | xom-quick+full-inputs.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 73 KB |
 | xom-quick+full-inputs.pdf: loads, has pages | 12 pages |
 | xom-quick+full-inputs.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 302 numeric rows tagged |
@@ -177,8 +177,8 @@ None.
 | wmt-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | xom-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | ko-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
-| jpm-quick.xlsx: no error cells | 18 formulas, 0 error values stored |
 | jnj-deep.xlsx: no error cells | 48 formulas, 0 error values stored |
+| jpm-quick.xlsx: no error cells | 18 formulas, 0 error values stored |
 | o-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | wmt-quick+base-only.xlsx: no error cells | 770 formulas, 0 error values stored |
 | xom-quick+full-inputs.xlsx: no error cells | 913 formulas, 0 error values stored |
@@ -189,10 +189,10 @@ None.
 
 | Check | Evidence |
 |---|---|
-| tracked file names | 524 tracked files: no .env, key, archive or certificate files |
+| tracked file names | 531 tracked files: no .env, key, archive or certificate files |
 | tracked file contents | no key, token or private-key patterns |
 | no AlphaSense material | no tracked source or test file mentions it |
-| git history | 47 commits, all added lines scanned: no secret patterns |
+| git history | 48 commits, all added lines scanned: no secret patterns |
 | .gitignore | covers .env, node_modules, *.tgz |
 | API key name absent from browser code | 16 files in public/ do not reference it |
 | npm audit | info 0, low 0, moderate 2, high 0, critical 0; 167 dependencies |
@@ -263,7 +263,7 @@ None.
 | desktop.verification_panel | 197 numbers, 170 SEC links |
 | desktop.coverage_panel | 25 metrics; 19 found, 6 derived, 0 not available; silent gaps: 0. |
 | desktop.source_links | 59 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
-| desktop.word_download | JNJ_quick_memo_2026-10-18.docx 97 KB, zip header ok |
+| desktop.word_download | JNJ_quick_memo_2026-10-18.docx 98 KB, zip header ok |
 | desktop.browser_errors | none |
 | mobile.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-18 |
 | mobile.no_horizontal_overflow | scrollWidth 390 at 390px |
@@ -340,7 +340,7 @@ None.
 | F5 Editable assumptions kept | base growth 12%, WACC 8%: "Weighted DCF / sharenot set" -> "Weighted DCF / share$264.06" |
 | F6 Extreme valuations handled | P/E: n=9, 0 negative, 2 extreme excluded; limits {"ev_to_ebitda":60,"pe_ratio":80,"ev_to_revenue":30}; median+IQR |
 | F6 Outliers listed and toggleable | excluded LLY: included 11 -> 10 |
-| F6 Similar business mix and growth | 17 peers scored; mix measured for 1, "not measured" for the rest |
+| F6 Similar business mix and growth | 17 peers scored; mix measured for 3, "not measured" for the rest |
 | F6 Visible "why this peer" | 11 included peers each with 5+ reasons |
 | F7 What changed in latest quarter | sales MATCH, eps MATCH |
 | F7 Banner when newer results exist | Newer results exist: the Q3 2026 earnings release was filed on 2026-10-13 (8-K 0000200406-26-000189), after th |
@@ -355,7 +355,7 @@ None.
 
 | Check | Evidence |
 |---|---|
-| what drove growth table | segment: 2 rows add to 6.048 pp; area: 10 rows add to 6.048 pp vs total growth 6.048 pp; 6 verbatim MD&A explanation(s) |
+| what drove growth table | segment: 2 rows add to 6.048 pp; area: 10 rows add to 6.048 pp; geography: 2 rows add to 6.048 pp vs total growth 6.048 pp; 8 verbatim MD&A explanation(s) |
 | own history | 3-year revenue CAGR 5.60% ((revenue FY2025 / revenue FY2022)^(1/3) - 1); 5-year 2.67%; operating margin FY2025 26.8%, FCF conversion 0.73x |
 | shareholder yield | FY2025: (dividends 12381M + net repurchases 5953M + net debt paydown -11299M) / market cap 615874M = 1.14%; FCF yield 3.20%; 23 register entries, 0 without filing + formula |
 | valuation starts empty | all 15 forward-looking inputs null: true; forward DCF available=false; label=null; model numbers: model.reverse_low, model.reverse_high; assumption numbers: 0; equity risk premium/cost of equity: null |
@@ -376,14 +376,14 @@ None.
 |---|---|
 | served files | 55 of 55 files under public/ fetched from http://localhost:3944 and searched for director / Epoch / TD: 0 hit(s) |
 | API responses | /api/memo?info=version, /api/health: 0 hit(s) |
-| JNJ quick html | 83886 characters of text searched: 0 hit(s); template line present |
-| JNJ quick docx | 180058 characters of text searched: 0 hit(s); template line present |
-| JNJ quick pdf | 78019 characters of text searched: 0 hit(s); template line present |
-| JNJ quick xlsx | 179492 characters of text searched: 0 hit(s); template line present |
+| JNJ quick html | 84524 characters of text searched: 0 hit(s); template line present |
+| JNJ quick docx | 181680 characters of text searched: 0 hit(s); template line present |
+| JNJ quick pdf | 78442 characters of text searched: 0 hit(s); template line present |
+| JNJ quick xlsx | 180263 characters of text searched: 0 hit(s); template line present |
 | XOM quick html | 61396 characters of text searched: 0 hit(s); template line present |
 | XOM quick docx | 130706 characters of text searched: 0 hit(s); template line present |
 | XOM quick pdf | 56823 characters of text searched: 0 hit(s); template line present |
-| XOM quick xlsx | 135769 characters of text searched: 0 hit(s); template line present |
+| XOM quick xlsx | 135796 characters of text searched: 0 hit(s); template line present |
 | internal documents are not served | 13 paths probed (README, CHANGELOG, package.json, docs/, test/, scripts/, lib/, .git, .env): none returns file content |
 
 ### Peers: quick and deep agree (live JNJ, JPM, XOM, PEP)

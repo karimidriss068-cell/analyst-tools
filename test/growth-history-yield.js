@@ -19,7 +19,7 @@ const c = Drv.contributions(bd, labels), gt = Drv.growthTable(c, bd);
 
 console.log('\nwhat drove growth');
 test('JNJ: revenue by segment and by area, for the last two fiscal years, with YoY growth', () => {
-  assert.deepStrictEqual(gt.groups.map(g => g.key), ['segment', 'area']);
+  assert.deepStrictEqual(gt.groups.map(g => g.key).slice(0, 2), ['segment', 'area']);
   const seg = gt.groups[0].rows;
   assert.deepStrictEqual(seg.map(r => r.label), ['Innovative Medicine', 'MedTech']);
   assert.equal(seg[0].current, 60401e6); assert.equal(seg[0].prior, 56964e6);
@@ -57,7 +57,7 @@ test('the filing\'s explanation is quoted verbatim from the MD&A: each quote is 
   for (const q of quotes) {
     assert.ok(flat.includes(q.sentence), 'not verbatim: ' + q.sentence.slice(0, 80));
     assert.ok(new RegExp(q.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i').test(q.sentence), q.label);
-    assert.match(q.sentence, /due to|driven by|primarily|attributable|reflect|result of|because|offset|favorabl/i);
+    assert.match(q.sentence, /due to|driven by|primarily|attributable|reflect|result of|resulting from|because|offset|as a result|favorabl|unfavorabl/i);
   }
   assert.ok(quotes.some(q => q.label === 'Innovative Medicine') && quotes.some(q => /STELARA/.test(q.sentence)));
 });

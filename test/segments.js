@@ -52,4 +52,29 @@ test('quarterly contexts are ignored (only ~1-year durations)', () => assert.equ
 test('non-revenue facts are ignored', () => assert.equal(r.groups.segment.length, 2));
 test('members that do not add to total are reported as DOES_NOT_ADD_UP, not hidden', () => assert.equal(r.checks.find(c => c.group === 'segment').status, 'DOES_NOT_ADD_UP'));
 test('no revenue facts -> empty result, no crash', () => assert.deepEqual(S.revenueBreakdown('<html></html>', '2025-12-31').groups, {}));
+
+// PepsiCo (10-K FY2025, accession 0000077476-26-000007) tags each operating segment with TWO axes: ConsolidationItemsAxis = OperatingSegmentsMember
+// and StatementBusinessSegmentsAxis = <segment>. Values below are the real ones, in a minimal inline-XBRL excerpt.
+test('PepsiCo-style segments (operating-segments qualifier + segment axis) are read as segments, and their growth contributions add to total growth', () => {
+  const seg = [['PepsiCoFoodsNorthAmericaMember', 27528, 27431], ['PepsiCoBeveragesNorthAmericaMember', 28197, 27769], ['InternationalBeverageFranchiseMember', 4997, 4879], ['EuropeMiddleEastAfricaSegmentMember', 18025, 16658], ['LatinAmericaFoodsSegmentMember', 10549, 10568], ['AsiaPacificFoodsSegmentMember', 4629, 4549]];
+  let ctxs = '<xbrli:context id="cT"><xbrli:entity/><xbrli:period><xbrli:startDate>2024-12-29</xbrli:startDate><xbrli:endDate>2025-12-27</xbrli:endDate></xbrli:period></xbrli:context><xbrli:context id="pT"><xbrli:entity/><xbrli:period><xbrli:startDate>2023-12-31</xbrli:startDate><xbrli:endDate>2024-12-28</xbrli:endDate></xbrli:period></xbrli:context>';
+  let facts = '<ix:nonFraction name="us-gaap:Revenues" contextRef="cT" unitRef="usd" scale="6" decimals="-6">93,925</ix:nonFraction><ix:nonFraction name="us-gaap:Revenues" contextRef="pT" unitRef="usd" scale="6" decimals="-6">91,854</ix:nonFraction>';
+  seg.forEach(([m, cur, pri], i) => {
+    for (const [id, y0, y1] of [['c', '2024-12-29', '2025-12-27'], ['p', '2023-12-31', '2024-12-28']]) ctxs += `<xbrli:context id="${id}${i}"><xbrli:entity><xbrli:segment><xbrldi:explicitMember dimension="us-gaap:ConsolidationItemsAxis">us-gaap:OperatingSegmentsMember</xbrldi:explicitMember><xbrldi:explicitMember dimension="us-gaap:StatementBusinessSegmentsAxis">pep:${m}</xbrldi:explicitMember></xbrli:segment></xbrli:entity><xbrli:period><xbrli:startDate>${y0}</xbrli:startDate><xbrli:endDate>${y1}</xbrli:endDate></xbrli:period></xbrli:context>`;
+    facts += `<ix:nonFraction name="us-gaap:Revenues" contextRef="c${i}" unitRef="usd" scale="6" decimals="-6">${cur.toLocaleString('en-US')}</ix:nonFraction><ix:nonFraction name="us-gaap:Revenues" contextRef="p${i}" unitRef="usd" scale="6" decimals="-6">${pri.toLocaleString('en-US')}</ix:nonFraction>`;
+  });
+  // an intersegment elimination carries a different consolidation member and must stay out
+  ctxs += '<xbrli:context id="e1"><xbrli:entity><xbrli:segment><xbrldi:explicitMember dimension="us-gaap:ConsolidationItemsAxis">us-gaap:IntersegmentEliminationMember</xbrldi:explicitMember><xbrldi:explicitMember dimension="us-gaap:StatementBusinessSegmentsAxis">pep:PepsiCoFoodsNorthAmericaMember</xbrldi:explicitMember></xbrli:segment></xbrli:entity><xbrli:period><xbrli:startDate>2024-12-29</xbrli:startDate><xbrli:endDate>2025-12-27</xbrli:endDate></xbrli:period></xbrli:context>';
+  facts += '<ix:nonFraction name="us-gaap:Revenues" contextRef="e1" unitRef="usd" scale="6" decimals="-6">-99</ix:nonFraction>';
+  const html = `<html><body>${ctxs}${facts}</body></html>`;
+  const bd = S.revenueBreakdown(html, '2025-12-27');
+  assert.deepStrictEqual(Object.keys(bd.groups), ['segment']);
+  assert.equal(bd.groups.segment.length, 6);
+  assert.equal(bd.checks.find(c => c.group === 'segment').status, 'RECONCILES');
+  const Drv = require('../lib/memo/drivers');
+  const gt = Drv.growthTable(Drv.contributions(bd, new Map()), bd);
+  const g = gt.groups[0];
+  assert.ok(Math.abs(g.sum_contribution_pp - (93925 / 91854 - 1)) < 1e-12);
+  assert.ok(Math.abs(g.rows.find(r => /EuropeMiddleEast/i.test(r.label.replace(/ /g, ''))).contribution_pp - (18025 - 16658) / 91854) < 1e-12);
+});
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
