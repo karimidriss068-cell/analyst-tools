@@ -1,6 +1,6 @@
 # Known limits
 
-Plain-language list of what this tool cannot do or could not prove as of v0.4.0. The release audit (`npm run audit`, report in `docs/audits/release-audit.md`) produced **194 PASS, 0 FAIL, 3 NOT VERIFIED** on its final run. Every NOT VERIFIED and every limit that matters is listed here; nothing was moved from NOT VERIFIED to PASS.
+Plain-language list of what this tool cannot do or could not prove as of v0.5.0. The release audit (`npm run audit`, report in `docs/audits/release-audit.md`) produced **194 PASS, 0 FAIL, 3 NOT VERIFIED** on its final run. Every NOT VERIFIED and every limit that matters is listed here; nothing was moved from NOT VERIFIED to PASS.
 
 ## 1. Audit items that are NOT VERIFIED (and why)
 

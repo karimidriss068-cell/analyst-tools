@@ -9,6 +9,7 @@
 //   --no-write       do not write the report / traceability file
 //   --expect-prod ID which production deployment must be live (default dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn, version 0.3.0). After a promotion pass the
 //                    promoted deployment's id: it must be live at this checkout's version. Any other id or version FAILS.
+//   --expect-prod-version V  the version that production must report (default: 0.3.0 for dpl_3neVPEH5, else this checkout's version)
 //   --base URL       audit a deployed copy (e.g. a Vercel preview): browser suites, error cases and the F1-F7 re-check run against URL;
 //                    unit tests and frozen-memo gates still run on the local checkout. Report goes to docs/audits/release-audit-preview.md
 const { spawn, spawnSync } = require('child_process');
@@ -21,6 +22,7 @@ const opt = n => { const i = args.indexOf('--' + n); return i >= 0 ? args[i + 1]
 const BASE = opt('base');
 const OLD_PROD = { id: 'dpl_3neVPEH5N2JLnhNFUsfaHRjjofmn', version: '0.3.0' };
 const EXPECT_PROD = opt('expect-prod') || OLD_PROD.id;
+const EXPECT_PROD_VERSION = opt('expect-prod-version'); // default: 0.3.0 for the original production, otherwise this checkout's version
 if (BASE) process.env.BASE_URL = BASE;
 const OFFLINE = flag('offline'), SKIP_BROWSER = flag('skip-browser') || OFFLINE, ONLY = opt('only'), BREAK = opt('break'), NOWRITE = flag('no-write');
 
@@ -548,7 +550,7 @@ async function previewChecks(base) {
   } catch (e) { fail(G, '/api/memo?info=version', e.message); }
   // State-aware production check: the expected production deployment is an input, so the same check is valid before and after a promotion.
   // Before: OLD_PROD (dpl_3neVPEH5..., 0.3.0). After: the promoted id, at this checkout's version. Any other id or version is a FAIL.
-  const wantVersion = EXPECT_PROD === OLD_PROD.id ? OLD_PROD.version : BASE_VERSION;
+  const wantVersion = EXPECT_PROD_VERSION || (EXPECT_PROD === OLD_PROD.id ? OLD_PROD.version : BASE_VERSION);
   let prodVersion = null, prodId = null, idWhy = null;
   try { const prod = await get('https://analyst-tools.vercel.app/api/memo?info=version'); prodVersion = prod.json && prod.json.version; } catch (e) { nv(G, 'production deployment', 'could not read production: ' + e.message); return; }
   try {
@@ -703,7 +705,9 @@ async function reviewerWords(base) {
   for (const a of apis) { try { const r = await fetch(base + a, { signal: AbortSignal.timeout(60000) }); for (const h of RW.hits(await r.text())) ab.push(a + ' ' + h); } catch (e) { ab.push(a + ' ' + e.message); } }
   (ab.length ? fail : pass)(G, 'API responses', `${apis.join(', ')}: ${ab.length} hit(s)${ab.length ? ' - ' + ab[0] : ''}`);
   // generated memos, all four formats
-  for (const [t, d] of [['JNJ', 'quick'], ['XOM', 'quick']]) {
+  for (const [t, d] of [['JNJ', 'quick'], ['XOM', 'quick'], ['PEP', 'quick']]) {
+    // the memo's own data tells which text is the company's (verbatim filing passages): only the tool's wording is checked
+    let mj = null; try { const r0 = await fetch(`${base}/api/memo?ticker=${t}&depth=${d}&format=json`, { signal: AbortSignal.timeout(120000) }); mj = await r0.json(); } catch (e) { /* the formats below then fail on their own */ }
     for (const fmt of ['html', 'docx', 'pdf', 'xlsx']) {
       const id = `${t} ${d} ${fmt}`;
       try {
@@ -711,8 +715,8 @@ async function reviewerWords(base) {
         if (r.status !== 200) { fail(G, id, `HTTP ${r.status}`); continue; }
         const buf = Buffer.from(await r.arrayBuffer());
         const text = fmt === 'html' ? RW.stripMarkup(buf.toString('utf8')) : fmt === 'pdf' ? RW.pdfText(buf) : await RW.zipText(buf);
-        const h = RW.hits(RW.noQuotes(text));
-        (h.length || text.length < 2000 ? fail : pass)(G, id, `${text.length} characters of text searched: ${h.length} hit(s)${h.length ? ' - ' + h[0] : ''}; template line ${/Template: Full research memo \(13 sections\)/.test(text.replace(/\s+/g, ' ')) ? 'present' : 'absent'}`);
+        const raw = RW.hits(text).length, h = RW.toolHits(text, mj && mj.numbers ? mj : null);
+        (h.length || text.length < 2000 ? fail : pass)(G, id, `${text.length} characters of text searched: ${h.length} hit(s) in the tool's own wording${raw > h.length ? ` (${raw - h.length} more are the company's own words in quoted filing text and are not checked)` : ''}${h.length ? ' - ' + h[0] : ''}; template line ${/Template: Full research memo \(13 sections\)/.test(text.replace(/\s+/g, ' ')) ? 'present' : 'absent'}`);
       } catch (e) { fail(G, id, e.message); }
     }
   }

@@ -1,6 +1,14 @@
 # Changelog
 
-## 0.4.0 - director-release (not deployed)
+## 0.5.0 - final build (preview first, then production)
+
+Everything below the "Final build" and "One peer set" headings of 0.4.0 plus:
+- **Nothing can hang.** Every outbound request and every stage has a hard limit under the 60 s Vercel limit and ends as a clean failure with a reason: SEC 12 s per attempt and 15 s overall (it was 25 s x 3 attempts = 75 s; measured), price feed 8 s per attempt and 14 s overall (it could take 45 s), news and FRED 8 s, looking up the company 15 s, each stage 35 s (a timed-out stage is a FETCH_FAILED module; the memo says which section and why). Limits live in `lib/timeouts.js` and can be lowered by environment variable. `test/hung-upstream.js` simulates an upstream that accepts and goes silent: SEC, prices, news, FRED, a stage, and the whole API in every format all fail in about a second with a reason; a second test fails the build if any `fetch()` lacks a timeout.
+- **The two stalls were the laptop sleeping, not the tool**: macOS logged clamshell sleeps of 453 s and 1,073 s on battery at exactly those moments (Realty Income 456 s, JNJ deep Word 1,086 s), and both exceeded their own curl time limits, which only happens when the whole machine is suspended. See docs/stall-investigation.md.
+- **The "reviewer wording" test checks only the tool's own words**: text that is the company's (verbatim filing passages, e.g. "Board of Directors") is recognised from the memo's own data and exempt; the tool's wording is still caught even next to such text.
+- The audit takes `--expect-prod-version`.
+
+## 0.4.0 - director-release (deployed to production 2026-10-16/18)
 
 Built in response to a Wall Street director's review of the JNJ memo. Seven review points (F1-F7) are implemented and re-checked by `npm run audit`.
 

@@ -1,8 +1,8 @@
 # Release audit
 
-Generated 2026-10-18 15:36:43 UTC by `npm run audit` (5.7 min). Branch `director-release`, commit d04ea09.
+Generated 2026-10-18 18:00:56 UTC by `npm run audit` (5.3 min). Branch `director-release`, commit 6977898.
 
-**Result: PASS** - 300 PASS, 0 FAIL, 3 NOT VERIFIED (303 checks).
+**Result: PASS** - 305 PASS, 0 FAIL, 3 NOT VERIFIED (308 checks).
 
 Three outcomes only. **NOT VERIFIED** means the audit could not establish the result; each carries the reason and is never counted as PASS.
 
@@ -10,7 +10,7 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 |---|---|---|---|
 | Tag gate (frozen memos) | 28 | 0 | 0 |
 | Number register (frozen memos) | 7 | 0 | 0 |
-| Unit and integration tests | 37 | 0 | 0 |
+| Unit and integration tests | 38 | 0 | 0 |
 | Exports (Word, PDF, Excel, HTML) | 56 | 0 | 2 |
 | Security | 12 | 0 | 0 |
 | Error cases | 13 | 0 | 0 |
@@ -19,7 +19,7 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | Browser (memo.html) | 58 | 0 | 0 |
 | Director traceability (F1-F7, live) | 34 | 0 | 0 |
 | Review fixes (live JNJ deep memo) | 14 | 0 | 0 |
-| No reviewer wording (served site and generated memos) | 11 | 0 | 0 |
+| No reviewer wording (served site and generated memos) | 15 | 0 | 0 |
 | Peers: quick and deep agree (live JNJ, JPM, XOM, PEP) | 4 | 0 | 0 |
 | Accuracy (figures vs the 10-K's own statements) | 7 | 0 | 1 |
 
@@ -109,7 +109,8 @@ None.
 | test/acquisitions.js | 9 passed |
 | test/cover-shares.js | 10 passed |
 | test/review-fixes.js | 24 passed |
-| test/no-reviewer-words.js | 24 passed |
+| test/no-reviewer-words.js | 27 passed |
+| test/hung-upstream.js | 11 passed |
 | test/no-defaults.js | 20 passed |
 | test/growth-history-yield.js | 13 passed |
 | test/da-revenue.js | 9 passed |
@@ -189,15 +190,15 @@ None.
 
 | Check | Evidence |
 |---|---|
-| tracked file names | 531 tracked files: no .env, key, archive or certificate files |
+| tracked file names | 536 tracked files: no .env, key, archive or certificate files |
 | tracked file contents | no key, token or private-key patterns |
 | no AlphaSense material | no tracked source or test file mentions it |
-| git history | 48 commits, all added lines scanned: no secret patterns |
+| git history | 51 commits, all added lines scanned: no secret patterns |
 | .gitignore | covers .env, node_modules, *.tgz |
 | API key name absent from browser code | 16 files in public/ do not reference it |
 | npm audit | info 0, low 0, moderate 2, high 0, critical 0; 167 dependencies |
 | npm audit: moderate/low findings | listed, not failing: exceljs, uuid |
-| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 123 ms |
+| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 124 ms |
 | SEC User-Agent with contact | "AnalystTools/0.1 (educational test app; contact karimidriss068@gmail.com)" on all 24 requests |
 | SEC 429 handling | sec_rate_limited after 3 tries with back-off 7.3s |
 | no SEC request bypasses the limiter | 6 other fetch call sites, none targets sec.gov |
@@ -240,8 +241,8 @@ None.
 |---|---|
 | baseline is clean | unbroken JNJ memo: 0 tag violations, 0 register findings |
 | canary 1: untagged number | caught: 1 violation(s) |
-| canary 2: wrong value in the register | caught: lq.sales: display "$25.4B" does not equal value 27176.93 |
-| canary 3: SOURCED number without a source | caught: lq.sales: SOURCED number has no source |
+| canary 2: wrong value in the register | caught: fy2025.revenue: display "$94.2B" does not equal value 100786.51000000001 |
+| canary 3: SOURCED number without a source | caught: fy2025.ebitda: SOURCED number has no source |
 | canary 4: [F] tag without a link | caught: 5 violation(s) |
 | canary 5: AI sentence with an invented number | caught: number "17.3%" does not match any computed value |
 | canary 6: a section heading removed | caught: sections now 1,2,3,4,5,6,8,9,10,11,12,13 |
@@ -376,14 +377,18 @@ None.
 |---|---|
 | served files | 55 of 55 files under public/ fetched from http://localhost:3944 and searched for director / Epoch / TD: 0 hit(s) |
 | API responses | /api/memo?info=version, /api/health: 0 hit(s) |
-| JNJ quick html | 84524 characters of text searched: 0 hit(s); template line present |
-| JNJ quick docx | 181680 characters of text searched: 0 hit(s); template line present |
-| JNJ quick pdf | 78442 characters of text searched: 0 hit(s); template line present |
-| JNJ quick xlsx | 180263 characters of text searched: 0 hit(s); template line present |
-| XOM quick html | 61396 characters of text searched: 0 hit(s); template line present |
-| XOM quick docx | 130706 characters of text searched: 0 hit(s); template line present |
-| XOM quick pdf | 56823 characters of text searched: 0 hit(s); template line present |
-| XOM quick xlsx | 135796 characters of text searched: 0 hit(s); template line present |
+| JNJ quick html | 84535 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| JNJ quick docx | 181680 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| JNJ quick pdf | 78442 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| JNJ quick xlsx | 180263 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| XOM quick html | 61396 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| XOM quick docx | 130706 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| XOM quick pdf | 56823 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| XOM quick xlsx | 135769 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| PEP quick html | 70803 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| PEP quick docx | 158134 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| PEP quick pdf | 64901 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| PEP quick xlsx | 150464 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
 | internal documents are not served | 13 paths probed (README, CHANGELOG, package.json, docs/, test/, scripts/, lib/, .git, .env): none returns file content |
 
 ### Peers: quick and deep agree (live JNJ, JPM, XOM, PEP)

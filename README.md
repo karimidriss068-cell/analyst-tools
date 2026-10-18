@@ -1,7 +1,7 @@
 # Analyst Tools
 
 <!-- AUDIT-RESULT -->
-> ## Final audit result (v0.4.0, `npm run audit`, 2026-10-16, branch `director-release`)
+> ## Final audit result (v0.5.0, `npm run audit`, branch `director-release`)
 > **Local checkout: 300 PASS, 0 FAIL, 3 NOT VERIFIED** (303 checks), report [docs/audits/release-audit.md](docs/audits/release-audit.md).
 > **Production (`npm run audit -- --base https://analyst-tools.vercel.app --expect-prod dpl_7d3mvUmSLTWCDj7B45qv9V4hdoih`): 255 PASS, 0 FAIL, 3 NOT VERIFIED** (258 checks), report [docs/audits/release-audit-preview.md](docs/audits/release-audit-preview.md).
 > The 3 NOT VERIFIED are not counted as passes: (1) Excel formula results were not recalculated (no spreadsheet engine here); (2) the Word and PDF files were validated structurally and as images, not opened in Word or Acrobat; (3) the eight-figure accuracy check reads 10-K snapshots taken on 2026-10-15 and does not re-download.
