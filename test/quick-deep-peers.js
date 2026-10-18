@@ -1,6 +1,6 @@
 'use strict';
 // A ticker never gets two different peer medians: the valuation stage at quick and at deep must select the same peers and give the same
-// statistics (quick only prints fewer rows). Live data: runs the real valuation stage through the server for JNJ, JPM and XOM at both depths.
+// statistics (quick only prints fewer rows). Live data: runs the real valuation stage through the server for JNJ, JPM, XOM and PEP (a non-healthcare company) at both depths.
 // Run: node test/quick-deep-peers.js   (BASE_URL=https://... to test a deployment)
 const { spawn } = require('./spawn-or-remote');
 const path = require('path');
@@ -23,7 +23,7 @@ async function stage(t, depth) {
   }
   let fail = 0;
   try {
-    for (const t of ['JNJ', 'JPM', 'XOM']) {
+    for (const t of ['JNJ', 'JPM', 'XOM', 'PEP']) {
       const [q, d] = [await stage(t, 'quick'), await stage(t, 'deep')];
       const incl = x => (x.peers || []).filter(p => p.included !== false).map(p => p.ticker).sort().join(',');
       const same = [];
@@ -38,6 +38,6 @@ async function stage(t, depth) {
     }
   } catch (e) { fail++; console.error('  FAIL', e.message); }
   finally { if (srv) srv.kill(); }
-  console.log(fail ? `\n${fail} failed` : '\nPASS quick and deep peer medians match for JNJ, JPM, XOM');
+  console.log(fail ? `\n${fail} failed` : '\nPASS quick and deep peer medians match for JNJ, JPM, XOM, PEP');
   process.exit(fail ? 1 : 0);
 })();

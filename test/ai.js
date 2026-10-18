@@ -68,9 +68,9 @@ const fakeProvider = (sentences, usage = { input_tokens: 500, output_tokens: 80 
     for (const s of ['The shares are undervalued.', 'Investors should buy now.', 'Sales are about ninety billion.', 'See https://example.com for details.', 'Revenue was strong [F].'])
       assert.equal(V.validateSentence(s, allowed).ok, false, s);
   });
-  await test('a model output or assumption is tagged [E]; a sentence is never tagged [F]', () => {
-    const m = memo.numbers.find(n => n.status === 'ASSUMPTION' && /\d/.test(n.display || ''));
-    const r = V.validateSentence(`The model assumes ${m.display} for ${m.label}.`, allowed);
+  await test('a model output is tagged [E]; a sentence is never tagged [F]', () => {
+    const m = memo.numbers.find(n => n.status === 'MODEL' && /\d/.test(n.display || ''));
+    const r = V.validateSentence(`The model shows ${m.display} for ${m.label}.`, allowed);
     assert.ok(r.ok, JSON.stringify(r)); assert.equal(r.tag, 'E');
     for (const s of ['Revenue is large.', `Revenue was ${rev.display}.`]) { const x = V.validateSentence(s, allowed); assert.ok(x.tag === 'O' || x.tag === 'E'); assert.notEqual(x.tag, 'F'); }
   });

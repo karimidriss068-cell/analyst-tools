@@ -1,12 +1,12 @@
 'use strict';
-// Director review fixes (live JNJ deep memo PDF):
+// Review fixes (from the review of the live JNJ deep memo PDF):
 //   1 opening story: latest-quarter GAAP move and its cause; plausibility flags move to "check the data"
 //   2 peers: business-mix screen, MedTech segment peers, PFE (EDGAR list paging), ADS market cap, Medline share-count regression
 //   3 NM shown wherever a multiple is above the editable limit    4 reported dividend per share beats the derived one
 //   5 approvals list: product + indication rows only             6 balance-sheet tags, share counts without "$", acquisitions cash consistent
 //   7 verification headline
 // Inputs are the frozen real JNJ memo (test/fixtures/memo/jnj-deep.json), the real BeOne 10-K cover excerpt, and figures read from EDGAR on 2026-10-16.
-// Offline. Run: node test/director-fixes.js
+// Offline. Run: node test/review-fixes.js
 const assert = require('assert');
 const fs = require('fs'), path = require('path');
 const FX = path.join(__dirname, 'fixtures');
@@ -214,13 +214,22 @@ test('reported dividend per share (5.14) is used; the derived 5.10 is shown only
 console.log('\n5 regulatory approvals list');
 const PL = require('../lib/memo/pipeline');
 test('real JNJ table text: column headers and tick marks are dropped; every row is product + indication', () => {
-  const real = jnj().data.moat.drivers.mdna.approvals;   // extracted before the fix: includes "Product Name", "Approval EU", "Filing", and trailing "* *"
-  const text = real.intro + '\n' + real.rows.join('\n') + '\n' + 'This is a long narrative paragraph that follows the table and goes on for quite a while so that the reader knows the table has ended; it repeats itself for length. '.repeat(3);
+  // the lines the 10-K text extraction really produced for JNJ's FY2025 MD&A table (column headers and tick marks included)
+  const raw = ['Product Name', '(Chemical Name) Indication US', 'Approval EU', 'Approval US', 'Filing EU', 'Filing',
+    'AKEEGA (niraparib/abiraterone) Treatment of patients with M1 Metastatic Castration-Sensitive Prostate Cancer (AMPLITUDE) * *', 'CAPLYTA (lumateperone) Adjunctive treatment for Major Depressive Disorder *',
+    'DARZALEX (daratumumab) Treatment for frontline multiple myeloma transplant ineligible (CEPHEUS) * *', 'DARZALEX (daratumumab) Treatment as subcutaneous monotherapy for high-risk smoldering multiple myeloma (AQUILA) * *',
+    'ICOTYDE (icotrokinra) Treatment for Psoriasis (ICONIC) * *', 'INLEXZO (gemcitabine intravesical system) Treatment for non muscle invasive bladder cancer (SunRISe-1) *',
+    'IMAAVY (nipocalimab) Treatment for Generalized Myasthenia Gravis (Vivacity MG3) * *', 'IMAAVY (nipocalimab) Treatment for Generalized Myasthenia Gravis Pediatrics (VIBRANCE MG) *'];
+  const intro = 'During 2025, the Company advanced its pipeline with several regulatory submissions and approvals for new drugs and additional indications for existing drugs as follows:';
+  const text = intro + '\n' + raw.join('\n') + '\n' + 'This is a long narrative paragraph that follows the table and goes on for quite a while so that the reader knows the table has ended; it repeats itself for length. '.repeat(3);
   const t = PL.approvalsTable(text);
-  assert.ok(t.rows.length >= 6, t.rows.length);
+  assert.equal(t.rows.length, 8);
   for (const r of t.rows) { assert.match(r, /^[A-Z][A-Z0-9-]+ \([^)]+\) \S/); assert.ok(!/\*/.test(r), r); }
   assert.ok(!t.rows.some(r => /^(Product Name|Approval|Filing|\(Chemical)/.test(r)));
   assert.ok(t.rows.some(r => /^IMAAVY \(nipocalimab\) Treatment for Generalized Myasthenia Gravis/.test(r)));
+  // and the frozen memo (made after the fix) carries the same cleaned rows
+  const ap = jnj().data.moat.drivers.mdna.approvals;
+  assert.ok(ap.rows.every(r => /^[A-Z][A-Z0-9-]+ \([^)]+\) \S/.test(r) && !/\*/.test(r)));
 });
 test('a table with fewer than three product rows is not quoted (the memo then links the filing instead)', () => {
   assert.equal(PL.approvalsTable('During 2025, the Company advanced its pipeline with approvals as follows:\nProduct Name\nApproval EU\nFiling\n'), null);

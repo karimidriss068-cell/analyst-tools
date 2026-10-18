@@ -30,7 +30,7 @@ const base = `${process.env.BASE_URL || 'http://localhost:' + PORT}`;
     await pg.waitForSelector('#nm-ev');
     const d0 = await pg.evaluate(() => ({ ev: $('nm-ev').value, pe: $('nm-pe').value, rev: $('nm-rev').value, tmpl: $('tmpl').value }));
     if (d0.ev !== '60' || d0.pe !== '80' || d0.rev !== '30') throw new Error('NM defaults wrong: ' + JSON.stringify(d0));
-    if (d0.tmpl !== 'director') throw new Error('default template should be director, got ' + d0.tmpl);
+    if (d0.tmpl !== 'full') throw new Error('default template should be full, got ' + d0.tmpl);
     await pg.fill('#nm-ev', '35');
     await pg.click('#save');
     await pg.waitForSelector('#msg .ok');

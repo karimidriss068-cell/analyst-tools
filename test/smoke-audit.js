@@ -56,14 +56,16 @@ async function flow(browser, name, vp, base, shots) {
     const t0 = await tile();
     await pg.evaluate(() => { document.getElementById('adv').open = true; });
     await pg.locator('#atab').scrollIntoViewIfNeeded();
-    await pg.fill('#atab input[data-k="base"][data-f="growth"]', '12');
-    await pg.fill('#atab input[data-k="base"][data-f="wacc"]', '8');
+    if (!/not set/.test(t0)) throw new Error('weighted DCF tile should read "not set" before any input: ' + t0);
+    for (const [k, g, w, t, pr] of [['bear', 6, 9, 1.5, 25], ['base', 12, 8, 2, 50], ['bull', 15, 7.5, 2.5, 25]]) for (const [f, v] of [['growth', g], ['wacc', w], ['tg', t], ['prob', pr]]) await pg.fill(`#atab input[data-k="${k}"][data-f="${f}"]`, String(v));
+    await pg.fill('#a-th', '15');
     await pg.click('#apply');
     await pg.waitForFunction(() => S.memo && S.memo.model && S.memo.model.assumptions && Math.abs(S.memo.model.assumptions.scenarios.base.growth - 0.12) < 1e-6, null, { timeout: 60000 });
     const t1 = await tile();
     const g = await pg.evaluate(() => ({ g: S.memo.model.assumptions.scenarios.base.growth, w: S.memo.model.assumptions.scenarios.base.wacc, call: S.memo.call && S.memo.call.key }));
     if (t0 === t1) throw new Error('weighted DCF tile did not change: ' + t0);
     if (Math.abs(g.w - 0.08) > 1e-6) throw new Error('wacc not applied: ' + JSON.stringify(g));
+    if (!g.call) throw new Error('a label is expected once all inputs and the threshold are set');
     return `base growth 12%, WACC 8%: "${t0.slice(0, 40)}" -> "${t1.slice(0, 40)}"`;
   });
   await guard(P + 'verification_panel', async () => {

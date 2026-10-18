@@ -43,7 +43,7 @@ const FX = path.join(root, 'test', 'fixtures', 'memo');
 const clone = o => JSON.parse(JSON.stringify(o));
 const loadFixtures = () => fs.readdirSync(FX).filter(f => f.endsWith('.json')).sort().map(f => ({ name: f, memo: JSON.parse(fs.readFileSync(path.join(FX, f), 'utf8')) }));
 const txt = r => (r == null ? '' : typeof r === 'string' ? r : Array.isArray(r) ? r.map(txt).join('') : r.t != null ? String(r.t) : '');
-const buildModel = (memo, template = 'director') => sector.injectDoc(D.build(memo, sanitizeSettings({ template }), { prior: null }), memo);
+const buildModel = (memo, template = 'full') => sector.injectDoc(D.build(memo, sanitizeSettings({ template }), { prior: null }), memo);
 
 // ---------------------------------------------------------------- number-register invariants
 const STATUSES = new Set(['VERIFIED', 'SOURCED', 'DERIVED', 'UNVERIFIED', 'FLAGGED', 'NOT_FOUND', 'MODEL', 'ASSUMPTION']);
@@ -89,7 +89,7 @@ function checkRegister(memo) {
 }
 
 // the same gate the real checks and the canaries use
-function gate(memo, template = 'director') {
+function gate(memo, template = 'full') {
   const model = buildModel(memo, template);
   const tag = TC.check(model.blocks);
   return { tag, register: checkRegister(memo), sections: model.sections ? model.sections.length : 0, model };
@@ -149,9 +149,9 @@ function gates() {
   const fx = loadFixtures();
   for (const { name, memo: m0 } of fx) {
     const memo = BREAK ? breakMemo(m0, BREAK) : m0;
-    for (const tmpl of ['director', 'default', 'boutique']) {
+    for (const tmpl of ['full', 'default', 'boutique']) {
       const g = gate(memo, tmpl);
-      if (BREAK === 'untagged' && tmpl === 'director') g.tag.violations.push(...TC.check([{ k: 'h1', t: '1. X' }, { k: 'p', r: [{ t: 'Injected number 42.7% with no tag.' }] }]).violations);
+      if (BREAK === 'untagged' && tmpl === 'full') g.tag.violations.push(...TC.check([{ k: 'h1', t: '1. X' }, { k: 'p', r: [{ t: 'Injected number 42.7% with no tag.' }] }]).violations);
       const ok = g.tag.violations.length === 0;
       (ok ? pass : fail)('Tag gate (frozen memos)', `${name} / ${tmpl}`, ok ? `${g.tag.units} numeric units, all tagged, every [F] a link` : g.tag.violations.slice(0, 2).map(v => v.why + ': ' + v.text.slice(0, 60)).join(' || '));
     }
@@ -325,7 +325,7 @@ async function errorCases(base) {
       const s = sanitizeSettings(inp);
       const model = sector.injectDoc(D.build(memo, s, {}), memo);
       const d = await renderDocx(model, memo, s), p = await renderPdf(model, memo, s), x = await renderXlsx(memo, s), h = renderHtml(model, memo, s);
-      const ok = d.slice(0, 2).toString() === 'PK' && Buffer.from(p.bytes).slice(0, 4).toString() === '%PDF' && x.slice(0, 2).toString() === 'PK' && /<main/.test(h) && !/<script/i.test(h) && s.template === 'director' && /^#[0-9a-fA-F]{6}$/.test(s.accent);
+      const ok = d.slice(0, 2).toString() === 'PK' && Buffer.from(p.bytes).slice(0, 4).toString() === '%PDF' && x.slice(0, 2).toString() === 'PK' && /<main/.test(h) && !/<script/i.test(h) && s.template === 'full' && /^#[0-9a-fA-F]{6}$/.test(s.accent);
       (ok ? pass : fail)(G, `settings: ${name}`, ok ? 'all four formats render; defaults applied' : 'render or sanitising failed');
     }
   } catch (e) { fail(G, 'settings rendering', e.message); }
@@ -454,19 +454,19 @@ function defineTraceability() {
     const nf = model.blocks.some(b => b.nf && /Pipeline, regulatory and launch passages/.test(txt(b.r)));
     return { ok: parts.length > 0 && shown, d: parts.length ? 'quoted, with filing links: ' + parts.join('; ') : 'no pipeline, approval or launch passage found in Item 1, MD&A or the earnings release' + (nf ? '; memo says NOT FOUND with the reason' : '') };
   });
-  row('F3', '3-year cash-flow projection, editable', ({ m, b }) => ({ ok: !!(m.projection && m.projection.available && m.projection.rows.length === 3), d: `${m.projection && m.projection.rows ? m.projection.rows.length : 0} projected years; editable in #ptab` }));
-  row('F3', 'Dividend sustainability (payout on earnings and FCF, coverage)', ({ m }) => { const r = m.decision.rows[0]; return { ok: !!(r.payout_earnings && r.payout_fcf) && ((m.cases && m.cases.sustainability) || []).length > 0, d: `payout ${(r.payout_earnings.v * 100).toFixed(1)}% of NI, ${(r.payout_fcf.v * 100).toFixed(1)}% of FCF; ${(m.cases.sustainability || []).length} case readings` }; });
+  row('F3', '3-year cash-flow projection, editable', ({ m, mu, haveU }) => ({ ok: haveU && !!(mu.projection && mu.projection.available && mu.projection.rows.length === 3) && m.projection.available === false, d: `empty until you set growth (${m.projection.available === false ? 'yes' : 'NO'}); with test inputs ${mu.projection && mu.projection.rows ? mu.projection.rows.length : 0} projected years; editable in #ptab` }));
+  row('F3', 'Dividend sustainability (payout on earnings and FCF, coverage)', ({ m, mu, haveU }) => { const r = m.decision.rows[0]; const sus = (mu.cases && mu.cases.sustainability) || []; return { ok: haveU && !!(r.payout_earnings && r.payout_fcf) && sus.length > 0, d: `payout ${(r.payout_earnings.v * 100).toFixed(1)}% of NI, ${(r.payout_fcf.v * 100).toFixed(1)}% of FCF; ${sus.length} case readings once you set assumptions` }; });
   row('F3', 'Buybacks', ({ m }) => { const r = m.decision.rows[0]; return { ok: !!(r.buybacks && r.buybacks.v != null), d: r.buybacks ? `FY${r.fy} $${Math.round(r.buybacks.v / 1e6).toLocaleString()}M` : 'none' }; });
   row('F3', 'Share count falling?', ({ m }) => { const t = m.decision.trends.share_count; return { ok: !!t, d: t ? `${(t.pct * 100).toFixed(1)}% FY${t.from_fy}-FY${t.to_fy}` : 'none' }; });
   row('F3', 'Debt rising/falling', ({ m }) => { const t = m.decision.trends.net_debt; return { ok: !!t, d: t ? `net debt change $${(t.change / 1e9).toFixed(1)}B FY${t.from_fy}-FY${t.to_fy}` : 'none' }; });
-  row('F3', 'ROIC vs cost of capital, formula shown', ({ m, text }) => { const r = m.decision.rows[0]; return { ok: !!(r.roic && r.roic_spread) && /ROIC = operating income/.test(text), d: `ROIC ${(r.roic.v * 100).toFixed(1)}% vs ${(m.decision.cost_of_capital.value * 100).toFixed(1)}% (${m.decision.cost_of_capital.basis})` }; });
+  row('F3', 'ROIC vs cost of capital, formula shown', ({ m, mu, haveU, text }) => { const r = m.decision.rows[0], ru = mu.decision.rows[0]; return { ok: haveU && !!(r.roic && ru.roic_spread) && m.decision.cost_of_capital === null && r.roic_spread == null && /ROIC = operating income/.test(text), d: `ROIC ${(r.roic.v * 100).toFixed(1)}%; no WACC set: no spread; with a WACC of ${(mu.decision.cost_of_capital.value * 100).toFixed(1)}% (${mu.decision.cost_of_capital.basis}) the spread is ${(ru.roic_spread.v * 100).toFixed(1)}pp` }; });
   row('F4', 'Dividends found', ({ m }) => ({ ok: !!(m.data.fin.years[0].dividends), d: m.data.fin.years[0].dividends ? `$${Math.round(m.data.fin.years[0].dividends.v / 1e6).toLocaleString()}M, ${m.data.fin.years[0].dividends.tag}` : 'missing' }));
   row('F4', 'Operating profit', ({ m }) => ({ ok: !!(m.data.fin.years[0].operatingIncome), d: m.data.fin.years[0].operatingIncome ? `$${Math.round(m.data.fin.years[0].operatingIncome.v / 1e6).toLocaleString()}M${m.data.fin.years[0].operatingIncome.derived ? ' (derived)' : ''}` : 'missing' }));
   row('F4', 'ROIC present', ({ m }) => ({ ok: !!(m.decision.rows[0].roic), d: m.decision.rows[0].roic ? `${(m.decision.rows[0].roic.v * 100).toFixed(1)}%` : 'missing' }));
   row('F4', 'R&D not too low', ({ m }) => { const y = m.data.fin.years[0]; return { ok: !!(y.rd && y.revenue && y.rd.v / y.revenue.v > 0.05), d: y.rd ? `$${Math.round(y.rd.v / 1e6).toLocaleString()}M = ${(y.rd.v / y.revenue.v * 100).toFixed(1)}% of revenue` : 'missing' }; });
-  row('F5', 'No over/undervalued label on placeholders', ({ m, text }) => { const placeholders = m.assumptions_are_placeholders !== false; return { ok: m.call === null && !/\b(is|looks|appears)\s+(under|over)valued\b/i.test(text), d: `call=${JSON.stringify(m.call)}; placeholders=${placeholders}` }; });
-  row('F5', 'Which assumptions lead to which outcome', ({ m }) => { const o = m.outcome_table; return { ok: !!(o && o.available && o.grid.length === 5 && o.grid[0].length === 5), d: o ? `${o.grid.length}x${o.grid[0].length} grid at WACC ${(o.wacc * 100).toFixed(1)}%` : 'none' }; });
-  row('F5', 'Plain-words reverse DCF', ({ m }) => { const b = m.business_translation; return { ok: !!(b && b.available && b.lines.length >= 2), d: b ? b.lines[0].slice(0, 120) : 'none' }; });
+  row('F5', 'No over/undervalued label on placeholders', ({ m, mu, haveU, text }) => ({ ok: m.call === null && m.model.available === false && !/\b(is|looks|appears)\s+(under|over)valued\b/i.test(text) && haveU && !!mu.call, d: `no inputs: call=${JSON.stringify(m.call)}, forward DCF available=${m.model.available}; with all test inputs and a threshold a label exists: ${mu.call ? mu.call.key : 'none'}` }));
+  row('F5', 'Which assumptions lead to which outcome', ({ mu, haveU }) => { const o = mu.outcome_table; return { ok: haveU && !!(o && o.available && o.grid.length === 5 && o.grid[0].length === 5), d: o ? `${o.grid.length}x${o.grid[0].length} grid at WACC ${(o.wacc * 100).toFixed(1)}%` : 'none' }; });
+  row('F5', 'Plain-words reverse DCF', ({ m, mu, haveU }) => { const b = mu.business_translation, r = m.reverse_summary; return { ok: haveU && !!(b && b.available && b.lines.length >= 2) && r.available && r.mode === 'range' && /implies/.test(r.headline), d: `no inputs: ${r.headline.slice(0, 110)}; with inputs: ${b ? b.lines[0].slice(0, 80) : 'none'}` }; });
   row('F5', 'Editable assumptions kept', ({ b }) => b['desktop.assumption_edit'] ? { ok: b['desktop.assumption_edit'].ok, d: b['desktop.assumption_edit'].d } : { ok: null, why: 'browser suite did not run' });
   row('F6', 'Extreme valuations handled', ({ m }) => { const s = m.data.val.peer_stats.pe_ratio, L = m.data.val.nm_limits; return { ok: !!(s && typeof s.nm_extreme === 'number' && L), d: `P/E: n=${s.n}, ${s.nm_negative} negative, ${s.nm_extreme} extreme excluded; limits ${JSON.stringify(L)}; median+IQR` }; });
   row('F6', 'Outliers listed and toggleable', ({ b }) => b['desktop.peer_toggle'] ? { ok: b['desktop.peer_toggle'].ok, d: b['desktop.peer_toggle'].d } : { ok: null, why: 'browser suite did not run' });
@@ -560,15 +560,16 @@ async function previewChecks(base) {
   if (r.ok === null) nv(G, 'production deployment', r.detail + '; ' + idWhy); else (r.ok ? pass : fail)(G, 'production deployment', r.detail);
 }
 
-async function traceability(memo, browserRes) {
+async function traceability(memo, browserRes, memoU) {
   const G = 'Director traceability (F1-F7, live)';
   const model = buildModel(memo);
   const text = JSON.stringify(model.blocks.map(b => (b.r ? txt(b.r) : b.items ? b.items.map(txt).join(' ') : b.rows ? b.rows.map(r => r.map(txt).join(' ')).join(' ') : '')));
   const out = [];
   for (const rw of ROWS) {
     let r;
-    try { r = rw.fn({ m: memo, model, text, b: browserRes }); } catch (e) { r = { ok: false, d: 'check threw: ' + e.message }; }
+    try { r = rw.fn({ m: memo, mu: memoU || memo, haveU: !!memoU, model, text, b: browserRes }); } catch (e) { r = { ok: false, d: 'check threw: ' + e.message }; }
     const id = `${rw.n} ${rw.point}`;
+    if (/haveU/.test(rw.fn.toString()) && !memoU) { const why = 'needs the second live memo (the same ticker with test assumptions typed in), which was not available in this run'; nv(G, id, why); out.push({ ...rw, status: 'NOT VERIFIED', d: why }); continue; }
     if (r.ok === null) { nv(G, id, r.why); out.push({ ...rw, status: 'NOT VERIFIED', d: r.why }); }
     else { (r.ok ? pass : fail)(G, id, r.d); out.push({ ...rw, status: r.ok ? 'PASS' : 'FAIL', d: r.d }); }
   }
@@ -598,13 +599,53 @@ function writeTraceability(rows, src) {
 }
 
 // ---------------------------------------------------------------- J. director review fixes, checked on the live JNJ deep memo
-function reviewFixes(memo, live) {
-  const G = 'Director review fixes (live JNJ deep memo)';
-  if (!live) { for (const id of ['opening story', 'peers', 'NM in peer tables', 'dividend per share', 'approvals list', 'balance-sheet tag and share counts', 'acquisitions cash consistent', 'verification headline']) nv(G, id, 'no live memo in this run; the frozen fixture was produced before these fixes and is not evidence for them'); return; }
+function reviewFixes(memo, live, memoU) {
+  const G = 'Review fixes (live JNJ deep memo)';
+  if (!live) { for (const id of ['what drove growth table', 'own history', 'shareholder yield', 'valuation starts empty', 'reverse DCF first', 'with typed inputs', 'opening story', 'peers', 'NM in peer tables', 'dividend per share', 'approvals list', 'balance-sheet tag and share counts', 'acquisitions cash consistent', 'verification headline']) nv(G, id, 'no live memo in this run; the frozen fixture was produced before these fixes and is not evidence for them'); return; }
   const model = buildModel(memo);
   const flat = b => (b.r ? txt(b.r) : b.items ? b.items.map(txt).join(' ') : b.rows ? [(b.head || []).map(h => txt(h && h.t != null ? h.t : h)).join(' | '), ...b.rows.map(r => r.map(txt).join(' | '))].join('\n') : b.t || '');
   const text = model.blocks.map(flat).join('\n');
-  const chk = (id, fn) => { try { const r = fn(); (r.ok ? pass : fail)(G, id, r.d); } catch (e) { fail(G, id, 'check threw: ' + e.message); } };
+  const chk = (id, fn) => { try { const r = fn(); if (r.ok === null) nv(G, id, 'needs the second live memo (the same ticker with test assumptions typed in), which was not available in this run'); else (r.ok ? pass : fail)(G, id, r.d); } catch (e) { fail(G, id, 'check threw: ' + e.message); } };
+  chk('what drove growth table', () => {
+    const gt = memo.data.moat.drivers && memo.data.moat.drivers.growth_table;
+    if (!gt) return { ok: false, d: 'no growth table (segment / area revenue not tagged for two years?)' };
+    const sums = gt.groups.map(g => ({ key: g.key, rows: g.rows.length, sum: g.rows.reduce((a, r) => a + r.contribution_pp, 0) }));
+    const q = (memo.data.moat.drivers.mdna && memo.data.moat.drivers.mdna.driver_quotes) || [];
+    const verbatim = q.every(x => /\w/.test(x.sentence) && x.sentence.length >= 50);
+    return { ok: sums.every(x => Math.abs(x.sum - gt.total_growth) < 1e-9) && gt.groups.length >= 1 && verbatim, d: `${sums.map(x => `${x.key}: ${x.rows} rows add to ${(x.sum * 100).toFixed(3)} pp`).join('; ')} vs total growth ${(gt.total_growth * 100).toFixed(3)} pp; ${q.length} verbatim MD&A explanation(s)` };
+  });
+  chk('own history', () => {
+    const h = memo.history; if (!h || !h.available) return { ok: false, d: 'history missing' };
+    const r = h.rows, c3 = h.cagr3, ok3 = c3.v != null && Math.abs(c3.v - (Math.pow(r[0].revenue / r[3].revenue, 1 / 3) - 1)) < 1e-9;
+    return { ok: ok3 && /not a forecast/.test(h.label) && h.cagr5 && (h.cagr5.v != null || !!h.cagr5.why), d: `3-year revenue CAGR ${(c3.v * 100).toFixed(2)}% (${c3.formula}); 5-year ${h.cagr5.v != null ? (h.cagr5.v * 100).toFixed(2) + '%' : 'not set: ' + h.cagr5.why}; operating margin FY${r[0].fy} ${(r[0].op_margin * 100).toFixed(1)}%, FCF conversion ${r[0].fcf_conversion != null ? r[0].fcf_conversion.toFixed(2) + 'x' : 'n/a'}` };
+  });
+  chk('shareholder yield', () => {
+    const y = memo.shareholder_yield; if (!y || !y.available) return { ok: false, d: 'yield missing: ' + (y && y.reason) };
+    const r0 = y.rows[0], recomputed = r0.total / y.market_cap, reg = memo.numbers.filter(n => n.section === 'History and yield');
+    const unsourced = reg.filter(n => !(n.src && n.src.accn && n.src.url) || !/^Computed: /.test(n.method));
+    return { ok: Math.abs(r0.yield - recomputed) < 1e-12 && r0.sources.length >= 3 && unsourced.length === 0 && reg.length >= 10, d: `FY${r0.fy}: (dividends ${Math.round(r0.dividends / 1e6)}M + net repurchases ${Math.round(r0.net_repurchases / 1e6)}M + net debt paydown ${Math.round(r0.net_debt_paydown / 1e6)}M) / market cap ${Math.round(y.market_cap / 1e6)}M = ${(r0.yield * 100).toFixed(2)}%; FCF yield ${(r0.fcf_yield * 100).toFixed(2)}%; ${reg.length} register entries, ${unsourced.length} without filing + formula` };
+  });
+  chk('valuation starts empty', () => {
+    const A = memo.model.assumptions.scenarios, nulls = ['bear', 'base', 'bull'].every(k => ['growth', 'wacc', 'tg', 'marginDelta', 'prob'].every(f => A[k][f] === null));
+    const modelNums = memo.numbers.filter(n => n.status === 'MODEL').map(n => n.key), assump = memo.numbers.filter(n => n.status === 'ASSUMPTION');
+    const ok = nulls && memo.model.available === false && memo.model.needsInput === true && memo.call === null && memo.projection.available === false && memo.decision.cost_of_capital === null && modelNums.every(k => /^model\.reverse_(low|high)$/.test(k)) && assump.length === 0 && memo.data.val.capm.ke === null;
+    return { ok, d: `all 15 forward-looking inputs null: ${nulls}; forward DCF available=${memo.model.available}; label=${memo.call}; model numbers: ${modelNums.join(', ') || 'none'}; assumption numbers: ${assump.length}; equity risk premium/cost of equity: ${memo.data.val.capm.ke}` };
+  });
+  chk('reverse DCF first', () => {
+    const i = model.blocks.findIndex(b => b.k === 'h1' && /^8\. /.test(b.t)), rest = model.blocks.slice(i + 1);
+    const idx = re => rest.findIndex(b => (b.k === 'h2' && re.test(b.t)));
+    const rev = idx(/What the price implies: reverse DCF/), hist = idx(/own history/), fwd = idx(/Forward DCF/), scen = rest.findIndex(b => b.k === 'p' && /Your assumptions/.test(txt(b.r || '')));
+    const g = memo.reverse_grid;
+    return { ok: rev >= 0 && rev <= 1 && hist > rev && fwd > hist && g && g.grid.length === 6 && g.grid[0].length === 5, d: `section 8 order: reverse DCF at block ${rev}, own history ${hist}, forward DCF ${fwd}; grid ${g ? g.grid.length + 'x' + g.grid[0].length : 'missing'}; ${memo.reverse_summary.headline.slice(0, 120)}` };
+  });
+  chk('with typed inputs', () => {
+    if (!memoU) return { ok: null };
+    const M = require('../lib/memo/model'), m = memoU.model, b = m.scenarios.base, A = m.assumptions.scenarios.base;
+    const again = M.dcf({ ...m.base, g: A.growth, tg: A.tg, mT: m.m0, wacc: A.wacc }).perShare;
+    const grid = m.sens, cellOk = Math.abs(M.dcf({ ...m.base, g: A.growth, tg: grid.tgs[1], mT: m.m0, wacc: grid.waccs[2] }).perShare - grid.grid[2][1]) < 1e-9;
+    const marked = grid.waccs.includes(A.wacc) && grid.tgs.includes(A.tg);
+    return { ok: Math.abs(again - b.perShare) < 1e-9 && cellOk && !marked && m.weighted != null && !!memoU.call && memoU.numbers.filter(n => n.status === 'ASSUMPTION').every(n => /Your input/.test(n.method)), d: `base DCF ${b.perShare.toFixed(2)}/share re-computed ${again.toFixed(2)}; sensitivity cell recomputed independently; the user's WACC (8.5%) is not a grid row so no cell is a base case; weighted ${m.weighted.toFixed(2)}; label ${memoU.call.key}` };
+  });
   chk('opening story', () => { const w = memo.story.getting_worse, f = w[0]; const okQ = !!f && f.kind === 'quarter_gaap' && /GAAP/.test(f.text); const noFlags = !w.some(x => x.kind === 'data_review'); return { ok: okQ && noFlags && Array.isArray(memo.story.check_data), d: `getting worse #1: "${f ? f.text.slice(0, 160) : 'none'}"; plausibility flags in "check the data": ${(memo.story.check_data || []).length}, in "getting worse": ${w.filter(x => x.kind === 'data_review').length}` }; });
   chk('peers', () => {
     const v = memo.data.val, ps = v.peers || [], inc = ps.filter(p => p.included !== false), by = Object.fromEntries(ps.map(p => [p.ticker, p]));
@@ -630,14 +671,56 @@ function reviewFixes(memo, live) {
 
 // ---------------------------------------------------------------- K. quick and deep use one peer set (live)
 function quickDeepPeers() {
-  const G = 'Peers: quick and deep agree (live JNJ, JPM, XOM)';
+  const G = 'Peers: quick and deep agree (live JNJ, JPM, XOM, PEP)';
   const r = spawnSync(process.execPath, ['test/quick-deep-peers.js'], { cwd: root, encoding: 'utf8', timeout: 1500000, env: { ...process.env, SMOKE_PORT: '3947' } });
   const lines = (r.stdout + r.stderr).split('\n');
-  for (const t of ['JNJ', 'JPM', 'XOM']) {
+  for (const t of ['JNJ', 'JPM', 'XOM', 'PEP']) {
     const l = lines.find(x => new RegExp('(PASS|FAIL) ' + t + ':').test(x));
     if (!l) { fail(G, t, 'test produced no line: ' + (r.stderr || r.stdout).slice(0, 200)); continue; }
     (/PASS/.test(l) ? pass : fail)(G, t, l.replace(/^\s*(PASS|FAIL) /, '').slice(0, 300));
   }
+}
+
+// ---------------------------------------------------------------- L. nothing a user can see mentions the review that shaped the tool
+async function reviewerWords(base) {
+  const G = 'No reviewer wording (served site and generated memos)';
+  if (!base) { nv(G, 'served files and memos', 'offline mode: needs a running server'); return; }
+  const RW = require('../test/helpers/reviewer-words');
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+  const pub = path.join(root, 'public');
+  const files = walk(pub).map(f => path.relative(pub, f).split(path.sep).join('/')).filter(f => /\.(html|js|css|json|md|txt|xml|svg|ya?ml)$/i.test(f));
+  const bad = [], skipped = [];
+  let n = 0;
+  for (let i = 0; i < files.length; i += 6) {
+    await Promise.all(files.slice(i, i + 6).map(async f => {
+      try { const r = await fetch(`${base}/${f}`, { redirect: 'follow', signal: AbortSignal.timeout(60000) }); if (r.status !== 200) { skipped.push(`${f} HTTP ${r.status}`); return; } n++; for (const h of RW.hits(await r.text())) bad.push(`/${f} ${h}`); } catch (e) { skipped.push(`${f} ${e.message}`); }
+    }));
+  }
+  (bad.length || n < files.length * 0.9 ? fail : pass)(G, 'served files', `${n} of ${files.length} files under public/ fetched from ${base} and searched for director / Epoch / TD: ${bad.length} hit(s)${bad.length ? ' - ' + bad.slice(0, 3).join(' | ') : ''}${skipped.length ? `; not fetched: ${skipped.slice(0, 3).join(', ')}` : ''}`);
+  // API responses
+  const apis = ['/api/memo?info=version', '/api/health'];
+  const ab = [];
+  for (const a of apis) { try { const r = await fetch(base + a, { signal: AbortSignal.timeout(60000) }); for (const h of RW.hits(await r.text())) ab.push(a + ' ' + h); } catch (e) { ab.push(a + ' ' + e.message); } }
+  (ab.length ? fail : pass)(G, 'API responses', `${apis.join(', ')}: ${ab.length} hit(s)${ab.length ? ' - ' + ab[0] : ''}`);
+  // generated memos, all four formats
+  for (const [t, d] of [['JNJ', 'quick'], ['XOM', 'quick']]) {
+    for (const fmt of ['html', 'docx', 'pdf', 'xlsx']) {
+      const id = `${t} ${d} ${fmt}`;
+      try {
+        const r = await fetch(`${base}/api/memo?ticker=${t}&depth=${d}&format=${fmt}`, { signal: AbortSignal.timeout(120000) });
+        if (r.status !== 200) { fail(G, id, `HTTP ${r.status}`); continue; }
+        const buf = Buffer.from(await r.arrayBuffer());
+        const text = fmt === 'html' ? RW.stripMarkup(buf.toString('utf8')) : fmt === 'pdf' ? RW.pdfText(buf) : await RW.zipText(buf);
+        const h = RW.hits(RW.noQuotes(text));
+        (h.length || text.length < 2000 ? fail : pass)(G, id, `${text.length} characters of text searched: ${h.length} hit(s)${h.length ? ' - ' + h[0] : ''}; template line ${/Template: Full research memo \(13 sections\)/.test(text.replace(/\s+/g, ' ')) ? 'present' : 'absent'}`);
+      } catch (e) { fail(G, id, e.message); }
+    }
+  }
+  // internal documents are not served
+  const internal = ['/README.md', '/CHANGELOG.md', '/package.json', '/STATUS.md', '/docs/deploy-preview-plan.md', '/docs/audits/release-audit.md', '/docs/known-limits.md', '/docs/audits/director-traceability.md', '/test/review-fixes.js', '/scripts/release-audit.js', '/lib/memo/template.js', '/.git/config', '/.env'];
+  const served = [];
+  for (const p of internal) { try { const r = await fetch(base + p, { redirect: 'manual', signal: AbortSignal.timeout(30000) }); const t = r.status === 200 ? await r.text() : ''; if (r.status === 200 && !/<html|<!doctype/i.test(t.slice(0, 200))) served.push(`${p} (HTTP 200, ${t.length} bytes)`); } catch (e) { /* unreachable = not served */ } }
+  (served.length ? fail : pass)(G, 'internal documents are not served', `${internal.length} paths probed (README, CHANGELOG, package.json, docs/, test/, scripts/, lib/, .git, .env): ${served.length ? 'SERVED: ' + served.join(', ') : 'none returns file content'}`);
 }
 
 // ---------------------------------------------------------------- report
@@ -704,9 +787,13 @@ function report(meta) {
     let memoWhy = 'offline or no server';
     if (wantLive && base) { try { const j = await get(`${base}/api/memo?ticker=JNJ&depth=deep&format=json`, { timeout: 600000 }); if (j.json && j.json.numbers) memo = j.json; else memoWhy = `HTTP ${j.status}: ${(j.text || '').slice(0, 160)}`; } catch (e) { memoWhy = e.message + (e.cause ? ' - ' + (e.cause.code || e.cause.message) : ''); } }
     if (!memo) { memo = loadFixtures().find(f => /jnj/.test(f.name)).memo; src = 'frozen JNJ deep memo (live run unavailable)'; }
-    const rows = await traceability(memo, browserRes);
-    reviewFixes(memo, src.startsWith('live'));
-    if (wantLive) quickDeepPeers(); else for (const t of ['JNJ', 'JPM', 'XOM']) nv('Peers: quick and deep agree (live JNJ, JPM, XOM)', t, 'offline mode: reads live SEC and price data');
+    // the same memo with test assumptions typed in (the tool never supplies them): what exists only after the user has set growth, WACC, terminal growth, probabilities and a threshold
+    let memoU = null;
+    if (wantLive && base && src.startsWith('live')) { try { const j = await get(`${base}/api/memo?ticker=JNJ&depth=deep&format=json&growth=5&wacc=8.5&tg=2&bear_growth=2&bear_wacc=9.5&bear_tg=1.5&bull_growth=8&bull_wacc=7.5&bull_tg=2.5&probs=25/50/25&threshold=15`, { timeout: 600000 }); if (j.json && j.json.numbers) memoU = j.json; } catch (e) { /* the rows that need it report NOT VERIFIED */ } }
+    const rows = await traceability(memo, browserRes, memoU);
+    reviewFixes(memo, src.startsWith('live'), memoU);
+    await reviewerWords(wantLive ? base : null);
+    if (wantLive) quickDeepPeers(); else for (const t of ['JNJ', 'JPM', 'XOM', 'PEP']) nv('Peers: quick and deep agree (live JNJ, JPM, XOM, PEP)', t, 'offline mode: reads live SEC and price data');
     if (!NOWRITE && src.startsWith('live') && !BASE) writeTraceability(rows, src);
     else if (!src.startsWith('live')) nv('Director traceability (F1-F7, live)', 'live output', 'no live memo could be produced in this run (' + memoWhy + '); rows above were checked against the frozen fixture and the traceability file was not updated');
     if (BASE) await previewChecks(base);

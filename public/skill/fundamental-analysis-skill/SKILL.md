@@ -59,7 +59,7 @@ Chat context is finite: for `deep`, write pass notes to files in the sandbox (`n
 
 ## 6. Files (only claim what you really produced)
 - Always: the memo in chat (markdown). Optional: Word memo and Excel model - procedure and fallbacks in `references/07-output-files.md`.
-- Connector download links (`get_download_link`: memo PDF/Word/Excel, tear sheet) regenerate files from live data when the USER opens them; give the links, do not fetch them. Their DCF uses PLACEHOLDER assumptions - say so.
+- Connector download links (`get_download_link`: memo PDF/Word/Excel, tear sheet) regenerate files from live data when the USER opens them; give the links, do not fetch them. Their forward DCF stays empty until the user enters assumptions - say so.
 - Final message must state exactly which files were produced and which numbers came from which source type.
 
 ## 7. Style

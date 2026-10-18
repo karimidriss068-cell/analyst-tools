@@ -69,9 +69,13 @@ async function test(name, fn) {
     wellFormed('<?xml version="1.0"?><a x="1"><b/>text &amp; more</a>', 'good');
   });
   const settings = sanitizeSettings({ firm: 'Northwind Research' });
-  for (const f of files) {
-    const memo = JSON.parse(fs.readFileSync(path.join(FX, f), 'utf8'));
-    const base = f.replace(/\.json$/, '');
+  // the frozen memos (no user input: empty forward DCF) and the same memos after the user typed assumptions (all three scenarios / base case only)
+  const { withUser, FULL, BASE_ONLY } = require('./helpers/with-user');
+  const entries = files.map(f => [f.replace(/\.json$/, ''), JSON.parse(fs.readFileSync(path.join(FX, f), 'utf8'))]);
+  for (const [nm, user, tag] of [['jnj-deep', FULL, 'full-inputs'], ['jnj-deep', BASE_ONLY, 'base-only'], ['xom-quick', FULL, 'full-inputs'], ['wmt-quick', BASE_ONLY, 'base-only']]) {
+    const e = entries.find(x => x[0] === nm); if (e) entries.push([`${nm}+${tag}`, withUser(e[1], user)]);
+  }
+  for (const [base, memo] of entries) {
     const model = sector.injectDoc(D.build(memo, settings, { prior: null }), memo);
 
     await test(`${base}.docx: unzips, every part is well-formed XML, numbers are tagged in the body`, async () => {

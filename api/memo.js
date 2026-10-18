@@ -5,7 +5,7 @@
 //   POST     /api/memo?stage=diff           body {memo|snapshot, prior}                                         -> quarterly-update diff (JSON)
 //   GET|POST /api/memo?stage=filing-diff&ticker=  -> YoY 10-K Item 1A + critical-accounting diff (JSON)
 //   POST     /api/memo?format=docx|pdf|xlsx|html|json|snapshot  body {memo, settings, prior?}                        -> download
-//   GET      /api/memo?ticker=&depth=&format=docx|pdf|xlsx|json|snapshot[&firm=&accent=&template=director|default|boutique&probs=25/50/25&wacc=&tg=&growth=&peers=&sector=auto|bank|reit|software|generic]  -> one-shot (runs every stage server-side)
+//   GET      /api/memo?ticker=&depth=&format=docx|pdf|xlsx|json|snapshot[&firm=&accent=&template=full|default|boutique&probs=25/50/25&wacc=&tg=&growth=&bear_growth=&bear_wacc=&bear_tg=&bull_growth=&bull_wacc=&bull_tg=&margin=&threshold=&peers=&sector=auto|bank|reit|software|generic]  -> one-shot (runs every stage server-side)
 //   GET      /api/memo?info=providers       -> data-provider registry (EDGAR working; licensed stubs NOT implemented)
 // Nothing is stored. Settings (firm name, logo, labels) arrive with each request and are used only to render that response.
 const { wrap, sendJson, sendFile, q, readBody, ApiError, DISCLAIMER, baseUrl } = require('../lib/http');
@@ -49,7 +49,16 @@ function assumptionsFromQuery(p) {
   if (p.tg != null) base.tg = pctOrFrac(p.tg);
   if (p.growth != null) base.growth = pctOrFrac(p.growth);
   if (Object.keys(base).length) sc.base = { ...(sc.base || {}), ...base };
-  return Object.keys(sc).length ? { scenarios: sc } : undefined;
+  // optional bear / bull inputs and the label threshold: all the user's own numbers, none defaulted
+  for (const k of ['bear', 'bull']) {
+    const o = {};
+    for (const f of ['growth', 'wacc', 'tg']) if (p[`${k}_${f}`] != null && p[`${k}_${f}`] !== '') o[f] = pctOrFrac(p[`${k}_${f}`]);
+    if (Object.keys(o).length) sc[k] = { ...(sc[k] || {}), ...o };
+  }
+  if (p.margin != null && p.margin !== '') sc.base = { ...(sc.base || {}), marginDelta: pctOrFrac(p.margin) };
+  const out = Object.keys(sc).length ? { scenarios: sc } : undefined;
+  if (p.threshold != null && p.threshold !== '' && isFinite(Number(p.threshold))) return { ...(out || {}), callThreshold: pctOrFrac(p.threshold) };
+  return out;
 }
 
 async function runAllStages(ticker, depth, peers, provider, exclude = '', include = '', nm = null) {
@@ -130,7 +139,7 @@ module.exports = wrap(async (req, res) => {
     const memo = assemble({ modules, depth, assumptions: assumptionsFromQuery(p), ticker });
     memo.ai = await aiNarrative.generate(memo);
     if (fmt === 'summary') {
-      const qs = new URLSearchParams({ ticker, depth }); if (p.peers) qs.set('peers', peersOf(p.peers)); for (const k of ['probs', 'wacc', 'tg', 'growth', 'sector', 'firm', 'accent', 'template', 'analyst']) if (p[k] != null && p[k] !== '') qs.set(k, p[k]);
+      const qs = new URLSearchParams({ ticker, depth }); if (p.peers) qs.set('peers', peersOf(p.peers)); for (const k of ['probs', 'wacc', 'tg', 'growth', 'bear_growth', 'bear_wacc', 'bear_tg', 'bull_growth', 'bull_wacc', 'bull_tg', 'margin', 'threshold', 'sector', 'firm', 'accent', 'template', 'analyst']) if (p[k] != null && p[k] !== '') qs.set(k, p[k]);
       const dl = f => `${baseUrl(req)}/api/memo?${qs}&format=${f}`;
       const t = memo.target, E = memo.entity;
       return sendJson(res, 200, {

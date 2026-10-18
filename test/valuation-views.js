@@ -8,8 +8,10 @@ let pass = 0, fail = 0; const test = (n, fn) => { try { fn(); console.log('  PAS
 
 for (const [tk, d] of Object.entries(fx.tickers)) {
   console.log('\n' + tk);
-  const defaults = M.defaultAssumptions({ revCagr: d.rev_cagr, ltmGrowth: d.ltm_growth });
-  const a = M.sanitizeAssumptions(null, defaults).assumptions;
+  const defaults = M.defaultAssumptions();
+  // test inputs a user could type; the tool supplies none of them
+  const g0 = Math.max(0.02, Math.min(0.12, d.ltm_growth == null ? 0.05 : d.ltm_growth));
+  const a = M.sanitizeAssumptions({ scenarios: { bear: { growth: g0 - 0.04, wacc: 0.095, tg: 0.015, prob: 0.25 }, base: { growth: g0, wacc: 0.085, tg: 0.02, prob: 0.5 }, bull: { growth: g0 + 0.04, wacc: 0.075, tg: 0.025, prob: 0.25 } }, callThreshold: 0.15 }, defaults).assumptions;
   const inputs = { rev0: d.rev0, fcf0: d.fcf0, debt: d.debt, cash: d.cash, pref: 0, mi: 0, shares: d.shares, financial: false };
   const vm = M.valuate({ inputs, assumptions: a, price: d.price });
   const cases = M.projectionCases({ vm, assumptions: a, cash: { dividends: d.dividends, buybacks: d.buybacks } });
@@ -29,8 +31,8 @@ for (const [tk, d] of Object.entries(fx.tickers)) {
     assert.ok(Math.abs(r.shareholder_return_cover - r.fcf / (d.dividends + d.buybacks)) < 1e-9);
     const s = cases.sustainability.find(x => x.case === 'base'); assert.ok(/FCF/.test(s.text) && typeof s.covered === 'boolean');
   });
-  test('placeholders are labelled as such; user growth/margin override only the base case', () => {
-    assert.equal(cases.basis.base, 'placeholder');
+  test('the cases come from your assumptions; user growth/margin per year override only the base case', () => {
+    assert.equal(cases.basis.base, 'your assumptions');
     const u = M.projectionCases({ vm, assumptions: a, user: { growth: [0.10, 0.05, 0.00], margin: [0.30, 0.30, 0.30] }, cash: { dividends: d.dividends, buybacks: d.buybacks } });
     assert.equal(u.basis.base, 'user'); assert.ok(Math.abs(u.cases.base.rows[0].revenue - d.rev0 * 1.10) < 1);
     assert.ok(Math.abs(u.cases.bear.rows[0].revenue - cases.cases.bear.rows[0].revenue) < 1e-6);
@@ -60,18 +62,18 @@ for (const [tk, d] of Object.entries(fx.tickers)) {
     assert.ok(bt.available);
     assert.ok(Math.abs(bt.revenue_y5 / (d.rev0 * Math.pow(1 + bt.implied_growth, 5)) - 1) < 1e-9);
     assert.ok(bt.lines.length >= 2 && /implies/.test(bt.lines[0]) && /\$/.test(bt.lines[1]));
-    assert.ok(/PLACEHOLDER/.test(bt.lines[0]));
+    assert.ok(!/PLACEHOLDER|placeholder/.test(bt.lines.join(' ')) && /your/.test(bt.lines[0]), 'it speaks of your discount rate');
   });
-  test('with user inputs the translation drops the placeholder warning', () => {
-    const au = M.sanitizeAssumptions({ scenarios: { base: { growth: 0.05, wacc: 0.085, tg: 0.02 } } }, defaults).assumptions;
-    const vu = M.valuate({ inputs, assumptions: au, price: d.price });
-    const b2 = M.businessTranslation(vu, d.price, au, {});
-    if (b2.available) assert.ok(!/PLACEHOLDER/.test(b2.lines[0]));
+  test('only the cases you set are projected: base alone gives one case and no sustainability line for the others', () => {
+    const ab = M.sanitizeAssumptions({ scenarios: { base: { growth: g0, wacc: 0.085, tg: 0.02 } } }, defaults).assumptions;
+    const vb = M.valuate({ inputs, assumptions: ab, price: d.price });
+    const cb = M.projectionCases({ vm: vb, assumptions: ab, cash: { dividends: d.dividends, buybacks: d.buybacks } });
+    assert.deepStrictEqual(cb.done, ['base']); assert.deepStrictEqual(Object.keys(cb.cases), ['base']); assert.equal(cb.sustainability.length, 1);
   });
 }
 console.log('\nedge cases');
 test('no price or no DCF: unavailable with a reason, no numbers', () => {
-  const a = M.sanitizeAssumptions(null, M.defaultAssumptions({ revCagr: 0.05, ltmGrowth: 0.05 })).assumptions;
+  const a = M.sanitizeAssumptions(null, M.defaultAssumptions()).assumptions;
   assert.equal(M.outcomeTable(null, 100, a).available, false);
   assert.equal(M.projectionCases({ vm: { available: false, reason: 'x' }, assumptions: a }).available, false);
   assert.equal(M.businessTranslation({ available: false }, 100, a).available, false);

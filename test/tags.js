@@ -1,5 +1,5 @@
 'use strict';
-// Phase 4: the 13-section director memo. Every number carries [F] fact / [E] estimate / [O] opinion; no section is silently
+// Phase 4: the 13-section full memo. Every number carries [F] fact / [E] estimate / [O] opinion; no section is silently
 // empty; every gap carries a reason code; the NM limits are editable. Runs offline on frozen memo JSON (test/fixtures/memo).
 // Run: node test/tags.js
 const assert = require('assert');
@@ -16,7 +16,7 @@ const test = (name, fn) => { try { fn(); console.log('  PASS', name); pass++; } 
 
 const FX = path.join(__dirname, 'fixtures', 'memo');
 const load = f => JSON.parse(fs.readFileSync(path.join(FX, f), 'utf8'));
-const build = (memo, template = 'director') => sector.injectDoc(D.build(memo, sanitizeSettings({ template }), { prior: null }), memo);
+const build = (memo, template = 'full') => sector.injectDoc(D.build(memo, sanitizeSettings({ template }), { prior: null }), memo);
 const fixtures = fs.readdirSync(FX).filter(f => f.endsWith('.json')).sort();
 const txt = r => (r == null ? '' : typeof r === 'string' ? r : Array.isArray(r) ? r.map(txt).join('') : r.t != null ? String(r.t) : '');
 const CODES = ['NOT_TAGGED', 'NOT_APPLICABLE_SECTOR', 'DATA_LAG', 'NOT_DISCLOSED', 'LAYOUT_NOT_RECOGNIZED', 'FETCH_FAILED'];
@@ -62,7 +62,7 @@ test('blocks created with no basis stay untagged, so a new untagged number fails
 console.log('\nfixtures: ' + fixtures.join(', '));
 for (const f of fixtures) {
   const memo = load(f);
-  for (const tmpl of ['director', 'default', 'boutique']) {
+  for (const tmpl of ['full', 'default', 'boutique']) {
     test(`${f} / ${tmpl}: every number is tagged and every [F] has a source`, () => {
       const r = TC.check(build(memo, tmpl).blocks);
       assert.ok(r.units > 50, 'expected a real memo, got ' + r.units + ' numeric units');
@@ -70,7 +70,7 @@ for (const f of fixtures) {
       assert.equal(r.tagged, r.units);
     });
   }
-  test(`${f}: director layout has exactly 13 numbered sections, in order, none empty`, () => {
+  test(`${f}: full layout has exactly 13 numbered sections, in order, none empty`, () => {
     const model = build(memo);
     const h1 = model.blocks.filter(b => b.k === 'h1' && /^\d+\. /.test(b.t)).slice(0, 13);
     assert.deepStrictEqual(h1.map(b => parseInt(b.t, 10)), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);
@@ -95,31 +95,55 @@ for (const f of fixtures) {
 
 console.log('\nclassification (what is a fact, what is an estimate)');
 const jnj = load(fixtures.find(f => /jnj/.test(f) && /deep/.test(f)) || fixtures[0]);
-test('reported statement rows are [F]; DCF, reverse DCF and the outcome grid are [E]', () => {
+const { withUser, FULL, BASE_ONLY } = require('./helpers/with-user');
+const tagOfRowIn = (b, re) => { const r = b.rows.find(x => re.test(x.map(txt).join(' '))); return txt(r[r.length - 1]); };
+const tableWith = (model, first) => model.blocks.find(b => b.k === 'table' && b.rows.some(r => txt(r[0]) === first));
+test('no user assumptions: statement, history and yield rows are [F]; the reverse DCF range is [E]; there is no forward DCF', () => {
   const model = build(jnj);
-  const find = re => model.blocks.find(b => (b.k === 'p' && re.test(txt(b.r))) || (b.k === 'table' && b.rows.some(r => re.test(r.map(txt).join(' ')))));
-  const tagOfRow = (b, re) => { const r = b.rows.find(x => re.test(x.map(txt).join(' '))); return txt(r[r.length - 1]); };
-  const fin = find(/^Revenue\b/);
-  assert.ok(fin && fin.k === 'table', 'financial table');
-  const fin0 = model.blocks.find(b => b.k === 'table' && b.rows.some(r => txt(r[0]) === 'Revenue'));
-  assert.equal(tagOfRow(fin0, /^Revenue/), '[F]');
-  const base = model.blocks.find(b => b.k === 'p' && /Base case: PV of years/.test(txt(b.r)));
-  assert.ok(base && /\[E\]\s*$/.test(txt(base.r)), 'DCF base case paragraph must be [E]');
-  const rev = model.blocks.find(b => b.k === 'p' && /the market is pricing/.test(txt(b.r)));
-  assert.ok(rev && /\[E\]\s*$/.test(txt(rev.r)), 'reverse DCF must be [E]');
-  const grid = model.blocks.find(b => b.k === 'table' && (b.head || []).some(h => /year-10 FCF margin/.test(txt(h))));
-  assert.ok(grid && grid.rows.every(r => txt(r[r.length - 1]) === '[E]'), 'outcome grid rows must be [E]');
+  assert.equal(tagOfRowIn(tableWith(model, 'Revenue'), /^Revenue/), '[F]');
+  const hist = model.blocks.find(b => b.k === 'table' && b.rows.some(r => txt(r[0]) === 'FCF conversion (FCF / net income)') && b.rows.some(r => txt(r[0]) === 'Operating margin'));
+  assert.ok(hist && hist.rows.every(r => txt(r[r.length - 1]) === '[F]'), 'history table rows are [F]');
+  const y = model.blocks.find(b => b.k === 'table' && b.rows.some(r => txt(r[0]) === 'Shareholder yield'));
+  assert.ok(y && y.rows.every(r => txt(r[r.length - 1]) === '[F]'), 'shareholder yield rows are [F]');
+  const grid = model.blocks.find(b => b.k === 'table' && (b.head || []).some(h => /terminal growth/.test(txt(h))) && b.rows.some(r => /^WACC/.test(txt(r[0]))));
+  assert.ok(grid && grid.rows.every(r => txt(r[r.length - 1]) === '[E]'), 'reverse DCF grid rows are [E]');
+  assert.ok(model.blocks.every(b => !(b.k === 'p' && /Base case: PV of years/.test(txt(b.r)))), 'no DCF base case without assumptions');
+  assert.ok(model.blocks.some(b => b.k === 'p' && /enter your assumptions/i.test(txt(b.r))));
   const seg = model.blocks.find(b => b.k === 'table' && b.rows.some(r => /DARZALEX/.test(txt(r[0]))));
   assert.ok(seg && txt(seg.rows[0][seg.rows[0].length - 1]) === '[F]', 'product revenue is a fact');
 });
-test('the ROIC spread row is [E] because it uses a placeholder cost of capital; ROIC itself is [F]', () => {
-  const model = build(jnj);
-  const t = model.blocks.find(b => b.k === 'table' && b.rows.some(r => txt(r[0]) === 'ROIC - cost of capital'));
-  assert.ok(t, 'decision table');
-  const tg = n => txt(t.rows.find(r => txt(r[0]) === n).slice(-1)[0]);
-  assert.equal(tg('ROIC - cost of capital'), '[E]');
-  assert.equal(tg('ROIC'), '[F]');
-  assert.equal(tg('Dividends paid'), '[F]');
+test('with user assumptions: the DCF base case, the sensitivity grid, the outcome grid and the reverse DCF at your inputs are [E]', () => {
+  const m = withUser(jnj, FULL);
+  const model = build(m);
+  const base = model.blocks.find(b => b.k === 'p' && /Base case: PV of years/.test(txt(b.r)));
+  assert.ok(base && /\[E\]\s*$/.test(txt(base.r)), 'DCF base case paragraph must be [E]');
+  const rev = model.blocks.find(b => b.k === 'p' && /At your inputs \(WACC/.test(txt(b.r)));
+  assert.ok(rev && /\[E\]\s*$/.test(txt(rev.r)), 'reverse DCF at your inputs must be [E]');
+  const sens = model.blocks.find(b => b.k === 'table' && b.rows.length === 6 && b.rows.every(r => /^WACC/.test(txt(r[0]))) && b.note && /no cell is a base case/.test(b.note));
+  assert.ok(sens && sens.rows.every(r => txt(r[r.length - 1]) === '[E]'));
+  const og = model.blocks.find(b => b.k === 'table' && (b.head || []).some(h => /year-10 FCF margin/.test(txt(h))));
+  assert.ok(og && og.rows.every(r => txt(r[r.length - 1]) === '[E]'), 'outcome grid rows must be [E]');
+  const r = TC.check(model.blocks);
+  assert.equal(r.violations.length, 0, r.violations.slice(0, 2).map(v => v.why + ': ' + v.text).join(' || '));
+});
+test('base case only (no bear / bull / probabilities): every number is still tagged and the missing cases say "not set"', () => {
+  const model = build(withUser(jnj, BASE_ONLY));
+  const r = TC.check(model.blocks);
+  assert.equal(r.violations.length, 0, r.violations.slice(0, 2).map(v => v.why + ': ' + v.text).join(' || '));
+  const t = model.blocks.find(b => b.k === 'table' && (b.head || []).some(h => /DCF assumptions/.test(txt(h && h.t != null ? h.t : h))));
+  assert.ok(t && t.rows.some(r2 => /not set/.test(r2.map(c => txt(c)).join(' '))), 'weighted row says not set');
+});
+test('the ROIC spread row is [E] (it uses the WACC you set); ROIC itself is [F]; without a WACC the spread reads "not set"', () => {
+  for (const [m, want] of [[jnj, /not set/], [withUser(jnj, FULL), /\d/]]) {
+    const model = build(m);
+    const t = model.blocks.find(b => b.k === 'table' && b.rows.some(r => txt(r[0]) === 'ROIC - cost of capital'));
+    assert.ok(t, 'decision table');
+    const row = n => t.rows.find(r => txt(r[0]) === n);
+    assert.equal(txt(row('ROIC - cost of capital').slice(-1)[0]), /\d/.test(row('ROIC - cost of capital').slice(1, -1).map(txt).join(' ')) ? '[E]' : '', 'a row with a number is [E]; "not set" carries no number and no tag');
+    assert.equal(txt(row('ROIC').slice(-1)[0]), '[F]');
+    assert.equal(txt(row('Dividends paid').slice(-1)[0]), '[F]');
+    assert.match(row('ROIC - cost of capital').slice(1, -1).map(txt).join(' '), want);
+  }
 });
 
 console.log('\nsections never silently empty');
@@ -212,8 +236,8 @@ test('the methodology section lists the limits actually used', () => {
   assert.equal(txt(t.rows[0][1]), '35x');
   assert.equal(txt(t.rows[0][2]), '60x');
 });
-test('settings default to the director template', () => {
-  assert.equal(sanitizeSettings({}).template, 'director');
+test('settings default to the full template', () => {
+  assert.equal(sanitizeSettings({}).template, 'full');
 });
 
 console.log(`\n${pass} passed, ${fail} failed`);
