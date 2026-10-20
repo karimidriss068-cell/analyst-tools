@@ -50,7 +50,7 @@ test('no quarter line when the release row disagrees with the 10-Q XBRL, or the 
 test('the rendered memo shows the quarter line under "getting worse" and a separate "Check the data" list', () => {
   const m = jnj(); m.story = storyOf(m);
   const t = render(m);
-  const worse = t.indexOf("What's getting worse"), check = t.indexOf('Check the data');
+  const at = t.indexOf('At a glance'), worse = t.indexOf("What's getting worse", at), check = t.indexOf('Check the data (automatic', at); // section 1 (the executive summary before it has its own shorter lists)
   assert.ok(worse > 0 && check > worse, 'order');
   const between = t.slice(worse, check);
   assert.match(between, /GAAP diluted EPS \$0\.09/);

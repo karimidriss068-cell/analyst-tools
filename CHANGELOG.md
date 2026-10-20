@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 - JNJ memo review (preview only)
+
+- **Executive summary first (1-2 pages) in every format** (HTML, Word, PDF, Excel "Summary" sheet): opening story (going well / getting worse / what the price implies), headline figures each with its as-of date, valuation snapshot (reverse DCF and the company's own history), the bull and bear evidence, the thesis box left for the analyst, and the short list of what is not found or not set. A "Summary only (PDF)" export. The verification log and peer appendix now follow as labelled appendices. `test/summary.js` checks the summary fits within two pages for JNJ, JPM, XOM and PEP.
+- **Bull and bear evidence** built only from tables already in the memo; each line carries figure, as-of date and filing link; no price target, no forecast. `test/cases.js` checks every figure against the number in its table.
+- **One latest-quarter basis**: if the 8-K Item 2.02 release is newer than the last 10-Q, LTM revenue, net income and EPS roll forward (LTM = LTM(10-Q) + release quarter - same quarter a year earlier), tied to the prior-year quarter in XBRL; EBITDA, FCF and net debt stay on the 10-Q date and are flagged with the reason. Never estimates a missing quarter. `test/rollforward.js`.
+- **Patents and products at risk**: verbatim 10-K passages on expiry / loss of exclusivity with the named product's fiscal-year revenue from the filing table, or "not stated in the filing". `test/patents.js`.
+- **Peer rules (test only; defaults unchanged)**: the memo lists the industry codes searched; `scripts/peer-rules-test.js` runs JNJ under current rules, a screen widened to SIC 2833 / 2835 / 2836, and custom peers (MRK, BMY, GILD, AZN); result in docs/peer-rules-test.md. AstraZeneca cannot be used (IFRS 20-F, no US-GAAP facts).
+
 ## 0.5.0 - final build (preview first, then production)
 
 Everything below the "Final build" and "One peer set" headings of 0.4.0 plus:

@@ -21,7 +21,7 @@ const { listProviders } = require('../lib/providers');
 const sector = require('../lib/memo/sector');
 const aiNarrative = require('../lib/ai/narrative');
 
-const FORMATS = { html: ['text/html; charset=utf-8', 'html'], docx: ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'docx'], pdf: ['application/pdf', 'pdf'], xlsx: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'xlsx'], json: ['application/json', 'json'], snapshot: ['application/json', 'snapshot.json'] };
+const FORMATS = { html: ['text/html; charset=utf-8', 'html'], docx: ['application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'docx'], pdf: ['application/pdf', 'pdf'], summarypdf: ['application/pdf', 'summary.pdf'], xlsx: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'xlsx'], json: ['application/json', 'json'], snapshot: ['application/json', 'snapshot.json'] };
 const MAX_BODY = 3.8 * 1024 * 1024;
 
 async function body(req) {
@@ -86,6 +86,7 @@ async function render(res, format, memo, settingsIn, prior) {
   if (format === 'xlsx') { const { renderXlsx } = require('../lib/memo/render-xlsx'); return sendFile(res, await renderXlsx(memo, settings), ctype, `${name}.${ext}`); }
   const D = require('../lib/memo/docmodel');
   const model = sector.injectDoc(D.build(memo, settings, { prior: prior || null }), memo);
+  if (format === 'summarypdf') { const { renderPdf } = require('../lib/memo/render-pdf'); const r = await renderPdf(model, memo, settings, { summaryOnly: true }); res.setHeader('X-Page-Count', String(r.pages)); return sendFile(res, Buffer.from(r.bytes), ctype, `${name}.${ext}`); }
   if (format === 'pdf') { const { renderPdf } = require('../lib/memo/render-pdf'); const r = await renderPdf(model, memo, settings); res.setHeader('X-Page-Count', String(r.pages)); return sendFile(res, Buffer.from(r.bytes), ctype, `${name}.${ext}`); }
   if (format === 'html') { const { renderHtml } = require('../lib/memo/render-html'); return sendFile(res, Buffer.from(renderHtml(model, memo, settings)), ctype, `${name}.${ext}`); }
   const { renderDocx } = require('../lib/memo/render-docx');
