@@ -37,6 +37,12 @@ const build = m => sector.injectDoc(D.build(m, st, { prior: null }), m);
       assert.ok(/not found|not set/i.test(text));
       assert.ok(/[Bb]ull/.test(text) && /[Bb]ear/.test(text));
     });
+    await test(`${n}: the summary has one line each for capital allocation, the change since the last filing and guidance vs actual`, () => {
+      const mi = model.blocks.findIndex(b => b.k === 'mark' && b.id === 'summary_end');
+      const text = JSON.stringify(model.blocks.slice(0, mi));
+      assert.ok(/Capital allocation/.test(text) && /Guidance vs actual/.test(text), 'lines missing');
+      assert.ok(/Since the FY\d{4} 10-K|Capital allocation, change since the last filing/.test(text));
+    });
     await test(`${n}: the HTML memo opens with the summary`, () => {
       const h = renderHtml(model, memo, st);
       assert.ok(h.indexOf('Executive summary') > 0 && h.indexOf('Executive summary') < h.indexOf('Appendix'));

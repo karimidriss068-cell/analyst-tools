@@ -70,6 +70,8 @@
     <div class="dl-row">
       <button class="btn big" id="dl-pdf">Download PDF</button>
       <button class="sec" id="dl-sum">Summary only (PDF, 1–2 pages)</button>
+      <button class="sec" id="dl-appx">Appendices (PDF)</button>
+      <button class="sec" id="dl-appxw">Appendices (Word)</button>
       <button class="btn big" id="dl-docx">Download Word</button>
       <button class="btn big" id="dl-xlsx">Download Excel</button>
     </div>
@@ -462,9 +464,9 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('share').v
 // downloads
 function reqSettings(){const s=AT.settings.forRequest();if(!s.firm&&P.firm)s.firm=P.firm;if((!AT.settings.get().accent||AT.settings.get().accent===AT.DEFAULT_SETTINGS.accent)&&P.accent)s.accent=P.accent;if(P.template==='boutique'||P.template==='default'||P.template==='full')s.template=P.template;return s}
 async function dl(fmt,btn){const old=btn.textContent;btn.disabled=true;btn.textContent='Rendering…';$('dlmsg').textContent='';try{const r=await AT.render(fmt,S.memo,{prior:S.prior,settings:reqSettings()});AT.save(r.blob,r.name)}catch(e){$('dlmsg').innerHTML='<span class="err">'+esc(e.message)+'</span>'}btn.disabled=false;btn.textContent=old}
-$('dl-docx').onclick=e=>dl('docx',e.target);$('dl-pdf').onclick=e=>dl('pdf',e.target);$('dl-sum').onclick=e=>dl('summarypdf',e.target);$('dl-xlsx').onclick=e=>dl('xlsx',e.target);$('dl-snap').onclick=e=>dl('snapshot',e.target);
-$('dl-zip').onclick=async e=>{const b=e.target;b.disabled=true;b.textContent='Building zip…';$('dlmsg').textContent='';try{const files=[];for(const f of ['docx','pdf','xlsx','snapshot','json']){const r=await AT.render(f,S.memo,{prior:S.prior,settings:reqSettings()});files.push({name:r.name,data:r.blob})}
- const n=AT.notes.get(S.ticker);if(n.length)files.push({name:S.ticker+'_reviewer_notes.md',data:notesMd()});files.push({name:'README.txt',data:'Analyst Tools memo bundle for '+S.ticker+' ('+S.memo.as_of+').\n.docx/.pdf = memo, .xlsx = interactive model (edit blue cells on Inputs), .snapshot.json = upload it next quarter on /memo or /watchlist to see what changed, _memo_*.json = full machine-readable memo.\nNot investment advice. Rule-based/templated; opinion sections are analyst-to-complete.\n'});
+$('dl-docx').onclick=e=>dl('docx',e.target);$('dl-pdf').onclick=e=>dl('pdf',e.target);$('dl-sum').onclick=e=>dl('summarypdf',e.target);$('dl-appx').onclick=e=>dl('appendixpdf',e.target);$('dl-appxw').onclick=e=>dl('appendixdocx',e.target);$('dl-xlsx').onclick=e=>dl('xlsx',e.target);$('dl-snap').onclick=e=>dl('snapshot',e.target);
+$('dl-zip').onclick=async e=>{const b=e.target;b.disabled=true;b.textContent='Building zip…';$('dlmsg').textContent='';try{const files=[];for(const f of ['docx','pdf','appendixpdf','appendixdocx','xlsx','snapshot','json']){const r=await AT.render(f,S.memo,{prior:S.prior,settings:reqSettings()});files.push({name:r.name,data:r.blob})}
+ const n=AT.notes.get(S.ticker);if(n.length)files.push({name:S.ticker+'_reviewer_notes.md',data:notesMd()});files.push({name:'README.txt',data:'Analyst Tools memo bundle for '+S.ticker+' ('+S.memo.as_of+').\n.docx/.pdf = memo (main), appendices.* = verification log, peer appendix and scenario model, .xlsx = interactive model (edit blue cells on Inputs), .snapshot.json = upload it next quarter on /memo or /watchlist to see what changed, _memo_*.json = full machine-readable memo.\nNot investment advice. Rule-based/templated; opinion sections are analyst-to-complete.\n'});
  AT.save(await AT.zip(files),S.ticker+'_'+S.memo.as_of+'_memo_bundle.zip')}catch(err){$('dlmsg').innerHTML='<span class="err">'+esc(err.message)+'</span>'}b.disabled=false;b.textContent='All files (.zip)'};
 
 // memo preview (13 sections, tagged): rendered on the server from the same document model as Word / PDF

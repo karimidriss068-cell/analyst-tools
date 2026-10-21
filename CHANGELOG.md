@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.1 - shorter memo, three new sections (preview only)
+
+- **Shorter main memo**: the verification log, the full peer appendix and the scenario model moved out of the main PDF, Word and HTML memo into a separate Appendices file per format (`appendixpdf`, `appendixdocx`, `appendixhtml`); the Excel workbook keeps its Verification sheet. The main memo says in one line how many figures were checked and where the log is. JNJ main memo: quick 10 pages (was 17), deep 21 (was 31). `test/appendices.js` checks the page budget (quick <= 11, deep <= 22) for JNJ, JPM, XOM and PEP.
+- **Capital allocation scorecard** (five fiscal years): free cash flow and where it went (dividends, net buybacks, acquisitions, what is left, net debt change, year-end cash), share-count change, dividends per share, dividends as a share of free cash flow, and a compact stacked chart. An untagged item is "not given", never zero. `test/scorecard.js`.
+- **What changed since the last filing**: key metrics against the prior 10-K at the same fiscal-year-end basis; this 10-K's Item 1A headings against last year's (added, removed, reworded, quoted, no interpretation) or "not comparable" with the reason. The comparison now runs in quick memos too. `test/changed.js`.
+- **Guidance versus actual**: the company's own numeric guidance sentences from its last earnings release before the year closed, beside the 10-K figure only for GAAP revenue and GAAP diluted EPS; everything else is quoted and left "not given" with the reason. `test/guidance.js`.
+- One line for each new section in the executive summary.
+
 ## 0.6.0 - JNJ memo review (preview only)
 
 - **Executive summary first (1-2 pages) in every format** (HTML, Word, PDF, Excel "Summary" sheet): opening story (going well / getting worse / what the price implies), headline figures each with its as-of date, valuation snapshot (reverse DCF and the company's own history), the bull and bear evidence, the thesis box left for the analyst, and the short list of what is not found or not set. A "Summary only (PDF)" export. The verification log and peer appendix now follow as labelled appendices. `test/summary.js` checks the summary fits within two pages for JNJ, JPM, XOM and PEP.

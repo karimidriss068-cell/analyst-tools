@@ -145,7 +145,7 @@
   AT.assemble = async function ({ ticker, depth, modules, assumptions, sector }) { const j = await AT.api('/api/memo?stage=assemble', { method: 'POST', body: { ticker, depth, modules, assumptions, sector: sector || 'auto' } }); return j.memo; };
 
   /* ---------- downloads ---------- */
-  const EXT = { docx: 'docx', pdf: 'pdf', summarypdf: 'summary.pdf', xlsx: 'xlsx', json: 'json', snapshot: 'snapshot.json', html: 'html' };
+  const EXT = { docx: 'docx', pdf: 'pdf', summarypdf: 'summary.pdf', appendixpdf: 'appendices.pdf', appendixdocx: 'appendices.docx', appendixhtml: 'appendices.html', xlsx: 'xlsx', json: 'json', snapshot: 'snapshot.json', html: 'html' };
   AT.render = async function (format, memo, { prior, settings } = {}) {
     const r = await AT.api('/api/memo?format=' + format, { method: 'POST', body: { memo, settings: settings || AT.settings.forRequest(), prior: prior || undefined }, raw: true, timeout: 70000 });
     if (!r.ok) { const j = await r.json().catch(() => null); throw new Error((j && j.error && j.error.message) || 'Render failed (HTTP ' + r.status + ')'); }
