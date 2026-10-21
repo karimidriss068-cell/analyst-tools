@@ -6,7 +6,7 @@
 const { spawn } = require('child_process');
 const fs = require('fs'), path = require('path');
 const PORT = process.env.PORT || '3961';
-const SET = [['jnj-deep', 'JNJ', 'deep'], ['cvx-quick', 'CVX', 'quick'], ['jpm-quick', 'JPM', 'quick'], ['ko-quick', 'KO', 'quick'], ['o-quick', 'O', 'quick'], ['wmt-quick', 'WMT', 'quick'], ['xom-quick', 'XOM', 'quick'], ['pep-quick', 'PEP', 'quick'], ['jnj-quick', 'JNJ', 'quick'], ['jpm-deep', 'JPM', 'deep'], ['xom-deep', 'XOM', 'deep'], ['pep-deep', 'PEP', 'deep']];
+const SET = [['jnj-deep', 'JNJ', 'deep'], ['cvx-quick', 'CVX', 'quick'], ['jpm-quick', 'JPM', 'quick'], ['ko-quick', 'KO', 'quick'], ['o-quick', 'O', 'quick'], ['wmt-quick', 'WMT', 'quick'], ['xom-quick', 'XOM', 'quick'], ['pep-quick', 'PEP', 'quick'], ['jnj-quick', 'JNJ', 'quick'], ['jpm-deep', 'JPM', 'deep'], ['xom-deep', 'XOM', 'deep'], ['pep-deep', 'PEP', 'deep'], ['aapl-quick', 'AAPL', 'quick']];
 (async () => {
   const srv = spawn(process.execPath, [path.join(__dirname, '..', 'test', 'server.js')], { env: { ...process.env, PORT }, stdio: ['ignore', 'pipe', 'pipe'] });
   let log = ''; srv.stdout.on('data', d => (log += d)); srv.stderr.on('data', d => (log += d));

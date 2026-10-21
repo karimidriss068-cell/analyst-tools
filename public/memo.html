@@ -305,7 +305,7 @@ function showReversePanel(){
   const y=m.shareholder_yield;
   if(y&&y.available){const rows=y.rows.slice().reverse();const mm=v=>v==null?'not set':F.usdm(v/1e6);
     html+='<h3>Shareholder yield <span class="note">[from the filings and today\u2019s market cap]</span></h3><div class="tw"><table id="syield"><tr><th class="l">USD m unless stated</th>'+rows.map(r=>'<th>FY'+r.fy+'</th>').join('')+'</tr>'+
-     [['Dividends paid',r=>mm(r.dividends)],['Net share repurchases',r=>mm(r.net_repurchases)],['Net debt paydown (negative = net borrowing)',r=>mm(r.net_debt_paydown)],['Shareholder yield',r=>r.yield!=null?'<b>'+(r.yield*100).toFixed(2)+'%</b>':'not set'],['FCF yield',r=>r.fcf_yield!=null?(r.fcf_yield*100).toFixed(2)+'%':'not set'],['FCF conversion',r=>r.fcf_conversion!=null?r.fcf_conversion.toFixed(2)+'x':'not set']].map(([l,f])=>'<tr><td class="l">'+l+'</td>'+rows.map(r=>'<td>'+f(r)+'</td>').join('')+'</tr>').join('')+'</table></div><p class="note">'+esc(y.formula)+'; market cap '+F.usdm(y.market_cap/1e6)+'.</p>';}
+     [['Dividends paid',r=>mm(r.dividends)],['Net share repurchases',r=>mm(r.net_repurchases)],['Change in total debt (borrowing is negative)',r=>mm(r.debt_change)],['Shareholder yield',r=>r.yield!=null?'<b>'+(r.yield*100).toFixed(2)+'%</b>':'not set'],['FCF yield',r=>r.fcf_yield!=null?(r.fcf_yield*100).toFixed(2)+'%':'not set'],['FCF conversion',r=>r.fcf_conversion!=null?r.fcf_conversion.toFixed(2)+'x':'not set']].map(([l,f])=>'<tr><td class="l">'+l+'</td>'+rows.map(r=>'<td>'+f(r)+'</td>').join('')+'</tr>').join('')+'</table></div><p class="note">'+esc(y.formula)+'; market cap '+F.usdm(y.market_cap/1e6)+'.</p>';}
   rp.innerHTML=html;
   rp.classList.remove('hide');
 }

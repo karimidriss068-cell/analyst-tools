@@ -16,7 +16,7 @@ const sc = buildScorecard(yrs, [{ fy: 2025, acquisitions: cell(20) }, { fy: 2024
 test('net buybacks = repurchases - issuance proceeds; uses and what is left follow', () => {
   const r = sc.rows[0]; assert.equal(r.net_buybacks, 25); assert.equal(r.uses, 40 + 25 + 20); assert.equal(r.fcf_after_uses, 100 - 85);
 });
-test('net debt change = net debt now - net debt a year earlier (positive = rose)', () => assert.equal(sc.rows[0].net_debt_change, (500 - 200) - (450 - 180)));
+test('change in total debt (borrowing is negative) = debt a year earlier - debt now, the same definition as the yield table', () => assert.equal(sc.rows[0].debt_change, 450 - 500));
 test('share change and payout', () => { assert.ok(Math.abs(sc.rows[0].shares_change - (1000 / 990 - 1)) < 1e-12); assert.equal(sc.rows[0].payout, 0.4); });
 test('an untagged acquisition figure is not given and not treated as zero; no total is computed', () => {
   const r = sc.rows[1]; assert.equal(r.acquisitions, null); assert.equal(r.uses, null); assert.equal(r.fcf_after_uses, null); assert.ok(/not tagged/.test(r.why.acquisitions));
@@ -35,7 +35,7 @@ for (const n of ['jnj-quick', 'jnj-deep', 'pep-quick', 'xom-quick', 'ko-quick'])
       if (r.dividends != null) assert.ok(r.cells.dividends.accn && r.cells.dividends.v === r.dividends);
       if (r.payout != null) assert.ok(Math.abs(r.payout - r.dividends / r.fcf) < 1e-12);
       if (r.uses != null) assert.ok(Math.abs(r.fcf_after_uses - (r.fcf - r.uses)) < 1e-3);
-      if (r.net_debt_change != null) assert.ok(Math.abs(r.net_debt_change - ((r.cells.debt.v - r.cells.cash.v) - (r.cells.debtPrior.v - r.cells.cashPrior.v))) < 1e-3);
+      if (r.debt_change != null) assert.ok(Math.abs(r.debt_change - (r.cells.debtPrior.v - r.cells.debt.v)) < 1e-3);
       if (r.shares_change != null) assert.ok(Math.abs(r.shares_change - (r.cells.shares.v / r.cells.sharesPrior.v - 1)) < 1e-12);
     }
   });

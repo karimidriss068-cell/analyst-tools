@@ -96,7 +96,7 @@ test('quarter ends: month-end calendars step by month (Jun 30 -> Sep 30), 52/53-
 });
 
 console.log('\nthe memo shows it');
-const jnj = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'memo', 'jnj-deep.json'), 'utf8'));
+const jnj = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'rollforward', 'jnj-deep-rolled.json'), 'utf8')); // the memo as it stood while the Q3 10-Q was not yet filed (the live memo later switched to the 10-Q)
 test('frozen JNJ memo: LTM revenue / net income / EPS are on 2026-09-27 from the 8-K, EBITDA / FCF on 2026-06-28 from the 10-Q', () => {
   const rf = jnj.data.fin.rollforward, L = jnj.data.fin.ltm;
   assert.equal(rf.status, 'ROLLED');

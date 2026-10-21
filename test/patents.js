@@ -15,7 +15,7 @@ const R = P.extractPatents(text, table);
 
 test('passages come from Item 1, Item 1A and Item 7, each a verbatim sentence of the 10-K', () => {
   assert.deepStrictEqual(R.found_sections.sort(), ['Item 1. Business', 'Item 1A. Risk Factors', "Item 7. Management's Discussion and Analysis"].sort());
-  assert.ok(R.passages.length >= 15, 'found ' + R.passages.length);
+  assert.ok(R.passages.length >= 10, 'found ' + R.passages.length);
   for (const x of R.passages) assert.ok(flat.includes(x.sentence), 'not verbatim: ' + x.sentence.slice(0, 80));
 });
 test('STELARA: named in the biosimilar passages; its revenue is the product table\'s ($6.1B FY2025, -41%); no expiry year is stated, so the memo says so', () => {
@@ -54,5 +54,23 @@ test('the frozen JNJ memo carries the same table and the memo prints it with "no
   assert.match(t, /Patents, loss of exclusivity and the products they touch/); assert.match(t, /STELARA .*6,078 .*not stated in the filing/); assert.match(t, /TREMFYA .*2031 \(quoted below\)/);
   assert.match(t, /ZYTIGA \(abiraterone acetate\) not in the filing's product table/);
   assert.match(t, /Item 1A\. Risk Factors - the company's own words/); assert.match(t, /Replacement revenue: which products and launches offset/);
+});
+test('no quoted passage lacks a keyword (loss of exclusivity, patent expiry, biosimilar or generic competition, challenge to a patent) and none is about IT systems or price controls', () => {
+  for (const x of R.passages) { assert.ok(P.KEY.test(x.sentence), 'no keyword: ' + x.sentence.slice(0, 90)); assert.ok(!P.OFFTOPIC.test(x.sentence), 'off topic: ' + x.sentence.slice(0, 90)); }
+  assert.ok(!R.passages.some(x => /information technology|price controls|product liability/i.test(x.sentence)));
+});
+test('every real memo\'s passages pass the same keyword gate', () => {
+  const dir = path.join(__dirname, 'fixtures', 'memo');
+  for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.json'))) {
+    const mo = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')).data.moat, pt = mo && mo.drivers && mo.drivers.patents;
+    for (const x of (pt && pt.passages) || []) { assert.ok(P.KEY.test(x.sentence) && !P.OFFTOPIC.test(x.sentence), f + ': ' + x.sentence.slice(0, 90)); assert.ok(Array.isArray(x.products_named)); }
+  }
+});
+test('a sentence that names no subject ("The two patent families both expire in 2029") brings the sentence before it when that names a product, and is dropped otherwise', () => {
+  const body = (a, b) => 'Item 1. Business ' + 'x '.repeat(900) + '. ' + a + ' ' + b + ' Item 1A. Risk Factors ' + 'y '.repeat(900) + ' Item 1B. Unresolved';
+  const keep = P.extractPatents(body('Janssen owns patent families covering TREMFYA (guselkumab) in the United States.', 'The two patent families both expire in the United States in 2029, and protection in Europe extends to 2031.'), []);
+  const k = keep.passages.find(x => /two patent families/.test(x.sentence)); assert.ok(k && /TREMFYA/.test(k.context) && k.products_named.includes('TREMFYA'));
+  const drop = P.extractPatents(body('Competition is intense in all of our markets and we compete on price and quality.', 'The two patent families both expire in the United States in 2029, and protection in Europe extends to 2031.'), []);
+  assert.ok(!drop.passages.some(x => /two patent families/.test(x.sentence)));
 });
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
