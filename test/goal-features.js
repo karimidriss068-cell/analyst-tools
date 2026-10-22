@@ -101,6 +101,76 @@ test('review fixes: the patent table lists the largest products no exclusivity s
   const txt = r => (r == null ? '' : typeof r === 'string' ? r : Array.isArray(r) ? r.map(txt).join('') : String(r.t || ''));
   const row = tb.rows.find(r => txt(r[0]) === 'DARZALEX'); assert.ok(row, 'DARZALEX row'); assert.match(txt(row[4]), /no 10-K sentence on exclusivity, patents or biosimilars names it/);
 });
+test('restated history (a separation): the break is found from the filings, growth and multi-year growth across it are not computed, mixed years have no margins', () => {
+  const { restatementBasis } = require('../lib/memo/fin'), H = require('../lib/memo/history');
+  const o = (start, end, val, accn, filed) => ({ start, end, val, accn, filed, form: '10-K' });
+  // FY2020 and FY2021 first filed with the consumer business; the FY2023 10-K restates FY2021-22 without it
+  const rev = [o('2020-01-01', '2020-12-31', 82584, 'K20', '2021-02-20'), o('2021-01-01', '2021-12-31', 93775, 'K21', '2022-02-20'), o('2020-01-01', '2020-12-31', 82584, 'K21', '2022-02-20'), o('2022-01-01', '2022-12-31', 94943, 'K22', '2023-02-20'), o('2021-01-01', '2021-12-31', 93775, 'K22', '2023-02-20'),
+    o('2023-01-01', '2023-12-31', 85159, 'K23', '2024-02-20'), o('2022-01-01', '2022-12-31', 79990, 'K23', '2024-02-20'), o('2021-01-01', '2021-12-31', 78740, 'K23', '2024-02-20')];
+  const ni = [o('2021-01-01', '2021-12-31', 20878, 'K21', '2022-02-20'), o('2021-01-01', '2021-12-31', 20878, 'K23', '2024-02-20'), o('2022-01-01', '2022-12-31', 17941, 'K22', '2023-02-20'), o('2022-01-01', '2022-12-31', 17941, 'K23', '2024-02-20'), o('2023-01-01', '2023-12-31', 35153, 'K23', '2024-02-20'), o('2020-01-01', '2020-12-31', 14714, 'K20', '2021-02-20')];
+  const facts = { facts: { 'us-gaap': { Revenues: { units: { USD: rev } }, NetIncomeLoss: { units: { USD: ni } } } } };
+  const cell = (v, accn, start, end, tag) => ({ v, accn, start, end, tag });
+  const years = [{ fy: 2023, end: '2023-12-31', revenue: cell(85159, 'K23', '2023-01-01', '2023-12-31', 'Revenues'), netIncome: cell(35153, 'K23', '2023-01-01', '2023-12-31', 'NetIncomeLoss') },
+    { fy: 2022, end: '2022-12-31', revenue: cell(79990, 'K23', '2022-01-01', '2022-12-31', 'Revenues'), netIncome: cell(17941, 'K23', '2022-01-01', '2022-12-31', 'NetIncomeLoss'), fcf: { v: 17000 } },
+    { fy: 2021, end: '2021-12-31', revenue: cell(78740, 'K23', '2021-01-01', '2021-12-31', 'Revenues'), netIncome: cell(20878, 'K23', '2021-01-01', '2021-12-31', 'NetIncomeLoss'), fcf: { v: 19000 } },
+    { fy: 2020, end: '2020-12-31', revenue: cell(82584, 'K20', '2020-01-01', '2020-12-31', 'Revenues'), netIncome: cell(14714, 'K20', '2020-01-01', '2020-12-31', 'NetIncomeLoss') }];
+  const b = restatementBasis(facts, years);
+  assert.deepEqual(b.breaks, [{ newer: 2021, older: 2020 }]); assert.deepEqual(b.restated_years.sort(), [2021, 2022]);
+  assert.ok(b.per_year[2021].mixed && b.per_year[2022].mixed && !b.per_year[2023].mixed);
+  const h = H.buildHistory(years, b), r21 = h.rows.find(r => r.fy === 2021), r22 = h.rows.find(r => r.fy === 2022);
+  assert.equal(r21.growth, null); assert.match(r21.growth_note, /different basis/); assert.ok(Math.abs(r22.growth - (79990 / 78740 - 1)) < 1e-12);
+  assert.equal(r21.fcf_margin, null); assert.match(r21.mixed_note, /not comparable/); assert.equal(h.cagr3.v, null); assert.match(h.cagr3.why, /different basis/);
+});
+test('debt: one method for every year; a partial reading is never shown as total debt (CAT, KO)', () => {
+  const { buildFin } = require('../lib/memo/fin');
+  const inst = (end, val, form, accn) => ({ end, val, form, accn, filed: end.slice(0, 4) + '-11-01' });
+  const flow = (y, v) => ({ start: y + '-01-01', end: y + '-12-31', val: v, form: '10-K', accn: 'K' + y, filed: (y + 1) + '-02-01', fy: y, fp: 'FY' });
+  const facts = { facts: { 'us-gaap': {
+    Revenues: { units: { USD: [flow(2023, 1000), flow(2024, 1100), flow(2025, 1200)] } }, NetIncomeLoss: { units: { USD: [flow(2023, 100), flow(2024, 110), flow(2025, 120)] } },
+    CashAndCashEquivalentsAtCarryingValue: { units: { USD: ['2023', '2024', '2025'].map(y => inst(y + '-12-31', 50, '10-K', 'K' + y)) } },
+    ShortTermBorrowings: { units: { USD: ['2023', '2024', '2025'].map(y => inst(y + '-12-31', 40, '10-K', 'K' + y)) } },
+    LongTermDebtNoncurrent: { units: { USD: ['2023', '2024', '2025'].map(y => inst(y + '-12-31', 300, '10-K', 'K' + y)) } },
+  } } };
+  const sub = { sic: '3531', filings: { recent: { form: [], accessionNumber: [], filingDate: [], reportDate: [], primaryDocument: [] } } };
+  // the 10-K face presents a concept that only the latest year tags (dimension-only elsewhere)
+  const face = { end: '2025-12-31', total: 400, has_current_line: true, items: [{ concept: 'ShortTermBorrowings', value: 40 }, { concept: 'LongTermDebtNoncurrent', value: 300 }, { concept: 'LongTermDebtCurrentDimOnly', value: 60 }] };
+  // CAT-like: the generic reading (340) does not add up to the balance-sheet total (400) -> the face reading is kept, incomplete years show no debt
+  const fin = buildFin(facts, sub, 3, { faceDebt: face });
+  const debts = fin.years.map(y => (y.bal.debt ? y.bal.debt.v : null));
+  assert.deepEqual(debts, [400, null, null], JSON.stringify(debts)); assert.match(fin.debt_note, /not shown for FY2024, FY2023/);
+  // KO-like: the generic reading equals the balance-sheet total -> used for every year
+  const face2 = { end: '2025-12-31', total: 340, has_current_line: true, items: [{ concept: 'ShortTermBorrowings', value: 40 }, { concept: 'LongTermDebtNoncurrentRenamed', value: 300 }] };
+  const fin2 = buildFin(facts, sub, 3, { faceDebt: face2 });
+  assert.deepEqual(fin2.years.map(y => y.bal.debt && y.bal.debt.v), [340, 340, 340]); assert.match(fin2.debt_note, /generic debt concepts for every year/);
+});
+test('guidance: actual-results columns are never a guidance vintage; datelines and glued headings are cut; long-range outlooks are not guidance', () => {
+  const R = require('../lib/memo/release');
+  const np = [];
+  const tb = R.guidanceTables([['', 'YTD Actuals at June 30, 2026', 'Prior 2026 Guidance (1)', 'Revised 2026 Guidance'], ['AFFO per share', '$2.20', '$4.41 - $4.44', '$4.44 - $4.45']], np);
+  assert.equal(tb.length, 1); assert.equal(tb[0].previous_vintage, 'Prior 2026 Guidance (1)'); assert.equal(tb[0].new_vintage, 'Revised 2026 Guidance'); assert.equal(tb[0].change, 'RAISED');
+  const np2 = []; assert.equal(R.guidanceTables([['', 'YTD Actuals at June 30, 2026', 'Full year 2026 Guidance'], ['AFFO', '1.0 - 1.1', '4.4 - 4.5']], np2).length, 0); assert.match(np2[0], /actual results/);
+  const st = R.guidanceSentences('Core constant currency 2 EPS increased 1.5% and 2%, respectively Guidance. Company updates fiscal 2026 financial guidance 2 PURCHASE, N.Y. - October 8, 2026 - PepsiCo today reported results. The Outlook is reflective of policy and technology improvement to 2050.');
+  assert.deepEqual(st.map(x => x.quote), ['Company updates fiscal 2026 financial guidance']);
+  assert.deepEqual(R.guidanceSentences('The Home Depot Announces Second Quarter Fiscal 2026 Results; Reaffirms Fiscal 2026 Guidance ATLANTA, August 18, 2026 -- The Home Depot reported sales.').map(x => x.class), ['REITERATED']);
+});
+test('peer relevance: a sibling-code peer whose SEC industry shares no line of business with the target is a loose match and excluded; same-code and segment peers are never judged this way', () => {
+  const PS = require('../lib/memo/peerstats'), T = { sic: '3531', industry: 'Construction Machinery & Equip' };
+  assert.match(PS.relevance(T, { sic: '3533', industry: 'Oil & Gas Field Machinery & Equipment', sic_match: 'sibling SIC 353x' }), /Loose match/);
+  assert.equal(PS.relevance(T, { sic: '3530', industry: 'Construction, Mining & Materials Handling Machinery & Equip', sic_match: 'sibling SIC 353x' }), null);
+  assert.equal(PS.relevance(T, { sic: '3533', industry: 'Oil & Gas Field Machinery & Equipment', sic_match: 'exact SIC 3531' }), null);
+  assert.equal(PS.relevance(T, { sic: '3533', industry: 'Oil & Gas Field Machinery & Equipment', sic_match: 'sibling SIC 353x', segment_peer: 'X' }), null);
+  assert.equal(PS.relevance({ industry: 'Services-Prepackaged Software' }, { industry: 'Services-Computer Programming, Data Processing, Etc.', sic_match: 'sibling SIC 737x' }), null);
+});
+test('segment labels: a generic line-item label ("Net sales", "Other") or one shared by several members is not used as the member name', () => {
+  const D = require('../lib/memo/drivers');
+  const m = D.cleanLabels(new Map([['a:WalmartUSMember', 'Net sales'], ['a:IntlMember', 'Net sales'], ['a:SamsMember', 'Other'], ['a:XMember', 'Sam’s Club U.S.']]));
+  assert.deepEqual([...m.keys()], ['a:XMember']);
+});
+test('quarter label: the headline\'s own quarter wins over a quarter named later in the text (guidance)', () => {
+  const Q = require('../lib/memo/quarter');
+  const r = Q.parseRelease('<p>Walmart Inc. announces second-quarter results with strong growth.</p><p>The Company issues guidance for the third quarter 2027 of fiscal 2027.</p>');
+  assert.match(r.quarter_label, /^second-quarter/);
+});
 (async () => {
   console.log('\n0.7.0 goal features');
   for (const [n, fn] of queue) { try { await fn(); console.log('  PASS', n); pass++; } catch (e) { console.error('  FAIL', n, '-', e.message); fail++; } }

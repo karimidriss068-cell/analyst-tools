@@ -71,61 +71,63 @@ I read every page of all 13 PDFs and requests.md. Findings, ordered roughly by s
 
 ## What was done
 
-FIXED = changed in 0.7.0 and re-checked on the second preview. NOT VALID = the reason is given. NOT MET = cannot be met without inventing or forcing something; the reason is given. OPEN = valid and not fixed in this build.
+FIXED = changed in 0.7.0 and re-checked on the latest preview. NOT VALID = the reason is given. NOT MET = cannot be met without inventing or forcing something; the reason is given. OPEN = valid and not fixed.
 
-| # | Finding (short) | Status | What was done / why |
-|---|---|---|---|
-| 1 | MRK, BMY in both peer tables; MRK P/E NM vs 119.9x | FIXED | The reference table never adds anyone to the median; a reference company the screen also chose is now marked "in the median (chosen by the screen)" on its row, and the same NM limits apply (MRK P/E shows NM in both). The heading says "this table adds nothing to the median". |
-| 2 | LOE table omits DARZALEX; generic reasons; ZYTIGA wording | FIXED | The largest products that no exclusivity sentence names are now listed with "not found in filings: no 10-K sentence on exclusivity, patents or biosimilars names it"; named products without a date say "the 10-K sentences naming it give no date"; ZYTIGA / REMICADE say "not listed separately in the product table" (they sit in an "other" line). |
-| 3 | Pipeline by phase mislabels OTTAVA; mostly empty | FIXED (naming) / NOT MET (content) | Products named are limited to names in the filing's product table or approvals list. JNJ's 10-K, latest 10-Q and release name almost no trial phases; each empty phase says "not found in filings" with the filings searched. Placing programmes by phase without a filing sentence would be inventing. |
-| 4 | Mixed revenue bases around the Kenvue separation | OPEN | Needs restated-history handling for separations; not done in this build. |
-| 5 | Same 93% payout on both sides | FIXED | Dividends + buybacks against FCF is evidence against only when above 100%; it is never bull evidence. |
-| 6 | NI +90.6% and EPS as bull points while flagged as one-off | OPEN | The bull rule does not yet consult the plausibility flags. |
-| 7 | "No quantitative flag triggered" overreaches | FIXED | Now: "None of this memo's rule-based risk screens fired (that is not evidence of low risk; see the evidence against and the risk section)". |
-| 8 | ABT peer LTM to 2026-03-31 | OPEN | The peer's companyfacts lags its newest 10-Q; the newest-filing inline-XBRL read is done for the target only. The "Period used" column shows the date. |
-| 9 | n < 4 with no widening step or reason in the summaries | FIXED | The summary's valuation block now prints the peers and "Fewer than 4 meaningful values for ... widened in N labelled steps to the 2% size floor; no further peer qualified" whenever a multiple is short; section 7 has the full steps. |
-| 10 | XOM 2 bull points | NOT MET | Only dividend growth and buybacks qualify under the sign rules on XOM's filed figures; the summary says so plainly instead of adding an unsupported point. |
-| 11 | JPM "net debt rose $542.9B" | FIXED | The net-debt story line is not used for banks and insurers, or when net debt is not positive. |
-| 12 | JPM latest-quarter table lines | OPEN | Bank release layout; the rows are not cross-checked for banks (documented in known limits). |
-| 13 | PEP EV below market cap with debt rising; ROIC 109.5% | OPEN | Debt-tag scope (PEP) needs investigation. |
-| 14 | CAT net debt / shareholder yield / ROIC from a debt-tag break | OPEN | Financial-products debt scope (CAT) needs investigation. |
-| 15 | CAT XBRL aggregate shown as a segment | FIXED | Subtotal members (ReportableSegmentAggregation..., segment totals) are excluded from every breakdown. |
-| 16 | WMT duplicate "Net sales" labels | OPEN | Label resolution from the filing's table rows. |
-| 17 | O "not tagged" while figures are shown | FIXED | Reasons now say exactly what is missing ("EBITDA is not computed (operating income or D&A is not tagged)"). The uses-of-FCF dividend item is OPEN. |
-| 18 | O guidance headers | OPEN | Release table header parsing. |
-| 19 | XOM outlook boilerplate as guidance | OPEN | Guidance sentence filter. |
-| 20 | PEP garbled guidance | OPEN | Guidance sentence filter. |
-| 21 | NKE "not found" reasons contradict | FIXED | Same as 17: "operating income is not tagged (revenue is)". |
-| 22 | Payout above 100% of FCF inside a bull line | FIXED | The dividend line now says "(more than the year's free cash flow, see the evidence against)". |
-| 23 | Trivial or circular points | OPEN | Sign rules have no materiality floor by design; a floor needs a decision. |
-| 24 | "leaving little room" is opinion | FIXED | Replaced by the fact ("more than the year's free cash flow" when above 100%). |
-| 25 | Reverse DCF ranges too wide | NOT VALID | No discount rate is chosen for the reader (criterion A: no default forward assumptions); the range narrows when the analyst sets one. The low-margin caveat is OPEN. |
-| 26 | KO net debt history implausible | OPEN | Debt-tag history (KO). |
-| 27 | KO segment shares 101.9% | OPEN | Intersegment eliminations not shown. |
-| 28 | KO three-month SEC lag "implausible" | NOT VALID | Checked against data.sec.gov companyfacts on 2026-10-22: KO's Q2 10-Q (accession 0001628280-26-050503) is not in the API; the memo reads it from the filing itself and says so. |
-| 29 | JPM LTM excludes the Q3 release | NOT VALID | LTM uses the latest filed 10-Q (R3); the release is shown separately and labelled. JPM's Q3 10-Q was not filed on 2026-10-22. |
-| 30 | Fiscal-period labels | OPEN | Fiscal-year naming for non-calendar years. |
-| 31 | HD acquired growth shown as organic | OPEN | |
-| 32 | REIT metrics | OPEN | FFO / AFFO are in the sector section, not in the evidence rules. |
-| 33 | Release vs 10-Q note; unit correction | OPEN | The note wording will be clarified; the unit correction is labelled, not silent. |
-| 34 | Shareholder yield definition | OPEN | |
-| 35 | Peer outliers; similarity undefined | OPEN | Similarity is defined in the methodology (Appendix D), not in the table. |
-| 36 | GAAP P/E used though distorted | NOT VALID | No adjusted P/E is computed by design; the distortion is stated beside the figure. |
-| 37 | Acquired revenue in drivers; share-of-change sums | OPEN | |
-| 38 | Share count fall from an exchange offer | OPEN | |
-| 39 | No product-level competitors | NOT MET | The 10-K names none; naming competitors without a filing source would be inventing. |
-| 40 | Intra-Cellular consideration | OPEN | |
-| 41 | Next 10-Q date for a fiscal Q4 | OPEN | |
-| 42 | Verification counts | OPEN | |
-| 43 | Risk-factor list cut without saying so | OPEN | |
-| 44 | Repetition in the main body | OPEN | |
-| 45 | Empty analyst boxes; price tag | NOT VALID | R1 requires judgement to stay in labelled analyst-input boxes; the price is labelled as from the secondary feed and UNVERIFIED. |
-| 46 | Peer names not in the summaries | NOT MET | Shown in the summary when the count is short or widening ran; otherwise in section 7 and Appendix A (the two pages hold at 7 pt only without them). |
-| 47 | XOM registrant note | NOT VALID | The note is the labelled disclosure; R3 was checked against the filer whose 10-Q the memo uses. |
-| 48 | Story often shorter than five lines | OPEN | |
-| 49 | Truncated text | OPEN | |
-| 50 | Guidance table order and formats | OPEN | |
-| 51 | DPS note vs header; not-found codes | OPEN | |
-| 52 | Tag column [F] on [E] rows | OPEN | |
-| 53 | Jargon | OPEN | Segment names are the filing's own. |
-| 54 | Summary fill; Form 4 totals | OPEN | |
+The 33 items left open after the first round were sorted into (1) wrong or misleading numbers, (2) garbled or repeated text a reader would see, and (3) cosmetic. Every (1) and (2) item was then fixed for the 12 test companies; (3) stays open.
+
+| # | Finding (short) | Category | Status | What was done / why |
+|---|---|---|---|---|
+| 1 | MRK, BMY in both peer tables; MRK P/E NM vs 119.9x | 1 | FIXED | Reference table marks companies the screen also chose ("in the median (chosen by the screen)"); same NM limits in both tables; the table adds nobody to the median. |
+| 2 | LOE table omits DARZALEX; generic reasons | 1 | FIXED | Largest products no exclusivity sentence names are listed with a specific "not found in filings" reason; "not listed separately in the product table" for ZYTIGA / REMICADE. |
+| 3 | Pipeline by phase mislabels OTTAVA; mostly empty | 1 | FIXED (naming) / NOT MET (content) | Product names limited to the filing's product table and approvals list. JNJ's filings name almost no phases; each empty phase says "not found in filings" with the filings searched. |
+| 4 | Mixed revenue bases (Kenvue) | 1 | FIXED | Restatement detection from companyfacts: a year whose figure no 10-K reports together with the next year's is a "different basis"; growth and multi-year CAGR across it are not computed; years with restated revenue but first-filed net income / cash flow show margins as "not comparable"; restated revenue is marked "(restated)". JNJ: FY2020 is on the pre-separation basis, FY2021-22 are restated. |
+| 5 | Same payout on both sides | 1 | FIXED | Dividends + buybacks against FCF is evidence against only (above 100%). |
+| 6 | NI +90.6% and EPS as bull points while flagged | 1 | FIXED | A year the plausibility screen flags is not used as evidence for or against. |
+| 7 | "No quantitative flag triggered" overreaches | 1 | FIXED | Reworded: no rule-based screen fired, which is not evidence of low risk. |
+| 8 | ABT peer LTM to 2026-03-31 | 1 | FIXED (labelled) | The peer table says when a peer's newer 10-Q is not yet in SEC's XBRL data. ABT stays: excluding it would move JNJ's medians. |
+| 9 | n < 4 with no reason in the summaries | 1 | FIXED | Summary peer-count line; section 7 has the steps. |
+| 10 | XOM 2 bull points | 1 | NOT MET | Only two lines qualify on XOM's filed figures; the summary says so. |
+| 11 | JPM "net debt rose $542.9B" | 1 | FIXED | No net-debt line for banks or when net debt is not positive. |
+| 12 | JPM latest-quarter table lines | 1 | FIXED | A release revenue line that cannot be checked against the 10-Q and leaves net income above 60% of it is not shown; the section says "layout not recognized" with that reason. |
+| 13 | PEP EV below market cap | 1 | FIXED | The 10-Q's debt was not read (balance-sheet concepts differ from the 10-K's): debt is now read the same way for every date; PEP EV $229B against market cap $188B. |
+| 14 | CAT debt / yield / ROIC from a debt-tag break | 1 | FIXED | CAT tags most debt only by business line: total debt is shown only where the balance-sheet total can be read (FY2025 10-K), the latest balance sheet uses it with its date, and earlier years say "not shown" with the reason instead of a partial sum. |
+| 15 | CAT XBRL aggregate as a segment | 1 | FIXED | Subtotal members excluded. |
+| 16 | WMT duplicate "Net sales" labels | 1 | FIXED | Generic or shared row labels are not used as member names; the member's own name is. |
+| 17 | O "not tagged" while figures shown; uses-of-FCF dividends | 1 | FIXED | Precise reasons; a company with no tagged repurchases gets the uses-of-FCF chart with dividends only, said so. |
+| 18 | O guidance headers | 2 | FIXED | Columns are assigned by their headers; an actual-results column is never a vintage. O's table cannot be read reliably and now says "Guidance not parsed" with the reason. |
+| 19 | XOM outlook boilerplate as guidance | 2 | FIXED | Long-range years, definitions and past-year "expects" are not guidance; XOM says "not parsed" with the reason. |
+| 20 | PEP garbled guidance | 2 | FIXED | Datelines, footnote digits and glued headings are cut; PEP quotes "Company updates fiscal 2026 financial guidance". |
+| 21 | NKE "not found" reasons contradict | 1 | FIXED | Precise reasons. |
+| 22 | Payout above 100% inside a bull line | 1 | FIXED | Stated in the line. |
+| 23 | Trivial or circular points | 1 | FIXED | Materiality floors (0.25 pp of growth, 2% of total debt); reverse-DCF points only when history is outside the whole implied range. |
+| 24 | "leaving little room" opinion | 2 | FIXED | Factual wording. |
+| 25 | Reverse DCF ranges too wide; low-margin caveat | 1 | FIXED (caveat) / NOT VALID (range) | Caveat printed when the FCF margin is below 5%. The range itself stays: no discount rate is chosen for the reader. |
+| 26 | KO net debt history | 1 | FIXED | Same debt method for every year (KO FY2021 $42.8B, not $3.3B). |
+| 27 | KO segment shares 101.9% | 1 | FIXED | Note: segment revenue includes intersegment sales. |
+| 28 | KO three-month SEC lag | - | NOT VALID | Checked against data.sec.gov on 2026-10-22. |
+| 29 | JPM LTM excludes the Q3 release | - | NOT VALID | LTM uses the latest filed 10-Q (R3). |
+| 30 | Fiscal-period labels | 2 | FIXED | The headline's own quarter wording wins over a quarter named later (WMT); the period end is added where the 10-Q check gives it (NKE "quarter ended 2026-08-31"); "latest 10-K" instead of "latest 10-Q" when the LTM is a fiscal year. |
+| 31 | HD acquired growth as organic | 1 | FIXED | Growth lines of 15% or more and new lines name the acquisitions in that period ("may include acquired revenue: SRS Acquisition, GMS Inc"). |
+| 32 | REIT metrics | 1 | FIXED | For REITs, P/E-vs-peers and FCF-to-net-income lines are not used as evidence. |
+| 33 | Release vs 10-Q notes; unit correction | 2 | FIXED | One consistent note; the unit line says what was done and that it was confirmed against the 10-Q. |
+| 34 | Shareholder yield definition | 1 | FIXED | Defined under the key statistics. |
+| 35 | Peer outliers; similarity undefined | 1 | FIXED (definition) / NOT VALID (outliers) | Similarity defined in the peer-table note; MRK and GILD figures are their filed figures, within the NM limits. |
+| 36 | GAAP P/E though distorted | - | NOT VALID | No adjusted P/E by design; the distortion is stated beside it. |
+| 37 | Acquired revenue in drivers; share of change | 1 | FIXED | Acquisition names beside affected growth lines; "share of change" explained. |
+| 38 | Share count fall from an exchange offer | 1 | FIXED | Across restated years a share-count change is not used as evidence or story. |
+| 39 | No product-level competitors | - | NOT MET | The 10-K names none. |
+| 40 | Intra-Cellular consideration; mixed bases | 1 | FIXED | "Not tagged" with the reason; bases differ by deal and are not added. |
+| 41 | Next 10-Q date for a fiscal Q4 | 1 | FIXED | Fiscal year-end found across the year boundary (JNJ: next 10-K); expected dates tagged [E]. |
+| 42 | Verification counts | 1 | FIXED | Every status is counted (derived, flagged); not-found figures distinguished from not-found lines. |
+| 43 | Risk-factor list cut; extraction failure as fact | 2 | FIXED | "The first 12 of the 20 identified"; "could not be located by this reader". |
+| 44 | Repetition in the main body | 2 | FIXED | P/E note in the summary and section 7 only; uses-of-FCF chart once; the reverse-DCF sentence referred to in section 12. |
+| 45 | Empty analyst boxes; price tag | - | NOT VALID | R1 requires judgement in analyst-input boxes; the price is labelled secondary and UNVERIFIED. |
+| 46 | Peer names not in the summaries | - | NOT MET | Shown in the summary when the count is short or widening ran; otherwise section 7 and Appendix A. |
+| 47 | XOM registrant note | - | NOT VALID | The note is the labelled disclosure. |
+| 48 | Story shorter than five lines | 2 | FIXED | Heading "The story in brief (up to five lines)"; no net-debt line for net cash (MSFT). |
+| 49 | Truncated text | 3 | OPEN (partly fixed) | Dateline city cut from quotes (JNJ); header tiles still truncate long names. |
+| 50 | Guidance table order and formats | 2 | FIXED | Same column order (Previous, New) and number format in the summary and section 4. |
+| 51 | DPS note vs header; not-found codes | 1 | FIXED | Note corrected; NOT_SET for inputs you set, NOT_PARSED for unreadable text. |
+| 52 | Tag column [F] on [E] rows | 1 | FIXED | Evidence rows with an estimate line, the risk screen and expected filing dates are tagged [E]. |
+| 53 | Jargon | 3 | OPEN | Segment names are the filing's own. |
+| 54 | Summary fill; Form 4 totals | 1 / 3 | FIXED (totals) / OPEN (fill) | Insider totals say they cover the most recent 40 of 65 filings. |

@@ -19,7 +19,7 @@ const load = f => JSON.parse(fs.readFileSync(path.join(FX, f), 'utf8'));
 const build = (memo, template = 'full') => sector.injectDoc(D.build(memo, sanitizeSettings({ template }), { prior: null }), memo);
 const fixtures = fs.readdirSync(FX).filter(f => f.endsWith('.json')).sort();
 const txt = r => (r == null ? '' : typeof r === 'string' ? r : Array.isArray(r) ? r.map(txt).join('') : r.t != null ? String(r.t) : '');
-const CODES = ['NOT_TAGGED', 'NOT_APPLICABLE_SECTOR', 'DATA_LAG', 'NOT_DISCLOSED', 'LAYOUT_NOT_RECOGNIZED', 'FETCH_FAILED', 'NOT_COMPARABLE'];
+const CODES = ['NOT_TAGGED', 'NOT_APPLICABLE_SECTOR', 'DATA_LAG', 'NOT_DISCLOSED', 'LAYOUT_NOT_RECOGNIZED', 'FETCH_FAILED', 'NOT_COMPARABLE', 'NOT_SET', 'NOT_PARSED']; // NOT_SET and NOT_PARSED added in 0.7.0
 
 console.log('\ntagcheck rules');
 test('a number without a tag is a violation', () => {

@@ -98,3 +98,12 @@ Off by default. The real Anthropic request path has **never been run** (tests us
 
 ### Outputs
 - **Word and Excel are tested with LibreOffice** (conversion of every Word file to PDF; every Excel formula recalculated, and the JNJ deep workbook with test inputs checked against the memo's DCF values). Microsoft Word and Excel themselves were not used.
+
+### Peer relevance (0.7.0, second round)
+- A peer found through a **sibling SIC code or a widening step** is excluded as a **loose match** when its SEC industry description shares no line of business with the target's (generic words such as "machinery", "equipment", "services" do not count; oil / gas / drilling count as one line, computer / software / programming as another). CAT's oil-field machinery makers (BKR, FTI, NOV; SIC 3533) are excluded this way, so CAT has 2 peers (CNH, DOV) and says so. Same-code peers and segment peers are never judged by this rule, so JNJ's peer set and medians are unchanged; no peer had to be kept as a loose match to protect them. The vocabulary is a small fixed list in `lib/memo/peerstats.js`, not a list of companies.
+- A peer whose newest 10-Q is not yet in SEC's XBRL data keeps its older LTM, labelled in the peer table (ABT for JNJ on 2026-10-22); excluding it would move JNJ's medians.
+
+### Restated history and debt
+- **Restated years** are found from SEC companyfacts (the same period reported with different values by different 10-Ks). Growth across a basis break is not computed; years with restated revenue and first-filed net income or cash flow show margins as "not comparable". Restatements the companyfacts API does not show are not caught.
+- **Debt** is read one way for every year. Where a company tags its balance-sheet debt only by business line (CAT) or with issuer-specific concepts (O), total debt is shown only where the balance-sheet total can be read (the 10-K date), the latest balance sheet uses it with its date, and other years say "not shown".
+- **Guidance** that cannot be read reliably (O's table, XOM's and CAT's releases) says "not parsed" with the reason instead of quoting fragments.

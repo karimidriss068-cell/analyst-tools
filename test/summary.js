@@ -17,7 +17,7 @@ const load = n => JSON.parse(fs.readFileSync(path.join(FX, n + '.json'), 'utf8')
 const txt = r => (r == null ? '' : typeof r === 'string' ? r : Array.isArray(r) ? r.map(txt).join('') : r.t != null ? String(r.t) : '');
 const build = m => sector.injectDoc(D.build(m, st, { prior: null }), m);
 const summaryBlocks = model => model.blocks.slice(0, model.blocks.findIndex(b => b.k === 'mark' && b.id === 'summary_end'));
-const H2S = ['The story in five lines', 'Business snapshot', 'What drove growth', 'Key statistics and the date of each', '|pb|', 'Valuation against peers', 'Evidence for and against', 'Uses of free cash flow', 'Risks and catalysts'];
+const H2S = ['The story in brief (up to five lines)', 'Business snapshot', 'What drove growth', 'Key statistics and the date of each', '|pb|', 'Valuation against peers', 'Evidence for and against', 'Uses of free cash flow', 'Risks and catalysts'];
 const tableAfter = (blocks, h2) => { const i = blocks.findIndex(b => b.k === 'h2' && b.t.startsWith(h2)); if (i < 0) return null; for (let k = i + 1; k < blocks.length; k++) { if (blocks[k].k === 'h2' || blocks[k].k === 'pb') return null; if (blocks[k].k === 'table') return blocks[k]; } return null; };
 const nextBlocks = (blocks, h2, n = 6) => { const i = blocks.findIndex(b => b.k === 'h2' && b.t.startsWith(h2)); return i < 0 ? [] : blocks.slice(i + 1, i + 1 + n); };
 const SIX = ['jnj-quick', 'jpm-quick', 'xom-quick', 'pep-quick', 'aapl-quick', 'ko-quick'];
@@ -123,7 +123,7 @@ const pageTexts = async bytes => { const src = await PDFDocument.load(bytes), ou
 
   console.log('\nexecutive summary: the same content in Word, HTML, Excel and the summary-only PDF');
   {
-    const memo = load('jnj-quick'), model = build(memo), titles = ['The story in five lines', 'Business snapshot', 'What drove growth', 'Key statistics and the date of each', 'Valuation against peers', 'Evidence for and against', 'Uses of free cash flow', 'Risks and catalysts'];
+    const memo = load('jnj-quick'), model = build(memo), titles = ['The story in brief (up to five lines)', 'Business snapshot', 'What drove growth', 'Key statistics and the date of each', 'Valuation against peers', 'Evidence for and against', 'Uses of free cash flow', 'Risks and catalysts'];
     await test('HTML, Word and the summary-only PDF carry every block title in order; the Excel Summary sheet carries them as rows', async () => {
       const html = renderHtml(model, memo, st), docx = (await zipText(await renderDocx(model, memo, st))).toLowerCase(), pdf = (await pageTexts((await renderPdf(model, memo, st, { summaryOnly: true })).bytes)).join(' ').toLowerCase();
       let ih = 0, id = 0, ip = 0;
