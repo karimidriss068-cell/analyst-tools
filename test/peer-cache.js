@@ -162,6 +162,18 @@ const withWarnSilenced = async fn => { const w = console.warn, lines = []; conso
       r = await withWarnSilenced(() => S._fredRate()); assert.equal(r.rate, null, 'a copy older than 14 days is not used'); assert.ok(/unavailable/.test(r.reason));
     } finally { global.fetch = realFetch; }
   });
+  await test('a peer\'s revenue mix: the 10-K pointer and the mix (keyed by accession) are read once, then served from the cache; a new 10-K reads the document again', async () => {
+    const { peerMix } = require('../lib/mixcache'); persist.forget(); fs.rmSync(TMP, { recursive: true, force: true }); fs.mkdirSync(TMP, { recursive: true });
+    let idx = 0, docs = 0, acc = '0000310158-26-000010';
+    const dep = { getFilingIndex: async () => { idx++; return { acc }; }, getDocumentHtml: async () => { docs++; return '<html/>'; }, latest10K: sub => ({ accession: sub.acc, primaryDoc: 'x.htm', reportDate: '2025-12-31' }), mixOf: () => [{ label: 'A', share: 0.6 }] };
+    const row = { ticker: 'MRK', cik: cikOf.MRK };
+    assert.deepStrictEqual(await peerMix(dep, row), [{ label: 'A', share: 0.6 }]); assert.deepStrictEqual([idx, docs], [1, 1]);
+    await peerMix(dep, row); assert.deepStrictEqual([idx, docs], [1, 1], 'second call: no request');
+    const e = persist.get('k10ptr', cikOf.MRK); persist.put('k10ptr', cikOf.MRK, { ...e, saved_at: new Date(Date.now() - 20 * 3600e3).toISOString(), checked_at: new Date(Date.now() - 20 * 3600e3).toISOString() });
+    await peerMix(dep, row); assert.deepStrictEqual([idx, docs], [2, 1], 'old pointer re-read, same accession -> the mix is not read again');
+    acc = '0000310158-27-000010'; const e2 = persist.get('k10ptr', cikOf.MRK); persist.put('k10ptr', cikOf.MRK, { ...e2, saved_at: new Date(Date.now() - 20 * 3600e3).toISOString(), checked_at: new Date(Date.now() - 20 * 3600e3).toISOString() });
+    await peerMix(dep, row); assert.deepStrictEqual([idx, docs], [3, 2], 'a new 10-K accession reads the document');
+  });
   await test('Server-Timing lists each phase in milliseconds', () => {
     const { serverTiming } = require('../api/memo'); assert.equal(serverTiming({ ctx: 812.4, valuation: 16044, val_pick_peers: 3100.6, bad: NaN, 'a b': 5 }), 'ctx;dur=812, valuation;dur=16044, val_pick_peers;dur=3101, a_b;dur=5');
   });

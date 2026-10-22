@@ -10,6 +10,7 @@ const { peerFundamentals } = require('../lib/peerfig');
 const { cikBySic, } = require('../lib/peers');
 const S = require('../lib/sec');
 const persist = require('../lib/persist');
+const { peerMix } = require('../lib/mixcache');
 (async () => {
   const args = process.argv.slice(2), force = args.includes('--force');
   const tickers = new Set(args.filter(a => !a.startsWith('--')).map(S.normTicker)), sics = new Set(['2833', '2834', '2835', '2836', '3841', '3842', '3845']);
@@ -43,11 +44,11 @@ const persist = require('../lib/persist');
     for (const t of [...mt].sort()) {
       const row = tm.byTicker.get(t); if (!row) continue;
       try {
-        const k = Dc.latest10K(await prov.getFilingIndex({ cik: row.cik })); if (!k) { console.log(`mix ${t.padEnd(6)} no 10-K`); continue; }
-        const key = `${row.cik}-${k.accession}`; if (persist.get('mix', key)) { kept++; continue; }
-        const html = await prov.getDocumentHtml(S.filingUrl(row.cik, k.accession) + k.primaryDoc);
-        const b = Seg.revenueBreakdown(html, k.reportDate), mix = Drv.revenueMix(b, Drv.memberLabels(html)) || null, at = new Date().toISOString();
-        persist.put('mix', key, { value: mix, saved_at: at, checked_at: at }); got++; console.log(`mix ${t.padEnd(6)} ${k.accession} ${mix ? mix.length + ' lines' : 'none'}`);
+        const mixOf = (html, period) => Drv.revenueMix(Seg.revenueBreakdown(html, period), Drv.memberLabels(html)) || null;
+        const before = persist.get('k10ptr', row.cik);
+        const mix = await peerMix({ getFilingIndex: e => prov.getFilingIndex(e), getDocumentHtml: u => prov.getDocumentHtml(u), latest10K: Dc.latest10K, mixOf }, { ...row, ticker: t }, { log });
+        if (before) kept++; else got++;
+        console.log(`mix ${t.padEnd(6)} ${mix ? mix.length + ' lines' : 'none'}`);
       } catch (e) { failed++; console.log(`mix ${t} FAILED ${e.message}`); }
     }
     console.log(`revenue mix: ${got} read, ${kept} already cached`);
