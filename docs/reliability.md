@@ -46,4 +46,4 @@ With the caches in place the slowest part of a JNJ deep memo is the management s
 
 ## 4. Keeping the shipped cache current
 
-`node scripts/refresh-peer-cache.js --from-fixtures --mix` re-checks every cached peer by its latest filing accession (unchanged peers cost one small request; a peer is re-read only when it has filed). data.sec.gov sends no ETag, so the accession is the freshness test, the same one `npm run refresh` uses for "what's new". Commit `data/peer-cache` after running it. Without a refresh the shipped copies are still correct as of their saved dates and are re-checked live at runtime.
+See docs/peer-cache.md: what the cache covers (the S&P 500 and the peers the rules select for each, from 0.6.5), how it is refreshed (`scripts/refresh-peer-cache.js`, re-reading a company only when it has filed) and how its as-of dates appear in the peer section.

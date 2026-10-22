@@ -174,6 +174,44 @@ const withWarnSilenced = async fn => { const w = console.warn, lines = []; conso
     acc = '0000310158-27-000010'; const e2 = persist.get('k10ptr', cikOf.MRK); persist.put('k10ptr', cikOf.MRK, { ...e2, saved_at: new Date(Date.now() - 20 * 3600e3).toISOString(), checked_at: new Date(Date.now() - 20 * 3600e3).toISOString() });
     await peerMix(dep, row); assert.deepStrictEqual([idx, docs], [3, 2], 'a new 10-K accession reads the document');
   });
+  await test('FRED never adds to the wait: it starts at once, settle(0) takes it only if it is ready, else the labelled copy, else nothing, and returns immediately', async () => {
+    const S = require('../lib/memo/stages'), realFetch = global.fetch; const csv = 'DATE,DGS10\n2026-10-21,4.11\n';
+    const slow = ms => async () => { await new Promise(r => setTimeout(r, ms)); return { ok: true, status: 200, text: async () => csv }; };
+    const stageSrc = fs.readFileSync(path.join(__dirname, '..', 'lib', 'memo', 'stages.js'), 'utf8');
+    assert.ok(stageSrc.indexOf('const fred = startFred()') < stageSrc.indexOf('const compsP = buildComps') && /await fred\.settle\(0\)/.test(stageSrc), 'started before the peer reads, collected with no grace after them');
+    try {
+      persist.forget(); fs.rmSync(TMP, { recursive: true, force: true }); fs.mkdirSync(TMP, { recursive: true });
+      global.fetch = slow(1500); let t0 = Date.now(); const none = await withWarnSilenced(() => S.startFred().settle(0)); assert.ok(Date.now() - t0 < 200, 'returned in ' + (Date.now() - t0) + ' ms'); assert.equal(none.rate, null); assert.ok(/had not answered when the other inputs were ready/.test(none.reason));
+      await new Promise(r => setTimeout(r, 1700)); const late = persist.get('fred', 'DGS10'); assert.ok(late && Math.abs(late.value.rate - 0.0411) < 1e-12, 'the late answer is saved for the next request');
+      const fresh = await S.startFred().settle(0); assert.ok(Math.abs(fresh.rate - 0.0411) < 1e-12, 'a fresh copy is used without a request');
+      persist.put('fred', 'DGS10', { ...late, saved_at: new Date(Date.now() - 2 * 86400e3).toISOString(), checked_at: new Date(Date.now() - 2 * 86400e3).toISOString() });
+      global.fetch = slow(1500); t0 = Date.now(); const cp = await withWarnSilenced(() => S.startFred().settle(0)); assert.ok(Date.now() - t0 < 200); assert.ok(Math.abs(cp.rate - 0.0411) < 1e-12 && /the copy saved \d{4}-\d{2}-\d{2} is used/.test(cp.source), cp.source);
+      global.fetch = slow(5); const live = await S.startFred().settle(500); assert.ok(Math.abs(live.rate - 0.0411) < 1e-12 && !/copy/.test(live.source));
+    } finally { global.fetch = realFetch; }
+  });
+  await test('the peer section shows the as-of dates of the peer figures and of the shipped cache', () => {
+    const D = require('../lib/memo/docmodel'), sector = require('../lib/memo/sector'), { sanitizeSettings } = require('../lib/memo/settings');
+    const txt = r => (r == null ? '' : typeof r === 'string' ? r : Array.isArray(r) ? r.map(txt).join('') : r.t != null ? String(r.t) : '');
+    for (const n of ['jnj-quick', 'jnj-deep']) {
+      const memo = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'memo', n + '.json'), 'utf8'));
+      memo.data.val.peer_fetch = { requested: 4, records: [{ ticker: 'MRK', source: 'cache', saved_at: '2026-10-22T08:00:00Z', checked_at: '2026-10-23T08:00:00Z', filed: '2026-08-06' }, { ticker: 'PFE', source: 'cache', saved_at: '2026-10-21T08:00:00Z', checked_at: '2026-10-23T09:00:00Z', filed: '2026-08-05' }, { ticker: 'LLY', source: 'live', saved_at: '2026-10-23T10:00:00Z', checked_at: '2026-10-23T10:00:00Z', filed: '2026-08-07' }, { ticker: 'ABBV', source: 'cache-fallback', saved_at: '2026-10-20T08:00:00Z', checked_at: '2026-10-20T08:00:00Z', filed: '2026-08-01' }], cache_manifest: { built_at: '2026-10-22T01:00:00Z', sp500_retrieved: '2026-10-22' } };
+      const doc = sector.injectDoc(D.build(memo, sanitizeSettings({}), { prior: null }), memo), line = doc.blocks.map(b => txt(b.r)).find(t => /^Peer figures as of: /.test(t));
+      assert.ok(line, n + ': line present');
+      for (const must of ['filed 2026-08-01 to 2026-08-07', '2 of 4 read from the cache', 'saved 2026-10-21 to 2026-10-22', 'last checked against each peer\'s latest filing 2026-10-23', '1 read live', '1 from the cache after a failed fetch', 'built 2026-10-22 (S&P 500 list of 2026-10-22)', 'Prices are live']) assert.ok(line.includes(must), n + ': ' + must + ' | ' + line);
+      assert.ok(/\[E\]/.test(line), 'tagged');
+    }
+  });
+  await test('an industry list cut off at a page cap is stored as truncated: it serves a request for the same or fewer pages and is re-read for more (a partial list must never pass for a full one)', async () => {
+    const P = require('../lib/peers'), realFetch = global.fetch; persist.forget(); fs.rmSync(TMP, { recursive: true, force: true }); fs.mkdirSync(TMP, { recursive: true });
+    let calls = 0; const page = n => `<feed>${Array.from({ length: n }, (_, i) => `<cik>${String(100000 + calls * 1000 + i)}</cik>`).join('')}</feed>`;
+    global.fetch = async url => { calls++; const start = Number(/start=(\d+)/.exec(url)[1]) / 100; return { ok: true, status: 200, text: async () => page(start < 8 ? 100 : 40) }; }; // 8 full pages then 40 names: 840 in all
+    try {
+      const small = await P.cikBySic('9999', 6); assert.equal(small.size, 600); assert.equal(persist.get('sic', '9999').value.truncated, true);
+      const c1 = calls; const again = await P.cikBySic('9999', 6); assert.equal(again.size, 600); assert.equal(calls, c1, 'same cap: from the cache');
+      const full = await P.cikBySic('9999', 40); assert.equal(full.size, 840, 'a larger cap re-reads the list'); assert.equal(persist.get('sic', '9999').value.truncated, false);
+      const c2 = calls; const small2 = await P.cikBySic('9999', 6); assert.equal(small2.size, 840); assert.equal(calls, c2, 'a complete list serves a smaller cap');
+    } finally { global.fetch = realFetch; }
+  });
   await test('Server-Timing lists each phase in milliseconds', () => {
     const { serverTiming } = require('../api/memo'); assert.equal(serverTiming({ ctx: 812.4, valuation: 16044, val_pick_peers: 3100.6, bad: NaN, 'a b': 5 }), 'ctx;dur=812, valuation;dur=16044, val_pick_peers;dur=3101, a_b;dur=5');
   });

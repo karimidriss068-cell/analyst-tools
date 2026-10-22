@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.5 - the peer cache covers the S&P 500; FRED never waits; the cache dates are shown (preview only)
+
+- **Shipped peer cache extended** to every S&P 500 company (`config/sp500.json`, read from the public Wikipedia table by `scripts/update-sp500-list.js`) and the 14 peer candidates the selection rules draw for each, so any S&P 500 memo finds its peers' filed figures in the deploy. `scripts/refresh-peer-cache.js --sp500` rebuilds it (re-reading a company only when it has filed), writes `data/peer-cache/manifest.json` and `index.json`, and is documented in docs/peer-cache.md. `test/peer-coverage.js` checks coverage offline by running the selection rule for every company with the network switched off.
+- **FRED runs in parallel and never adds to the valuation stage's wait**: it starts first, the stage collects it after the peer reads and prices with no grace; if it is not ready the labelled last good copy (never older than 14 days) or "not found" with the reason is used, and a late answer is saved for the next request.
+- **The peer section shows the as-of dates**: the filing dates of the peer figures, when the cached copies were saved and last checked, how many were read live or from the cache after a failed fetch, the date the shipped cache was built and the S&P 500 list it came from.
+
 ## 0.6.4 - reliability of the peer data (preview only)
 
 - **Why JNJ deep went from 16-18 s to 30-35 s and why peers sometimes came back empty** (measured, see docs/reliability.md): the valuation stage reads about 17 peers' full company-facts files (and, at deep, each peer's 10-K for the revenue mix) from SEC on every cold function instance. A cold instance took 22-36 s; a warm one 8 s (quick) / 14-17 s (deep). When the stage reached its 35 s limit the whole valuation failed, which the browser showed as 0 peers; when one peer timed out the medians moved (the quick-vs-deep peer test failed once). The industry lists and size tables were fetched with errors swallowed, so a failed fetch silently gave an empty candidate list.
