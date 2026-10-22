@@ -1,10 +1,10 @@
 # Release audit: preview deployment
 
-Run against **https://analyst-tools-ifqrfs4ua-karimidriss068-cells-projects.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
+Run against **https://analyst-tools-gllg3ozjq-karimidriss068-cells-projects.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
 
-Generated 2026-10-22 13:44:31 UTC by `npm run audit` (3.9 min). Branch `director-release`, commit 7042048.
+Generated 2026-10-22 13:55:35 UTC by `npm run audit` (3.3 min). Branch `director-release`, commit b458ea2.
 
-**Result: FAIL** - 376 PASS, 1 FAIL, 3 NOT VERIFIED (380 checks).
+**Result: PASS** - 377 PASS, 0 FAIL, 3 NOT VERIFIED (380 checks).
 
 Three outcomes only. **NOT VERIFIED** means the audit could not establish the result; each carries the reason and is never counted as PASS.
 
@@ -18,7 +18,7 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | Error cases | 13 | 0 | 0 |
 | Ported live-site features (real tickers) | 9 | 0 | 0 |
 | Canaries (the gates must catch deliberate breakage) | 10 | 0 | 0 |
-| Browser (memo.html) | 57 | 1 | 0 |
+| Browser (memo.html) | 58 | 0 | 0 |
 | Director traceability (F1-F7, live) | 34 | 0 | 0 |
 | Review fixes (live JNJ deep memo) | 14 | 0 | 0 |
 | No reviewer wording (served site and generated memos) | 15 | 0 | 0 |
@@ -28,9 +28,7 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 
 ## FAIL
 
-| Group | Check | Detail |
-|---|---|---|
-| Browser (memo.html) | test/smoke-phase4.js | FAIL phase4 browser: locator.innerText: Timeout 30000ms exceeded. |
+None.
 
 ## NOT VERIFIED
 
@@ -46,57 +44,57 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 
 | Check | Evidence |
 |---|---|
-| aapl-quick.json / full | 411 numeric units, all tagged, every [F] a link |
-| aapl-quick.json / default | 306 numeric units, all tagged, every [F] a link |
-| aapl-quick.json / boutique | 312 numeric units, all tagged, every [F] a link |
+| aapl-quick.json / full | 412 numeric units, all tagged, every [F] a link |
+| aapl-quick.json / default | 307 numeric units, all tagged, every [F] a link |
+| aapl-quick.json / boutique | 313 numeric units, all tagged, every [F] a link |
 | aapl-quick.json has 13 sections | 13 sections |
-| cvx-quick.json / full | 364 numeric units, all tagged, every [F] a link |
-| cvx-quick.json / default | 271 numeric units, all tagged, every [F] a link |
-| cvx-quick.json / boutique | 277 numeric units, all tagged, every [F] a link |
+| cvx-quick.json / full | 365 numeric units, all tagged, every [F] a link |
+| cvx-quick.json / default | 272 numeric units, all tagged, every [F] a link |
+| cvx-quick.json / boutique | 278 numeric units, all tagged, every [F] a link |
 | cvx-quick.json has 13 sections | 13 sections |
-| jnj-deep.json / full | 687 numeric units, all tagged, every [F] a link |
-| jnj-deep.json / default | 559 numeric units, all tagged, every [F] a link |
-| jnj-deep.json / boutique | 565 numeric units, all tagged, every [F] a link |
+| jnj-deep.json / full | 688 numeric units, all tagged, every [F] a link |
+| jnj-deep.json / default | 560 numeric units, all tagged, every [F] a link |
+| jnj-deep.json / boutique | 566 numeric units, all tagged, every [F] a link |
 | jnj-deep.json has 13 sections | 13 sections |
-| jnj-quick.json / full | 502 numeric units, all tagged, every [F] a link |
-| jnj-quick.json / default | 376 numeric units, all tagged, every [F] a link |
-| jnj-quick.json / boutique | 382 numeric units, all tagged, every [F] a link |
+| jnj-quick.json / full | 503 numeric units, all tagged, every [F] a link |
+| jnj-quick.json / default | 377 numeric units, all tagged, every [F] a link |
+| jnj-quick.json / boutique | 383 numeric units, all tagged, every [F] a link |
 | jnj-quick.json has 13 sections | 13 sections |
-| jpm-deep.json / full | 320 numeric units, all tagged, every [F] a link |
-| jpm-deep.json / default | 275 numeric units, all tagged, every [F] a link |
-| jpm-deep.json / boutique | 280 numeric units, all tagged, every [F] a link |
+| jpm-deep.json / full | 321 numeric units, all tagged, every [F] a link |
+| jpm-deep.json / default | 276 numeric units, all tagged, every [F] a link |
+| jpm-deep.json / boutique | 281 numeric units, all tagged, every [F] a link |
 | jpm-deep.json has 13 sections | 13 sections |
-| jpm-quick.json / full | 218 numeric units, all tagged, every [F] a link |
-| jpm-quick.json / default | 173 numeric units, all tagged, every [F] a link |
-| jpm-quick.json / boutique | 178 numeric units, all tagged, every [F] a link |
+| jpm-quick.json / full | 219 numeric units, all tagged, every [F] a link |
+| jpm-quick.json / default | 174 numeric units, all tagged, every [F] a link |
+| jpm-quick.json / boutique | 179 numeric units, all tagged, every [F] a link |
 | jpm-quick.json has 13 sections | 13 sections |
-| ko-quick.json / full | 395 numeric units, all tagged, every [F] a link |
-| ko-quick.json / default | 291 numeric units, all tagged, every [F] a link |
-| ko-quick.json / boutique | 297 numeric units, all tagged, every [F] a link |
+| ko-quick.json / full | 396 numeric units, all tagged, every [F] a link |
+| ko-quick.json / default | 292 numeric units, all tagged, every [F] a link |
+| ko-quick.json / boutique | 298 numeric units, all tagged, every [F] a link |
 | ko-quick.json has 13 sections | 13 sections |
-| o-quick.json / full | 309 numeric units, all tagged, every [F] a link |
-| o-quick.json / default | 225 numeric units, all tagged, every [F] a link |
-| o-quick.json / boutique | 230 numeric units, all tagged, every [F] a link |
+| o-quick.json / full | 310 numeric units, all tagged, every [F] a link |
+| o-quick.json / default | 226 numeric units, all tagged, every [F] a link |
+| o-quick.json / boutique | 231 numeric units, all tagged, every [F] a link |
 | o-quick.json has 13 sections | 13 sections |
-| pep-deep.json / full | 569 numeric units, all tagged, every [F] a link |
-| pep-deep.json / default | 465 numeric units, all tagged, every [F] a link |
-| pep-deep.json / boutique | 471 numeric units, all tagged, every [F] a link |
+| pep-deep.json / full | 570 numeric units, all tagged, every [F] a link |
+| pep-deep.json / default | 466 numeric units, all tagged, every [F] a link |
+| pep-deep.json / boutique | 472 numeric units, all tagged, every [F] a link |
 | pep-deep.json has 13 sections | 13 sections |
-| pep-quick.json / full | 419 numeric units, all tagged, every [F] a link |
-| pep-quick.json / default | 317 numeric units, all tagged, every [F] a link |
-| pep-quick.json / boutique | 323 numeric units, all tagged, every [F] a link |
+| pep-quick.json / full | 420 numeric units, all tagged, every [F] a link |
+| pep-quick.json / default | 318 numeric units, all tagged, every [F] a link |
+| pep-quick.json / boutique | 324 numeric units, all tagged, every [F] a link |
 | pep-quick.json has 13 sections | 13 sections |
-| wmt-quick.json / full | 378 numeric units, all tagged, every [F] a link |
-| wmt-quick.json / default | 279 numeric units, all tagged, every [F] a link |
-| wmt-quick.json / boutique | 285 numeric units, all tagged, every [F] a link |
+| wmt-quick.json / full | 379 numeric units, all tagged, every [F] a link |
+| wmt-quick.json / default | 280 numeric units, all tagged, every [F] a link |
+| wmt-quick.json / boutique | 286 numeric units, all tagged, every [F] a link |
 | wmt-quick.json has 13 sections | 13 sections |
-| xom-deep.json / full | 463 numeric units, all tagged, every [F] a link |
-| xom-deep.json / default | 373 numeric units, all tagged, every [F] a link |
-| xom-deep.json / boutique | 379 numeric units, all tagged, every [F] a link |
+| xom-deep.json / full | 464 numeric units, all tagged, every [F] a link |
+| xom-deep.json / default | 374 numeric units, all tagged, every [F] a link |
+| xom-deep.json / boutique | 380 numeric units, all tagged, every [F] a link |
 | xom-deep.json has 13 sections | 13 sections |
-| xom-quick.json / full | 329 numeric units, all tagged, every [F] a link |
-| xom-quick.json / default | 239 numeric units, all tagged, every [F] a link |
-| xom-quick.json / boutique | 245 numeric units, all tagged, every [F] a link |
+| xom-quick.json / full | 330 numeric units, all tagged, every [F] a link |
+| xom-quick.json / default | 240 numeric units, all tagged, every [F] a link |
+| xom-quick.json / boutique | 246 numeric units, all tagged, every [F] a link |
 | xom-quick.json has 13 sections | 13 sections |
 
 ### Number register (frozen memos)
@@ -183,85 +181,85 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | well-formedness checker rejects unclosed, mismatched and bad-entity XML |  |
 | aapl-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 104 KB |
 | aapl-quick.pdf: loads, has pages | 18 pages |
-| aapl-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 421 numeric rows tagged |
+| aapl-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 422 numeric rows tagged |
 | aapl-quick.html: 13 numbered sections and every number in the rendered text is tagged | 280 KB |
 | cvx-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 95 KB |
 | cvx-quick.pdf: loads, has pages | 16 pages |
-| cvx-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 371 numeric rows tagged |
-| cvx-quick.html: 13 numbered sections and every number in the rendered text is tagged | 250 KB |
+| cvx-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 372 numeric rows tagged |
+| cvx-quick.html: 13 numbered sections and every number in the rendered text is tagged | 251 KB |
 | jnj-deep.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 166 KB |
 | jnj-deep.pdf: loads, has pages | 32 pages |
-| jnj-deep.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 699 numeric rows tagged |
-| jnj-deep.html: 13 numbered sections and every number in the rendered text is tagged | 453 KB |
+| jnj-deep.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 700 numeric rows tagged |
+| jnj-deep.html: 13 numbered sections and every number in the rendered text is tagged | 454 KB |
 | jnj-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 124 KB |
 | jnj-quick.pdf: loads, has pages | 20 pages |
-| jnj-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 516 numeric rows tagged |
+| jnj-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 517 numeric rows tagged |
 | jnj-quick.html: 13 numbered sections and every number in the rendered text is tagged | 336 KB |
 | jpm-deep.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 94 KB |
 | jpm-deep.pdf: loads, has pages | 20 pages |
-| jpm-deep.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Sector, Verification, Sources; 315 numeric rows tagged |
-| jpm-deep.html: 13 numbered sections and every number in the rendered text is tagged | 237 KB |
+| jpm-deep.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Sector, Verification, Sources; 316 numeric rows tagged |
+| jpm-deep.html: 13 numbered sections and every number in the rendered text is tagged | 238 KB |
 | jpm-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 67 KB |
 | jpm-quick.pdf: loads, has pages | 13 pages |
-| jpm-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Sector, Verification, Sources; 215 numeric rows tagged |
+| jpm-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Sector, Verification, Sources; 216 numeric rows tagged |
 | jpm-quick.html: 13 numbered sections and every number in the rendered text is tagged | 165 KB |
 | ko-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 103 KB |
 | ko-quick.pdf: loads, has pages | 17 pages |
-| ko-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 405 numeric rows tagged |
+| ko-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 406 numeric rows tagged |
 | ko-quick.html: 13 numbered sections and every number in the rendered text is tagged | 271 KB |
 | o-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 89 KB |
 | o-quick.pdf: loads, has pages | 16 pages |
-| o-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Sector, Verification, Sources; 306 numeric rows tagged |
+| o-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Sector, Verification, Sources; 307 numeric rows tagged |
 | o-quick.html: 13 numbered sections and every number in the rendered text is tagged | 220 KB |
 | pep-deep.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 136 KB |
 | pep-deep.pdf: loads, has pages | 27 pages |
-| pep-deep.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 577 numeric rows tagged |
+| pep-deep.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 578 numeric rows tagged |
 | pep-deep.html: 13 numbered sections and every number in the rendered text is tagged | 375 KB |
 | pep-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 105 KB |
 | pep-quick.pdf: loads, has pages | 18 pages |
-| pep-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 429 numeric rows tagged |
+| pep-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 430 numeric rows tagged |
 | pep-quick.html: 13 numbered sections and every number in the rendered text is tagged | 283 KB |
 | wmt-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 98 KB |
 | wmt-quick.pdf: loads, has pages | 17 pages |
-| wmt-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 387 numeric rows tagged |
+| wmt-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 388 numeric rows tagged |
 | wmt-quick.html: 13 numbered sections and every number in the rendered text is tagged | 259 KB |
 | xom-deep.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 121 KB |
 | xom-deep.pdf: loads, has pages | 25 pages |
-| xom-deep.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 467 numeric rows tagged |
+| xom-deep.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 468 numeric rows tagged |
 | xom-deep.html: 13 numbered sections and every number in the rendered text is tagged | 319 KB |
 | xom-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 90 KB |
 | xom-quick.pdf: loads, has pages | 16 pages |
-| xom-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 335 numeric rows tagged |
+| xom-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 336 numeric rows tagged |
 | xom-quick.html: 13 numbered sections and every number in the rendered text is tagged | 231 KB |
 | jnj-deep+full-inputs.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 177 KB |
 | jnj-deep+full-inputs.pdf: loads, has pages | 35 pages |
-| jnj-deep+full-inputs.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 769 numeric rows tagged |
+| jnj-deep+full-inputs.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 770 numeric rows tagged |
 | jnj-deep+full-inputs.html: 13 numbered sections and every number in the rendered text is tagged | 470 KB |
 | jnj-deep+base-only.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 173 KB |
 | jnj-deep+base-only.pdf: loads, has pages | 35 pages |
-| jnj-deep+base-only.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 745 numeric rows tagged |
+| jnj-deep+base-only.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 746 numeric rows tagged |
 | jnj-deep+base-only.html: 13 numbered sections and every number in the rendered text is tagged | 465 KB |
 | xom-quick+full-inputs.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 94 KB |
 | xom-quick+full-inputs.pdf: loads, has pages | 17 pages |
-| xom-quick+full-inputs.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 374 numeric rows tagged |
-| xom-quick+full-inputs.html: 13 numbered sections and every number in the rendered text is tagged | 238 KB |
+| xom-quick+full-inputs.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 375 numeric rows tagged |
+| xom-quick+full-inputs.html: 13 numbered sections and every number in the rendered text is tagged | 239 KB |
 | wmt-quick+base-only.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 101 KB |
 | wmt-quick+base-only.pdf: loads, has pages | 17 pages |
-| wmt-quick+base-only.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 411 numeric rows tagged |
+| wmt-quick+base-only.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 412 numeric rows tagged |
 | wmt-quick+base-only.html: 13 numbered sections and every number in the rendered text is tagged | 264 KB |
 | cvx-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
+| xom-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | aapl-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | ko-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | pep-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | wmt-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
-| xom-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
-| jnj-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | pep-deep.xlsx: no error cells | 48 formulas, 0 error values stored |
+| jnj-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | xom-deep.xlsx: no error cells | 48 formulas, 0 error values stored |
 | jpm-quick.xlsx: no error cells | 18 formulas, 0 error values stored |
 | jnj-deep.xlsx: no error cells | 48 formulas, 0 error values stored |
-| jpm-deep.xlsx: no error cells | 18 formulas, 0 error values stored |
 | o-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
+| jpm-deep.xlsx: no error cells | 18 formulas, 0 error values stored |
 | xom-quick+full-inputs.xlsx: no error cells | 913 formulas, 0 error values stored |
 | wmt-quick+base-only.xlsx: no error cells | 770 formulas, 0 error values stored |
 | jnj-deep+base-only.xlsx: no error cells | 770 formulas, 0 error values stored |
@@ -274,12 +272,12 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | tracked file names | 4197 tracked files: no .env, key, archive or certificate files |
 | tracked file contents | no key, token or private-key patterns |
 | no AlphaSense material | no tracked source or test file mentions it |
-| git history | 74 commits, all added lines scanned: no secret patterns |
+| git history | 75 commits, all added lines scanned: no secret patterns |
 | .gitignore | covers .env, node_modules, *.tgz |
 | API key name absent from browser code | 16 files in public/ do not reference it |
 | npm audit | info 0, low 0, moderate 2, high 0, critical 0; 167 dependencies |
 | npm audit: moderate/low findings | listed, not failing: exceljs, uuid |
-| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 123 ms |
+| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 124 ms |
 | SEC User-Agent with contact | "AnalystTools/0.1 (educational test app; contact karimidriss068@gmail.com)" on all 24 requests |
 | SEC 429 handling | sec_rate_limited after 3 tries with back-off 7.3s |
 | no SEC request bypasses the limiter | 6 other fetch call sites, none targets sec.gov |
@@ -336,6 +334,7 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | Check | Evidence |
 |---|---|
 | test/smoke-browser.js | JNJ flow, drivers, release tables, peer toggle (desktop) |
+| test/smoke-phase4.js | settings NM limits -> memo -> 13-section tagged preview |
 | test/smoke-phase5.js | click-to-source, verification, coverage, AI off/on (mock) |
 | desktop.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-22 |
 | desktop.no_horizontal_overflow | scrollWidth 1280 at 1280px |
@@ -399,7 +398,7 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 |---|---|
 | F1 What's going well | 5 items, e.g. Innovative Medicine / Oncology: revenue $25.4B, +22.1% vs prior year, 26.9% of revenue. |
 | F1 What's getting worse | 5 items, e.g. Q3 2026 GAAP diluted EPS $0.09 vs $2.12 a year earlier (-95.8%). The largest reconciling item between GAAP and adjusted net earnings in the company's own table is "Litigation related", $5.5B. |
-| F1 Key debate / what drives the stock | 3 items, e.g. The share price implies 6.5% to 25.6% annual growth for years 1-5 depending on the discount rate (no discount rate is chosen for you), against a 5.6% revenue CAGR over the last 3 fiscal years: where in that range you think the discount rate sits decides whether the gap is large. |
+| F1 Key debate / what drives the stock | 3 items, e.g. The share price implies 6.6% to 25.7% annual growth for years 1-5 depending on the discount rate (no discount rate is chosen for you), against a 5.6% revenue CAGR over the last 3 fiscal years: where in that range you think the discount rate sits decides whether the gap is large. |
 | F2 Major drugs / device businesses with growth | 5 contributors: DARZALEX, TREMFYA, CARVYKTI |
 | F2 Contribution to total growth | DARZALEX: 3.02 pp of 6.0% total growth |
 | F2 Link to profit and cash flow | 2 segments with profit / capex / D&A |
@@ -417,9 +416,9 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | F4 R&D not too low | $14,665M = 15.6% of revenue |
 | F5 No over/undervalued label on placeholders | no inputs: call=null, forward DCF available=false; with all test inputs and a threshold a label exists: over |
 | F5 Which assumptions lead to which outcome | 5x5 grid at WACC 8.5% |
-| F5 Plain-words reverse DCF | no inputs: At $261.14 the market implies 6.5% to 25.6% annual revenue/FCF growth for years 1-5, depending on the discount; with inputs: At $261.14 the price implies 14.7% a year for 5 years (then fading to 2.0% by ye |
+| F5 Plain-words reverse DCF | no inputs: At $262.61 the market implies 6.6% to 25.7% annual revenue/FCF growth for years 1-5, depending on the discount; with inputs: At $262.61 the price implies 14.8% a year for 5 years (then fading to 2.0% by ye |
 | F5 Editable assumptions kept | base growth 12%, WACC 8%: "Weighted DCF / sharenot set" -> "Weighted DCF / share$244.17" |
-| F6 Extreme valuations handled | P/E: n=9, 0 negative, 2 extreme excluded; limits {"ev_to_ebitda":60,"pe_ratio":80,"ev_to_revenue":30}; median+IQR |
+| F6 Extreme valuations handled | P/E: n=10, 0 negative, 1 extreme excluded; limits {"ev_to_ebitda":60,"pe_ratio":80,"ev_to_revenue":30}; median+IQR |
 | F6 Outliers listed and toggleable | excluded LLY: included 11 -> 10 |
 | F6 Similar business mix and growth | 17 peers scored; mix measured for 3, "not measured" for the rest |
 | F6 Visible "why this peer" | 11 included peers each with 5+ reasons |
@@ -438,13 +437,13 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 |---|---|
 | what drove growth table | segment: 2 rows add to 6.048 pp; area: 10 rows add to 6.048 pp; geography: 2 rows add to 6.048 pp vs total growth 6.048 pp; 8 verbatim MD&A explanation(s) |
 | own history | 3-year revenue CAGR 5.60% ((revenue FY2025 / revenue FY2022)^(1/3) - 1); 5-year 2.67%; operating margin FY2025 26.8%, FCF conversion 0.73x |
-| shareholder yield | FY2025: (dividends 12381M + net repurchases 5953M + net debt paydown NaNM) / market cap 628645M = 1.12%; FCF yield 3.13%; 23 register entries, 0 without filing + formula |
+| shareholder yield | FY2025: (dividends 12381M + net repurchases 5953M + net debt paydown NaNM) / market cap 632184M = 1.11%; FCF yield 3.12%; 23 register entries, 0 without filing + formula |
 | valuation starts empty | all 15 forward-looking inputs null: true; forward DCF available=false; label=null; model numbers: model.reverse_low, model.reverse_high; assumption numbers: 0; equity risk premium/cost of equity: null |
-| reverse DCF first | section 8 order: reverse DCF at block 1, own history 5, forward DCF 13; grid 6x5; At $261.14 the market implies 6.5% to 25.6% annual revenue/FCF growth for years 1-5, depending on the discount rate (7.0 |
+| reverse DCF first | section 8 order: reverse DCF at block 1, own history 5, forward DCF 13; grid 6x5; At $262.61 the market implies 6.6% to 25.7% annual revenue/FCF growth for years 1-5, depending on the discount rate (7.0 |
 | with typed inputs | base DCF 147.77/share re-computed 147.77; sensitivity cell recomputed independently; the user's WACC (8.5%) is not a grid row so no cell is a base case; weighted 156.54; label over |
 | opening story | getting worse #1: "Q3 2026 GAAP diluted EPS $0.09 vs $2.12 a year earlier (-95.8%). The largest reconciling item between GAAP and adjusted net earnings in the company's own table "; plausibility flags in "check the data": 2, in "getting worse": 0 |
 | peers | included LLY,MRK,PFE,ABBV,BMY,ABT,TEVA,REGN,MDT,SYK,ISRG; PFE included; MedTech segment peers MDT,SYK,ISRG; animal-health/tiny/oversized among included: 0/0/0; excluded with reason: VTRS,BHC,ZTS,OGN,MDLN,MMM |
-| NM in peer tables | 2 peer multiple(s) above the NM limits (60/80/30) in this run; printed as a number: 0 |
+| NM in peer tables | 1 peer multiple(s) above the NM limits (60/80/30) in this run; printed as a number: 0 |
 | dividend per share | FY2025: reported $5.14, derived $5.10; newest-year cell in the table: "$5.14" |
 | approvals list | 14 rows, 0 not product+indication:  |
 | balance-sheet tag and share counts | balance-sheet rows tagged [F]: 5/5; share-count row: "Diluted shares (weighted) / FY ended 2025-12-28 / 2,429M shares / FOUND / WeightedAverageN" |
@@ -455,30 +454,30 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 
 | Check | Evidence |
 |---|---|
-| served files | 55 of 55 files under public/ fetched from https://analyst-tools-ifqrfs4ua-karimidriss068-cells-projects.vercel.app and searched for director / Epoch / TD: 0 hit(s) |
+| served files | 55 of 55 files under public/ fetched from https://analyst-tools-gllg3ozjq-karimidriss068-cells-projects.vercel.app and searched for director / Epoch / TD: 0 hit(s) |
 | API responses | /api/memo?info=version, /api/health: 0 hit(s) |
-| JNJ quick html | 62470 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| JNJ quick docx | 151523 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| JNJ quick pdf | 58363 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| JNJ quick xlsx | 224044 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
-| XOM quick html | 39463 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| XOM quick docx | 89375 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| XOM quick pdf | 36950 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| XOM quick xlsx | 165655 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
-| PEP quick html | 44480 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| PEP quick docx | 113726 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| PEP quick pdf | 41016 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| PEP quick xlsx | 189853 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| JNJ quick html | 62668 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| JNJ quick docx | 151750 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| JNJ quick pdf | 58480 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| JNJ quick xlsx | 224268 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| XOM quick html | 39654 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| XOM quick docx | 89590 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| XOM quick pdf | 37131 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| XOM quick xlsx | 165864 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| PEP quick html | 44672 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| PEP quick docx | 113942 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| PEP quick pdf | 41566 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| PEP quick xlsx | 190070 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
 | internal documents are not served | 13 paths probed (README, CHANGELOG, package.json, docs/, test/, scripts/, lib/, .git, .env): none returns file content |
 
 ### Peers: quick and deep agree (live JNJ, JPM, XOM, PEP)
 
 | Check | Evidence |
 |---|---|
-| JNJ | JNJ: 17 considered, included 11; medians EV/EBITDA 18.79, P/E 31.2, EV/Rev 4.91 (n 11/9/11) identical at quick and deep |
-| JPM | JPM: 14 considered, included 7; medians EV/EBITDA null, P/E 11.85, EV/Rev null (n 0/7/0) identical at quick and deep |
-| XOM | XOM: 10 considered, included 4; medians EV/EBITDA 8.67, P/E 17.92, EV/Rev 1.65 (n 3/4/4) identical at quick and deep |
-| PEP | PEP: 23 considered, included 7; medians EV/EBITDA 17.4, P/E 32.34, EV/Rev 2.99 (n 6/4/7) identical at quick and deep |
+| JNJ | JNJ: 17 considered, included 11; medians EV/EBITDA 18.69, P/E 35.56, EV/Rev 4.95 (n 11/10/11) identical at quick and deep |
+| JPM | JPM: 14 considered, included 7; medians EV/EBITDA null, P/E 11.89, EV/Rev null (n 0/7/0) identical at quick and deep |
+| XOM | XOM: 10 considered, included 4; medians EV/EBITDA 8.62, P/E 17.81, EV/Rev 1.64 (n 3/4/4) identical at quick and deep |
+| PEP | PEP: 23 considered, included 7; medians EV/EBITDA 17.4, P/E 32.36, EV/Rev 3.01 (n 6/4/7) identical at quick and deep |
 
 ### Preview deployment
 
