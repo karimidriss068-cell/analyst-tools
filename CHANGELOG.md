@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.3 - summary follow-up (preview only)
+
+- The summary's bull column no longer has the shareholder-yield line; it has **dividend per share growth and dividends as a share of free cash flow**, both from the capital allocation scorecard (same cells, same sources). Falling dividends per share would go in the bear column. Shareholder yield stays in the key statistics table and in the yield table.
+- **Minimum body size in the summary: 7 pt.** Each summary page is laid out at the largest scale at which it fits, never below 7 pt for the smallest body text; if a page does not fit at 7 pt, the lowest-priority line is dropped first (LTM basis line, evidence rules line, extra growth bars, extra segment rows, evidence rows 5 and 4, second story lines, extra guidance rows, extra product rows), the page says what was left out, and the Word, HTML and Excel summaries keep every line. Only when nothing is left to drop does the text go below the minimum rather than onto a third page.
+
 ## 0.6.2 - review fixes and a two-page executive summary (preview only)
 
 - **One set of defined terms** (`lib/memo/terms.js`): the shareholder yield table and the capital allocation table both use "Change in total debt (borrowing is negative)" (total debt at the prior year-end less total debt at this year-end), the same dividends and net-repurchase wording and the same formula notes; "Net debt paydown" and "Net debt change" are gone, and so is the old "Cash returned plus debt paydown" label. The summary and the evidence lines use the same words.

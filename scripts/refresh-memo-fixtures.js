@@ -13,7 +13,7 @@ const SET = [['jnj-deep', 'JNJ', 'deep'], ['cvx-quick', 'CVX', 'quick'], ['jpm-q
   for (let i = 0; i < 50 && !/listening/.test(log); i++) await new Promise(r => setTimeout(r, 100));
   let bad = 0;
   try {
-    for (const [name, t, d] of SET) {
+    for (const [name, t, d] of SET.filter(x => !process.argv[2] || process.argv.slice(2).includes(x[0]))) {
       let got = null;
       for (let attempt = 1; attempt <= 3 && !got; attempt++) {
         try {
