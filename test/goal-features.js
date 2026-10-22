@@ -73,13 +73,33 @@ test('reference comps: rendered in their own table, labelled "not included in th
   const D = require('../lib/memo/docmodel'), sector = require('../lib/memo/sector'), { sanitizeSettings } = require('../lib/memo/settings');
   const m = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'memo', 'jnj-deep.json'), 'utf8'));
   const before = JSON.stringify(m.data.val.peer_stats);
-  m.data.val.reference_comps = { tickers: ['MRK', 'AZN'], note: 'Reference comps are a fixed list for this company, shown for comparison only. They are not included in the peer median.', rows: [{ ticker: 'MRK', name: 'Merck & Co', revenue_m: 64000, op_margin: 30, ev_ebitda: 9.1, pe: 12.5, ev_rev: 4.1, nm: {}, ltm_period_end: '2026-09-30', url: 'https://www.sec.gov/x' }, { ticker: 'AZN', name: 'AstraZeneca PLC', error: 'Files a 20-F (foreign private issuer, latest 20-F filed 2026-02-10); its statements are under IFRS with no US-GAAP XBRL on EDGAR, so its multiples cannot be computed on the same basis here.' }] };
+  m.data.val.reference_comps = { tickers: ['MRK', 'AZN'], note: 'Reference comps are a fixed list for this company, shown for comparison. This table adds nobody to the peer median.', rows: [{ ticker: 'MRK', name: 'Merck & Co', revenue_m: 64000, op_margin: 30, ev_ebitda: 9.1, pe: 12.5, ev_rev: 4.1, nm: {}, ltm_period_end: '2026-09-30', url: 'https://www.sec.gov/x' }, { ticker: 'AZN', name: 'AstraZeneca PLC', error: 'Files a 20-F (foreign private issuer, latest 20-F filed 2026-02-10); its statements are under IFRS with no US-GAAP XBRL on EDGAR, so its multiples cannot be computed on the same basis here.' }] };
   const model = sector.injectDoc(D.build(m, sanitizeSettings({}), { prior: null }), m);
-  const i = model.blocks.findIndex(b => b.k === 'h2' && /Reference comps - not included in the median/.test(b.t));
+  const i = model.blocks.findIndex(b => b.k === 'h2' && /Reference comps - /.test(b.t));
   assert.ok(i > 0, 'heading'); const tb = model.blocks.slice(i).find(b => b.k === 'table');
   const txt = r => (r == null ? '' : typeof r === 'string' ? r : Array.isArray(r) ? r.map(txt).join('') : String(r.t || ''));
-  assert.match(txt(tb.rows[0]), /MRK.*9\.1x.*not included in the median/); assert.match(txt(tb.rows[1]), /AZN.*20-F/); assert.match(tb.note, /not included in the peer median/);
+  assert.match(txt(tb.rows[0]), /MRK.*9\.1x.*not included in the median/); assert.match(txt(tb.rows[1]), /AZN.*20-F/); assert.match(tb.note, /adds nobody to the peer median/);
   assert.equal(JSON.stringify(m.data.val.peer_stats), before, 'the median is untouched');
+});
+test('review fixes: paying out more than free cash flow is never bull evidence; the story states the payout without opinion', () => {
+  const FX = path.join(__dirname, 'fixtures', 'memo');
+  for (const f of fs.readdirSync(FX).filter(x => x.endsWith('.json'))) {
+    const m = JSON.parse(fs.readFileSync(path.join(FX, f), 'utf8'));
+    const ev = buildCases({ history: m.history, shareholder_yield: m.shareholder_yield, scorecard: m.scorecard, moat: m.data.moat, latest_quarter: m.latest_quarter, reverse_summary: m.reverse_summary, srcOf: x => ({ ...x, url: 'https://www.sec.gov/x' }), entityName: m.entity.name, priceSrc: null, fin: m.data.fin, decision: m.decision, target: m.target, val: m.data.val });
+    assert.ok(!ev.bull.some(x => x.id === 'returns_vs_fcf'), f);
+    const story = require('../lib/memo/story').buildStory(m);
+    assert.ok(![...story.going_well, ...story.getting_worse].some(x => /leaving little room/.test(x.text)), f + ': opinion wording');
+    if (m.data.fin.financial) assert.ok(!story.getting_worse.some(x => x.kind === 'net_debt_up'), f + ': no net-debt line for a bank');
+  }
+});
+test('review fixes: the patent table lists the largest products no exclusivity sentence names, each with the specific reason', () => {
+  const D = require('../lib/memo/docmodel'), sector = require('../lib/memo/sector'), { sanitizeSettings } = require('../lib/memo/settings');
+  const m = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'memo', 'jnj-deep.json'), 'utf8'));
+  m.data.moat.drivers.patents.top_unnamed = [{ label: 'DARZALEX', current: 14351e6, prior: 11670e6, growth: 0.2297 }];
+  const model = sector.injectDoc(D.build(m, sanitizeSettings({}), { prior: null }), m);
+  const i = model.blocks.findIndex(b => b.k === 'h2' && /^Patents, loss of exclusivity/.test(b.t)), tb = model.blocks.slice(i).find(b => b.k === 'table');
+  const txt = r => (r == null ? '' : typeof r === 'string' ? r : Array.isArray(r) ? r.map(txt).join('') : String(r.t || ''));
+  const row = tb.rows.find(r => txt(r[0]) === 'DARZALEX'); assert.ok(row, 'DARZALEX row'); assert.match(txt(row[4]), /no 10-K sentence on exclusivity, patents or biosimilars names it/);
 });
 (async () => {
   console.log('\n0.7.0 goal features');

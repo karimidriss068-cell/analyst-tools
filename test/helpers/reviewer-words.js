@@ -9,7 +9,10 @@ const stripMarkup = t => t.replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[
 const pdfText = bytes => {
   const raw = Buffer.from(bytes).toString('latin1'), out = [];
   for (const m of raw.matchAll(/stream\r?\n([\s\S]*?)\r?\nendstream/g)) {
-    let t; try { t = zlib.inflateSync(Buffer.from(m[1], 'latin1')).toString('latin1'); } catch (e) { continue; }
+    // the delimiter regex can swallow a final 0x0D byte of the compressed data ("\r\nendstream"): retry with it restored, then as a partial stream
+    const b = Buffer.from(m[1], 'latin1'); let t = null;
+    for (const f of [() => zlib.inflateSync(b), () => zlib.inflateSync(Buffer.concat([b, Buffer.from([13])])), () => zlib.inflateSync(b, { finishFlush: zlib.constants.Z_SYNC_FLUSH })]) { try { t = f().toString('latin1'); break; } catch (e) { /* next */ } }
+    if (t == null) continue;
     out.push([...t.matchAll(/<([0-9A-Fa-f]+)>\s*Tj/g)].map(h => Buffer.from(h[1], 'hex').toString('latin1')).join(''));
   }
   return out.join(' ');

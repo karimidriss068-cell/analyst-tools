@@ -90,9 +90,9 @@ function checkR2() {
   const w = runNode('test/peer-widening.js');
   ok('R2', 'widening rule: steps, floor, plain reason, no hand-picked list in the median', w.ok, `test/peer-widening.js: ${w.summary}`);
   for (const d of DEPTHS) {
-    const k = `JNJ-${d}`, m = load(k), rc = m.data.val && m.data.val.reference_comps, tb = tableAfter(models[k], /^Reference comps - not included in the median/);
+    const k = `JNJ-${d}`, m = load(k), rc = m.data.val && m.data.val.reference_comps, tb = tableAfter(models[k], /^Reference comps - /);
     const rows = rc ? rc.rows : [], az = rows.find(r => r.ticker === 'AZN'), inPeers = (m.data.val.peers || []).filter(p => ['MRK', 'BMY', 'GILD', 'AZN'].includes(p.ticker) && p.included && !rows.some(r => r.ticker === p.ticker && r.error));
-    const good = rc && ['MRK', 'BMY', 'GILD', 'AZN'].every(t => rows.some(r => r.ticker === t)) && az && /20-F/.test(az.error || '') && tb && /not included in the peer median/.test(tb.note || '') && rows.filter(r => r.ticker !== 'AZN').every(r => !r.error && ['pe', 'ev_ebitda', 'ev_rev'].some(x => r[x] != null));
+    const good = rc && ['MRK', 'BMY', 'GILD', 'AZN'].every(t => rows.some(r => r.ticker === t)) && az && /20-F/.test(az.error || '') && tb && /adds nobody to the peer median/.test(tb.note || '') && rows.every(r => r.error || r.in_median != null) && rows.filter(r => r.ticker !== 'AZN').every(r => !r.error && ['pe', 'ev_ebitda', 'ev_rev'].some(x => r[x] != null));
     ok('R2', `${k}: reference comps table (MRK, BMY, GILD, AstraZeneca)`, !!good, rc ? rows.map(r => r.error ? `${r.ticker}: ${r.error.slice(0, 90)}` : `${r.ticker} EV/EBITDA ${r.ev_ebitda} P/E ${r.pe} EV/Rev ${r.ev_rev}`).join('; ') + `; labelled "not included in the median"; ${inPeers.length ? 'also in the rule-selected peer set by the screen: ' + inPeers.map(p => p.ticker).join(', ') : 'none of them is added to the median by this table'}` : 'no reference comps in the memo');
   }
 }

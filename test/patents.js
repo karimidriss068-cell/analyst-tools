@@ -52,7 +52,7 @@ test('the frozen JNJ memo carries the same table and the memo prints it with "no
   const st = sanitizeSettings({}), model = sector.injectDoc(DM.build(m, st, { prior: null }), m);
   const t = renderHtml(model, m, st).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   assert.match(t, /Patents, loss of exclusivity and the products they touch/); assert.match(t, /STELARA .*6,078 .*not found in filings/); assert.match(t, /TREMFYA .*2031 \(quoted below\)/);
-  assert.match(t, /ZYTIGA \(abiraterone acetate\) not in the filing's product table/);
+  assert.match(t, /ZYTIGA \(abiraterone acetate\) not listed separately in the product table/);
   assert.match(t, /Item 1A\. Risk Factors - the company's own words/); assert.match(t, /Replacement revenue: which products and launches offset/);
 });
 test('no quoted passage lacks a keyword (loss of exclusivity, patent expiry, biosimilar or generic competition, challenge to a patent) and none is about IT systems or price controls', () => {
