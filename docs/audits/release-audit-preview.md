@@ -1,10 +1,10 @@
 # Release audit: preview deployment
 
-Run against **https://analyst-tools-4qworkhwt-karimidriss068-cells-projects.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
+Run against **https://analyst-tools.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
 
-Generated 2026-10-22 02:50:12 UTC by `npm run audit` (9.9 min). Branch `director-release`, commit 2cc3b8b.
+Generated 2026-10-22 03:31:08 UTC by `npm run audit` (8.1 min). Branch `director-release`, commit a352dd6.
 
-**Result: PASS** - 372 PASS, 0 FAIL, 4 NOT VERIFIED (376 checks).
+**Result: PASS** - 374 PASS, 0 FAIL, 3 NOT VERIFIED (377 checks).
 
 Three outcomes only. **NOT VERIFIED** means the audit could not establish the result; each carries the reason and is never counted as PASS.
 
@@ -14,7 +14,7 @@ Three outcomes only. **NOT VERIFIED** means the audit could not establish the re
 | Number register (frozen memos) | 13 | 0 | 0 |
 | Unit and integration tests | 51 | 0 | 0 |
 | Exports (Word, PDF, Excel, HTML) | 86 | 0 | 2 |
-| Security | 10 | 0 | 1 |
+| Security | 12 | 0 | 0 |
 | Error cases | 13 | 0 | 0 |
 | Ported live-site features (real tickers) | 9 | 0 | 0 |
 | Canaries (the gates must catch deliberate breakage) | 10 | 0 | 0 |
@@ -36,7 +36,6 @@ None.
 |---|---|---|
 | Exports (Word, PDF, Excel, HTML) | Excel formula results | formulas are recalculated by Excel on open (fullCalcOnLoad); this audit has no spreadsheet engine, so computed formula values were not independently evaluated |
 | Exports (Word, PDF, Excel, HTML) | Word / Acrobat rendering | no Microsoft Word or Acrobat in this environment; files were validated structurally (zip, XML parts, relationships, pdf-lib load) and the PDF pages were rasterised, not opened in the vendor applications |
-| Security | npm audit | could not parse npm audit output (offline or registry blocked):  |
 | Accuracy (figures vs the 10-K's own statements) | 8-figure check | reads local 10-K snapshots and tool code, not the deployment; see the main release audit |
 
 ## PASS
@@ -245,18 +244,18 @@ None.
 | wmt-quick+base-only.pdf: loads, has pages | 15 pages |
 | wmt-quick+base-only.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 401 numeric rows tagged |
 | wmt-quick+base-only.html: 13 numbered sections and every number in the rendered text is tagged | 261 KB |
+| ko-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
+| cvx-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | wmt-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | xom-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
-| cvx-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
-| aapl-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
-| ko-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
-| pep-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
-| jnj-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | pep-deep.xlsx: no error cells | 48 formulas, 0 error values stored |
-| xom-deep.xlsx: no error cells | 48 formulas, 0 error values stored |
+| aapl-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
+| pep-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | jpm-quick.xlsx: no error cells | 18 formulas, 0 error values stored |
-| jnj-deep.xlsx: no error cells | 48 formulas, 0 error values stored |
+| jnj-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
+| xom-deep.xlsx: no error cells | 48 formulas, 0 error values stored |
 | o-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
+| jnj-deep.xlsx: no error cells | 48 formulas, 0 error values stored |
 | jpm-deep.xlsx: no error cells | 18 formulas, 0 error values stored |
 | xom-quick+full-inputs.xlsx: no error cells | 913 formulas, 0 error values stored |
 | wmt-quick+base-only.xlsx: no error cells | 770 formulas, 0 error values stored |
@@ -270,9 +269,11 @@ None.
 | tracked file names | 3621 tracked files: no .env, key, archive or certificate files |
 | tracked file contents | no key, token or private-key patterns |
 | no AlphaSense material | no tracked source or test file mentions it |
-| git history | 69 commits, all added lines scanned: no secret patterns |
+| git history | 70 commits, all added lines scanned: no secret patterns |
 | .gitignore | covers .env, node_modules, *.tgz |
 | API key name absent from browser code | 16 files in public/ do not reference it |
+| npm audit | info 0, low 0, moderate 2, high 0, critical 0; 167 dependencies |
+| npm audit: moderate/low findings | listed, not failing: exceljs, uuid |
 | SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 123 ms |
 | SEC User-Agent with contact | "AnalystTools/0.1 (educational test app; contact karimidriss068@gmail.com)" on all 24 requests |
 | SEC 429 handling | sec_rate_limited after 3 tries with back-off 7.3s |
@@ -450,12 +451,12 @@ None.
 
 | Check | Evidence |
 |---|---|
-| served files | 55 of 55 files under public/ fetched from https://analyst-tools-4qworkhwt-karimidriss068-cells-projects.vercel.app and searched for director / Epoch / TD: 0 hit(s) |
+| served files | 55 of 55 files under public/ fetched from https://analyst-tools.vercel.app and searched for director / Epoch / TD: 0 hit(s) |
 | API responses | /api/memo?info=version, /api/health: 0 hit(s) |
 | JNJ quick html | 61469 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
 | JNJ quick docx | 152655 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
 | JNJ quick pdf | 57329 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| JNJ quick xlsx | 212581 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| JNJ quick xlsx | 210326 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
 | XOM quick html | 39965 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
 | XOM quick docx | 95481 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
 | XOM quick pdf | 37428 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
@@ -463,7 +464,7 @@ None.
 | PEP quick html | 44565 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
 | PEP quick docx | 119307 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
 | PEP quick pdf | 41080 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| PEP quick xlsx | 174495 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| PEP quick xlsx | 174491 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
 | internal documents are not served | 13 paths probed (README, CHANGELOG, package.json, docs/, test/, scripts/, lib/, .git, .env): none returns file content |
 
 ### Peers: quick and deep agree (live JNJ, JPM, XOM, PEP)
@@ -481,7 +482,7 @@ None.
 |---|---|
 | /api/memo?info=version | HTTP 200, version 0.6.5, formats html,docx,pdf,summarypdf,appendixpdf,appendixdocx,appendixhtml,xlsx,json,snapshot |
 | html format available | formats list includes html |
-| production deployment | production is dpl_3U6r5Poqof3Tj5Gvc9m5HhLeFPiy at version 0.6.4, as expected |
+| production deployment | production is dpl_Hft53vJtvF4m8rcfG3xoFMEdpwVS at version 0.6.5, as expected |
 
 ## How this audit can fail
 
