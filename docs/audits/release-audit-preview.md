@@ -1,8 +1,8 @@
 # Release audit: preview deployment
 
-Run against **https://analyst-tools-1vah2oky6-karimidriss068-cells-projects.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
+Run against **https://analyst-tools.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
 
-Generated 2026-10-22 19:20:28 UTC by `npm run audit` (4.0 min). Branch `director-release`, commit 4d2b0b7.
+Generated 2026-10-22 21:02:07 UTC by `npm run audit` (4.2 min). Branch `director-release`, commit dbf3995.
 
 **Result: PASS** - 377 PASS, 0 FAIL, 3 NOT VERIFIED (380 checks).
 
@@ -123,7 +123,7 @@ None.
 | test/peer-coverage.js | 7 passed |
 | test/peer-widening.js | 10 passed |
 | test/peer-jnj-identical.js | 5 passed |
-| test/goal-features.js | 17 passed |
+| test/goal-features.js | 19 passed |
 | test/followup.js | 17 passed |
 | test/review3.js | 21 passed |
 | test/scorecard.js | 16 passed |
@@ -195,7 +195,7 @@ None.
 | jnj-quick.pdf: loads, has pages | 20 pages |
 | jnj-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 510 numeric rows tagged |
 | jnj-quick.html: 13 numbered sections and every number in the rendered text is tagged | 335 KB |
-| jpm-deep.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 94 KB |
+| jpm-deep.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 95 KB |
 | jpm-deep.pdf: loads, has pages | 20 pages |
 | jpm-deep.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Sector, Verification, Sources; 316 numeric rows tagged |
 | jpm-deep.html: 13 numbered sections and every number in the rendered text is tagged | 238 KB |
@@ -238,12 +238,12 @@ None.
 | jnj-deep+base-only.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 171 KB |
 | jnj-deep+base-only.pdf: loads, has pages | 35 pages |
 | jnj-deep+base-only.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 740 numeric rows tagged |
-| jnj-deep+base-only.html: 13 numbered sections and every number in the rendered text is tagged | 463 KB |
+| jnj-deep+base-only.html: 13 numbered sections and every number in the rendered text is tagged | 462 KB |
 | xom-quick+full-inputs.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 93 KB |
 | xom-quick+full-inputs.pdf: loads, has pages | 17 pages |
 | xom-quick+full-inputs.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 369 numeric rows tagged |
 | xom-quick+full-inputs.html: 13 numbered sections and every number in the rendered text is tagged | 239 KB |
-| wmt-quick+base-only.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 100 KB |
+| wmt-quick+base-only.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 99 KB |
 | wmt-quick+base-only.pdf: loads, has pages | 17 pages |
 | wmt-quick+base-only.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 407 numeric rows tagged |
 | wmt-quick+base-only.html: 13 numbered sections and every number in the rendered text is tagged | 264 KB |
@@ -269,15 +269,15 @@ None.
 
 | Check | Evidence |
 |---|---|
-| tracked file names | 4198 tracked files: no .env, key, archive or certificate files |
+| tracked file names | 4199 tracked files: no .env, key, archive or certificate files |
 | tracked file contents | no key, token or private-key patterns |
 | no AlphaSense material | no tracked source or test file mentions it |
-| git history | 79 commits, all added lines scanned: no secret patterns |
+| git history | 81 commits, all added lines scanned: no secret patterns |
 | .gitignore | covers .env, node_modules, *.tgz |
 | API key name absent from browser code | 16 files in public/ do not reference it |
 | npm audit | info 0, low 0, moderate 2, high 0, critical 0; 167 dependencies |
 | npm audit: moderate/low findings | listed, not failing: exceljs, uuid |
-| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 123 ms |
+| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 124 ms |
 | SEC User-Agent with contact | "AnalystTools/0.1 (educational test app; contact karimidriss068@gmail.com)" on all 24 requests |
 | SEC 429 handling | sec_rate_limited after 3 tries with back-off 7.3s |
 | no SEC request bypasses the limiter | 6 other fetch call sites, none targets sec.gov |
@@ -343,7 +343,7 @@ None.
 | desktop.verification_panel | 202 numbers, 176 SEC links |
 | desktop.coverage_panel | 25 metrics; 19 found, 6 derived, 0 not available; silent gaps: 0. |
 | desktop.source_links | 92 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
-| desktop.word_download | JNJ_quick_memo_2026-10-22.docx 85 KB, zip header ok |
+| desktop.word_download | JNJ_quick_memo_2026-10-22.docx 86 KB, zip header ok |
 | desktop.browser_errors | none |
 | mobile.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-22 |
 | mobile.no_horizontal_overflow | scrollWidth 390 at 390px |
@@ -398,7 +398,7 @@ None.
 |---|---|
 | F1 What's going well | 5 items, e.g. Innovative Medicine / Oncology: revenue $25.4B, +22.1% vs prior year, 26.9% of revenue (may include acquired revenue: Shockwave Medical Inc., Halda Therapeutics, Ambrx and others). |
 | F1 What's getting worse | 5 items, e.g. Q3 2026 (quarter ended 2026-09-27) GAAP diluted EPS $0.09 vs $2.12 a year earlier (-95.8%). The largest reconciling item between GAAP and adjusted net earnings in the company's own table is "Litigation related", $5.5B. |
-| F1 Key debate / what drives the stock | 3 items, e.g. The share price implies 7.0% to 26.2% annual growth for years 1-5 depending on the discount rate (no discount rate is chosen for you), against a 5.6% revenue CAGR over the last 3 fiscal years: where in that range you think the discount rate sits decides whether the gap is large. |
+| F1 Key debate / what drives the stock | 3 items, e.g. The share price implies 6.9% to 26.1% annual growth for years 1-5 depending on the discount rate (no discount rate is chosen for you), against a 5.6% revenue CAGR over the last 3 fiscal years: where in that range you think the discount rate sits decides whether the gap is large. |
 | F2 Major drugs / device businesses with growth | 5 contributors: DARZALEX, TREMFYA, CARVYKTI |
 | F2 Contribution to total growth | DARZALEX: 3.02 pp of 6.0% total growth |
 | F2 Link to profit and cash flow | 2 segments with profit / capex / D&A |
@@ -416,7 +416,7 @@ None.
 | F4 R&D not too low | $14,665M = 15.6% of revenue |
 | F5 No over/undervalued label on placeholders | no inputs: call=null, forward DCF available=false; with all test inputs and a threshold a label exists: over |
 | F5 Which assumptions lead to which outcome | 5x5 grid at WACC 8.5% |
-| F5 Plain-words reverse DCF | no inputs: At $268.78 the market implies 7.0% to 26.2% annual revenue/FCF growth for years 1-5, depending on the discount; with inputs: At $268.78 the price implies 15.2% a year for 5 years (then fading to 2.0% by ye |
+| F5 Plain-words reverse DCF | no inputs: At $267.61 the market implies 6.9% to 26.1% annual revenue/FCF growth for years 1-5, depending on the discount; with inputs: At $267.61 the price implies 15.1% a year for 5 years (then fading to 2.0% by ye |
 | F5 Editable assumptions kept | base growth 12%, WACC 8%: "Weighted DCF / sharenot set" -> "Weighted DCF / share$244.17" |
 | F6 Extreme valuations handled | P/E: n=9, 0 negative, 2 extreme excluded; limits {"ev_to_ebitda":60,"pe_ratio":80,"ev_to_revenue":30}; median+IQR |
 | F6 Outliers listed and toggleable | excluded LLY: included 11 -> 10 |
@@ -437,9 +437,9 @@ None.
 |---|---|
 | what drove growth table | segment: 2 rows add to 6.048 pp; area: 10 rows add to 6.048 pp; geography: 2 rows add to 6.048 pp vs total growth 6.048 pp; 7 verbatim MD&A explanation(s) |
 | own history | 3-year revenue CAGR 5.60% ((revenue FY2025 / revenue FY2022)^(1/3) - 1); 5-year not set: FY2020 revenue is on a different basis from FY2025 (a later 10-K restated the years after it), so a 5-year growth rate would mix two bases; operating margin FY2025 26.8%, FCF conversion 0.73x |
-| shareholder yield | FY2025: (dividends 12381M + net repurchases 5953M + net debt paydown NaNM) / market cap 647037M = 1.09%; FCF yield 3.04%; 22 register entries, 0 without filing + formula |
+| shareholder yield | FY2025: (dividends 12381M + net repurchases 5953M + net debt paydown NaNM) / market cap 644220M = 1.09%; FCF yield 3.06%; 22 register entries, 0 without filing + formula |
 | valuation starts empty | all 15 forward-looking inputs null: true; forward DCF available=false; label=null; model numbers: model.reverse_low, model.reverse_high; assumption numbers: 0; equity risk premium/cost of equity: null |
-| reverse DCF first | section 8 order: reverse DCF at block 1, own history 5, forward DCF 14; grid 6x5; At $268.78 the market implies 7.0% to 26.2% annual revenue/FCF growth for years 1-5, depending on the discount rate (7.0 |
+| reverse DCF first | section 8 order: reverse DCF at block 1, own history 5, forward DCF 14; grid 6x5; At $267.61 the market implies 6.9% to 26.1% annual revenue/FCF growth for years 1-5, depending on the discount rate (7.0 |
 | with typed inputs | base DCF 147.77/share re-computed 147.77; sensitivity cell recomputed independently; the user's WACC (8.5%) is not a grid row so no cell is a base case; weighted 156.54; label over |
 | opening story | getting worse #1: "Q3 2026 (quarter ended 2026-09-27) GAAP diluted EPS $0.09 vs $2.12 a year earlier (-95.8%). The largest reconciling item between GAAP and adjusted net earnings "; plausibility flags in "check the data": 2, in "getting worse": 0 |
 | peers | included LLY,MRK,PFE,ABBV,BMY,ABT,TEVA,REGN,MDT,SYK,ISRG; PFE included; MedTech segment peers MDT,SYK,ISRG; animal-health/tiny/oversized among included: 0/0/0; excluded with reason: VTRS,BHC,ZTS,OGN,MDLN,MMM |
@@ -454,30 +454,30 @@ None.
 
 | Check | Evidence |
 |---|---|
-| served files | 55 of 55 files under public/ fetched from https://analyst-tools-1vah2oky6-karimidriss068-cells-projects.vercel.app and searched for director / Epoch / TD: 0 hit(s) |
+| served files | 55 of 55 files under public/ fetched from https://analyst-tools.vercel.app and searched for director / Epoch / TD: 0 hit(s) |
 | API responses | /api/memo?info=version, /api/health: 0 hit(s) |
-| JNJ quick html | 64687 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| JNJ quick docx | 145897 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| JNJ quick pdf | 60175 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| JNJ quick xlsx | 225910 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| JNJ quick html | 66049 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| JNJ quick docx | 147330 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| JNJ quick pdf | 61383 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| JNJ quick xlsx | 224459 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
 | XOM quick html | 40422 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
 | XOM quick docx | 82820 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
 | XOM quick pdf | 37926 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| XOM quick xlsx | 167250 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| XOM quick xlsx | 167253 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
 | PEP quick html | 44668 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
 | PEP quick docx | 106107 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
 | PEP quick pdf | 41258 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| PEP quick xlsx | 191717 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| PEP quick xlsx | 191681 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
 | internal documents are not served | 13 paths probed (README, CHANGELOG, package.json, docs/, test/, scripts/, lib/, .git, .env): none returns file content |
 
 ### Peers: quick and deep agree (live JNJ, JPM, XOM, PEP)
 
 | Check | Evidence |
 |---|---|
-| JNJ | JNJ: 17 considered, included 11; medians EV/EBITDA 18.9, P/E 31.65, EV/Rev 4.98 (n 11/9/11) identical at quick and deep |
-| JPM | JPM: 14 considered, included 7; medians EV/EBITDA null, P/E 11.96, EV/Rev null (n 0/7/0) identical at quick and deep |
-| XOM | XOM: 10 considered, included 4; medians EV/EBITDA 8.64, P/E 17.73, EV/Rev 1.64 (n 3/4/4) identical at quick and deep |
-| PEP | PEP: 23 considered, included 7; medians EV/EBITDA 17.58, P/E 32.74, EV/Rev 3.14 (n 6/4/7) identical at quick and deep |
+| JNJ | JNJ: 17 considered, included 11; medians EV/EBITDA 18.95, P/E 31.82, EV/Rev 5 (n 11/9/11) identical at quick and deep |
+| JPM | JPM: 14 considered, included 7; medians EV/EBITDA null, P/E 11.98, EV/Rev null (n 0/7/0) identical at quick and deep |
+| XOM | XOM: 10 considered, included 4; medians EV/EBITDA 8.65, P/E 17.76, EV/Rev 1.64 (n 3/4/4) identical at quick and deep |
+| PEP | PEP: 23 considered, included 7; medians EV/EBITDA 17.58, P/E 32.77, EV/Rev 3.15 (n 6/4/7) identical at quick and deep |
 
 ### Preview deployment
 
@@ -485,7 +485,7 @@ None.
 |---|---|
 | /api/memo?info=version | HTTP 200, version 0.7.0, formats html,docx,pdf,summarypdf,appendixpdf,appendixdocx,appendixhtml,xlsx,json,snapshot |
 | html format available | formats list includes html |
-| production deployment | production is dpl_Hft53vJtvF4m8rcfG3xoFMEdpwVS at version 0.6.5, as expected |
+| production deployment | production is dpl_5KnDSsGMWVhF4iCoVyKeZQM2vw9e at version 0.7.0, as expected |
 
 ## How this audit can fail
 
