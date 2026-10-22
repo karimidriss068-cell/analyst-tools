@@ -241,7 +241,7 @@ function fixtureMemo(depth) {
 }
 
 function sectionH1s(blocks) {
-  return blocks.filter(b => b.k === 'h1' && !/^Verification/.test(b.t)).map(b => b.t);
+  return blocks.filter(b => b.k === 'h1' && !/^(Verification|Executive summary|Appendix)/.test(b.t)).map(b => b.t);
 }
 
 test('boutique build produces 13 numbered body sections in order', () => {

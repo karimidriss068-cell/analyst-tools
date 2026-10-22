@@ -94,17 +94,17 @@ test('missing years are not filled: no 5-year CAGR from 4 years of data, with th
 console.log('\nshareholder yield');
 const MC = 610379e6;
 const sy = H.buildYield(fin6.years, MC);
-test('yield = (dividends + net repurchases + net debt paydown) / market cap, per year, from filed figures', () => {
+test('yield = (dividends + net repurchases + change in total debt) / market cap, per year, from filed figures', () => {
   const r = sy.rows[0], y0 = fin6.years[0], y1 = fin6.years[1];
   assert.equal(r.fy, 2025);
   const paydown = y1.bal.debt.v - y0.bal.debt.v;
-  assert.ok(Math.abs(r.net_debt_paydown - paydown) < 1);
+  assert.ok(Math.abs(r.debt_change - paydown) < 1);
   assert.ok(Math.abs(r.total - (y0.dividends.v + y0.buybacks.v + paydown)) < 1);
   assert.ok(Math.abs(r.yield - r.total / MC) < 1e-12);
   assert.ok(Math.abs(r.fcf_yield - y0.fcf.v / MC) < 1e-12);
   assert.ok(Math.abs(r.fcf_conversion - y0.fcf.v / y0.netIncome.v) < 1e-12);
   assert.equal(sy.rows.length, 3);
-  assert.match(sy.formula, /dividends paid \+ net share repurchases \+ net debt paydown\) \/ market cap/);
+  assert.match(sy.formula, /dividends paid \+ net share repurchases \+ change in total debt \(borrowing is negative\)\) \/ market cap/);
 });
 test('net repurchases subtract cash received from issuing shares when the issuer tags it; otherwise gross, and the row says so', () => {
   const mk = iss => [{ fy: 2025, end: '2025-12-31', dividends: { v: 10, accn: 'a' }, buybacks: { v: 50, accn: 'a' }, stockIssued: iss, fcf: { v: 5 }, netIncome: { v: 4 }, bal: { debt: { v: 90, accn: 'a' } } }, { fy: 2024, end: '2024-12-31', bal: { debt: { v: 100, accn: 'b' } } }];

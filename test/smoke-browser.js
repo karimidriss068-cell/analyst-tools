@@ -74,7 +74,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
     console.log('  after typing assumptions: cases, outcome grid and business translation appear');
     // F6: peers with a visible "why", and a working include/exclude toggle that changes the statistics
     const peerRows = await pg.$$eval('#peer-toggle tr[data-tk]', rs => rs.map(r => ({ tk: r.dataset.tk, on: r.querySelector('.peer-use').checked, txt: r.textContent.replace(/\s+/g, ' ').trim() })));
-    if (peerRows.length < 3) throw new Error('peer toggle table has too few peers: ' + peerRows.length);
+    if (peerRows.length < 3) { const why = await pg.$eval('#peer-editor', e => e.innerText.replace(/\s+/g, ' ').slice(0, 600)).catch(() => 'no #peer-editor'); throw new Error('peer toggle table has too few peers: ' + peerRows.length + ' | the page says: ' + why); }
     if (!peerRows.filter(r => r.on).every(r => /Why:/.test(r.txt))) throw new Error('an included peer shows no "why": ' + JSON.stringify(peerRows.find(r => r.on && !/Why:/.test(r.txt))));
     const medianBefore = await pg.evaluate(() => (S.memo.data.val.peer_stats.ev_to_ebitda || {}).median);
     const victim = peerRows.find(r => r.on).tk;
