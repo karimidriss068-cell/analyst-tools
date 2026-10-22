@@ -36,9 +36,13 @@ Every other stage is fast (filings, financials, moat, risks, news under 3 s; man
 
 | measurement | 0.6.2 production | 0.6.3 preview | 0.6.4 preview |
 |---|---|---|---|
-| JNJ deep, 5 at once on a fresh deployment (cold) | typical 29.0 s, slowest 30.6 s | typical 27.7 s, slowest 37.7 s | typical 12.1 s, slowest 12.3 s |
-| JNJ deep, valuation stage, 10 runs | median 16.0 s, slowest 35.1 s, 1 failure | median 17.5 s, slowest 35.1 s, 1 failure, 1 run with 0 peers | median 9.6 s, slowest 10.6 s, 0 failures, 11 peers every run |
-| JNJ quick, valuation stage, 10 runs | median 8.2 s, slowest 36.1 s, 1 failure | median 8.2 s, slowest 25.7 s | median 9.6 s (3 s after the FRED fix), slowest 11.6 s, 0 failures |
+| JNJ deep, 5 at once on a fresh deployment (cold instances) | typical 29.0 s, slowest 30.6 s | typical 27.7 s, slowest 37.7 s | typical 10.7 s, slowest 11.3 s |
+| JNJ deep, 10 in a row, valuation stage | median 16.0 s, slowest 35.1 s, 1 failure | median 17.5 s, slowest 35.1 s, 1 failure, 1 run with 0 peers | median 3.5 s, slowest 3.8 s, 0 failures, 11 peers every run |
+| JNJ deep, 10 in a row, whole memo as PDF | not measured the same way (stages: median 16.0 s, slowest 35.1 s) | not measured the same way | median 7.9 s, slowest 8.4 s |
+| JNJ quick, 10 in a row, valuation stage | median 8.2 s, slowest 36.1 s, 1 failure | median 8.2 s, slowest 25.7 s | median 3.2 s, slowest 3.9 s, 0 failures |
+| JNJ quick, 10 in a row, whole memo as PDF | - | - | median 4.0 s, slowest 5.1 s |
+
+With the caches in place the slowest part of a JNJ deep memo is the management stage (Form 4 filings, 6.7-7.9 s) and the filings stage (4-5 s); the valuation stage is about 3.5 s, most of it the 3 s allowed to FRED, which does not answer from the function.
 
 ## 4. Keeping the shipped cache current
 
