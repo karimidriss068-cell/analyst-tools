@@ -45,6 +45,8 @@ function checkR1() {
     const compQuote = comp >= 0 && main.blocks.slice(comp + 1, comp + 3).some(b => b.k === 'p' && /“/.test(txt(b.r)));
     const who = main.blocks.some(b => b.k === 'p' && /Companies it is compared with/.test(txt(b.r)));
     const drivers = hs.some(h => /What drove growth|Segment profit/.test(h)) || main.blocks.some(b => b.nf && /contribution to growth|Growth drivers/.test(txt(b.r)));
+    const aggr = Object.values(((m.data.moat || {}).segments || {}).groups || {}).flat().filter(r => /Aggregation|SegmentsTotal|TotalSegments/i.test((r.member || '') + ' ' + (r.label || '')));
+    ok('R1', `${k}: no XBRL subtotal shown as a segment`, !aggr.length, aggr.length ? 'subtotal members shown: ' + aggr.map(r => r.label).join(', ') : 'none');
     ok('R1', `${k}: drivers and competition section`, !!s3 && comp >= 0 && (compQuote || compNf) && who && drivers, `${s3 ? 'section 3 present' : 'NO section 3'}; competition ${compQuote ? 'quoted from the 10-K' : compNf ? '"not found in filings" with the reason' : 'MISSING'}; ${who ? 'companies compared with listed' : 'no "who" line'}; drivers ${drivers ? 'shown or not-found with reason' : 'MISSING'}`);
   }
   for (const t of PHARMA) for (const d of DEPTHS) {
