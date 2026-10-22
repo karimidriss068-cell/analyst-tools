@@ -171,6 +171,34 @@ test('quarter label: the headline\'s own quarter wins over a quarter named later
   const r = Q.parseRelease('<p>Walmart Inc. announces second-quarter results with strong growth.</p><p>The Company issues guidance for the third quarter 2027 of fiscal 2027.</p>');
   assert.match(r.quarter_label, /^second-quarter/);
 });
+// a tag or label printed twice ("ESTIMATE [E]: [E] ESTIMATE:", "[F] [F]") is a rendering defect: fails here for every frozen memo, every layout, model and HTML
+const DOUBLED = /(\[[FEO]\])[\s:.,;\-]*\1|ESTIMATE\W{0,4}\[E\]\W{0,4}\[E\]|\[E\]\W{0,4}ESTIMATE\W{0,4}\[E\]|ESTIMATE\W{0,8}(\[E\]\W{0,4})?ESTIMATE/;
+test('no doubled tag or label anywhere in a memo (model text and rendered HTML, every frozen memo and layout)', () => {
+  const D = require('../lib/memo/docmodel'), sector = require('../lib/memo/sector'), { sanitizeSettings } = require('../lib/memo/settings'), { renderHtml } = require('../lib/memo/render-html');
+  const txt = r => (r == null ? '' : typeof r === 'string' ? r : Array.isArray(r) ? r.map(txt).join(' ') : r.t != null ? String(r.t) : '');
+  const FX = path.join(__dirname, 'fixtures', 'memo'), bad = [];
+  assert.ok(DOUBLED.test('ESTIMATE [E]: [E] ESTIMATE: latest period end') && DOUBLED.test('Revenue [F] [F]') && !DOUBLED.test('Revenue [F] [S1] and margin [E]'), 'the checker itself');
+  for (const f of fs.readdirSync(FX).filter(x => x.endsWith('.json'))) for (const template of ['full', 'default']) {
+    const m = JSON.parse(fs.readFileSync(path.join(FX, f), 'utf8')), model = sector.injectDoc(D.build(m, sanitizeSettings({ template }), { prior: null }), m);
+    for (const b of model.blocks) { const parts = [b.t, b.title, b.caption, b.note, txt(b.r), ...(b.items || []).map(txt), ...(b.rows || []).map(r => (Array.isArray(r) ? r.map(txt) : [txt(r)])).flat()]; for (const t of parts) if (t && DOUBLED.test(String(t))) bad.push(`${f}/${template}: ${String(t).match(DOUBLED)[0]} in "${String(t).slice(0, 80)}"`); }
+    const html = renderHtml(model, m, sanitizeSettings({ template })).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const hm = html.match(DOUBLED); if (hm) bad.push(`${f}/${template} HTML: ${hm[0]}`);
+  }
+  assert.deepEqual(bad.slice(0, 5), []);
+});
+test('one-time item: a litigation charge above 3% of LTM EBITDA in the latest 10-Q gives EV/EBITDA and margin with and without it; smaller or older items do not', () => {
+  const OT = require('../lib/memo/onetime');
+  const ctx = (id, s, e, dims = '') => `<xbrli:context id="${id}"><xbrli:period><xbrli:startDate>${s}</xbrli:startDate><xbrli:endDate>${e}</xbrli:endDate></xbrli:period>${dims}</xbrli:context>`;
+  const html = ctx('q3', '2026-06-29', '2026-09-27', '<xbrli:segment><xbrldi:explicitMember dimension="srt:LitigationCaseAxis">jnj:TalcMember</xbrldi:explicitMember></xbrli:segment>') + ctx('old', '2024-12-30', '2025-03-30')
+    + '<ix:nonFraction name="us-gaap:LitigationSettlementExpense" contextRef="q3" unitRef="usd" scale="9">5.5</ix:nonFraction><ix:nonFraction name="us-gaap:LitigationSettlementExpense" contextRef="old" unitRef="usd" scale="9">7.0</ix:nonFraction>';
+  const fin = { ltm: { ebitda: { v: 32.829e9 }, revenue: { v: 99.3e9, periodEnd: '2026-09-27' }, netIncome: { periodEnd: '2026-09-27' }, operatingIncome: { v: 24.738e9, derived: true, components: [{ label: 'Other non-operating income (expense), net', v: -6.9e9 }] } } };
+  const o = OT.oneTimeItems(html, fin, { ev: 674857 }, { accn: 'A', form: '10-Q', filed: '2026-10-21', url: 'https://www.sec.gov/x' });
+  assert.equal(o.value, 5.5e9, 'the 2025 fact is outside the LTM window'); assert.equal(o.placement, 'outside');
+  assert.ok(Math.abs(o.ev_ebitda_without - 674857e6 / 32.829e9) < 1e-9 && Math.abs(o.ev_ebitda_with - 674857e6 / 27.329e9) < 1e-9);
+  assert.ok(Math.abs(o.op_margin_with - 19.238e9 / 99.3e9) < 1e-12);
+  const tagged = OT.oneTimeItems(html, { ltm: { ...fin.ltm, operatingIncome: { v: 24.738e9 } } }, { ev: 674857 }, {}); assert.equal(tagged.placement, 'inside'); assert.ok(Math.abs(tagged.ebitda_without - (32.829e9 + 5.5e9)) < 1);
+  assert.equal(OT.oneTimeItems(html, { ltm: { ...fin.ltm, ebitda: { v: 400e9 } } }, { ev: 1 }, {}), null, 'below 3% of EBITDA: no line');
+});
 (async () => {
   console.log('\n0.7.0 goal features');
   for (const [n, fn] of queue) { try { await fn(); console.log('  PASS', n); pass++; } catch (e) { console.error('  FAIL', n, '-', e.message); fail++; } }
