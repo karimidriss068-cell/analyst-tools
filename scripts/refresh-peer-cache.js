@@ -6,7 +6,8 @@
 // Usage: node scripts/refresh-peer-cache.js [--from-fixtures] [--sp500] [--mix] [--force] [TICKER ...]   (SEC_USER_AGENT should carry a contact email)
 //   --sp500          every company in config/sp500.json (see scripts/update-sp500-list.js) AND the peer candidates the selection rules would draw for each
 //                    (lib/peers.js pickPeers, 14 candidates: the 8 peers used plus 6 spares), so any S&P 500 memo finds its peers' figures in the shipped cache.
-//                    About 2,000 companies; the first full run takes about an hour, later runs only re-read companies that have filed.
+//                    Also the next 14 candidates of each target's whole SIC industry group (lib/peers.js pickGroupPeers), which the widening rule
+//                    reads when fewer than 4 peers have a meaningful multiple. About 2,500 companies; the first full run takes about an hour, later runs only re-read companies that have filed.
 //   --from-fixtures  the companies and peers of the frozen test memos, plus the industry (SIC) lists and size tables
 //   --mix            revenue mixes of the deep-memo peers (deep memos only; large 10-K downloads, not done for the S&P 500 set)
 // Writes data/peer-cache/** and data/peer-cache/manifest.json (what was built, when, from which list). Commit the result.
@@ -33,7 +34,7 @@ const { peerMix } = require('../lib/mixcache');
   const manifest = { built_at: new Date().toISOString(), fundamentals_note: 'Peers\' filed XBRL figures (lib/xbrl.js getFundamentals); a copy is re-checked by its latest 10-K / 10-Q accession when older than 6 hours.' };
   if (args.includes('--sp500')) {
     const sp = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'config', 'sp500.json'), 'utf8'));
-    const { pickPeers } = require('../lib/peers'), { pmap } = S;
+    const { pickPeers, pickGroupPeers } = require('../lib/peers'), { pmap } = S, groupCand = new Set();
     const li = args.indexOf('--limit'), targets = sp.constituents.map(c => c.ticker).slice(0, li >= 0 ? Number(args[li + 1]) : undefined), unresolved = [], cand = new Set(), failures = [];
     let done = 0;
     const stamp = () => process.stdout.write(`\r${done}/${targets.length} targets, ${cand.size} candidate peers so far   `);
@@ -42,14 +43,20 @@ const { peerMix } = require('../lib/mixcache');
       try {
         const r = await peerFundamentals(row.cik, { ticker: t, log, ttlMs: 0 }); r.figures.source === 'live' ? live++ : same++;
         const f = r.f, financial = /^(6)/.test(f.sic || '') && Number(f.sic) <= 6799;
-        if (f.sic) { const pk = await pickPeers({ sic: f.sic, cik: row.cik, financial, targetSizeFallback: f.revenue && !f.financial ? f.revenue.value : null, n: 14, log }); for (const p of pk.peers) cand.add(p.ticker); }
+        if (f.sic) {
+          const pk = await pickPeers({ sic: f.sic, cik: row.cik, financial, targetSizeFallback: f.revenue && !f.financial ? f.revenue.value : null, n: 14, log }); for (const p of pk.peers) cand.add(p.ticker);
+          // the widening rule's step 1 (lib/comps.js): the next 14 of the whole SIC industry group, nearest in size; cached for every target because whether the
+          // rule runs depends on live prices
+          const gp = await pickGroupPeers({ sic: f.sic, cik: row.cik, financial, targetSizeFallback: f.revenue && !f.financial ? f.revenue.value : null, n: 14, skip: new Set(pk.peers.map(p => p.ticker)), log });
+          for (const p of gp.peers) { cand.add(p.ticker); groupCand.add(p.ticker); }
+        }
       } catch (e) { failures.push(`${t}: ${e.message}`); }
       done++; if (done % 10 === 0) stamp();
     });
     stamp(); console.log('');
     for (const t of cand) tickers.add(t);
     for (const t of targets) tickers.add(t);
-    manifest.sp500 = { source: sp.source, retrieved: sp.retrieved, constituents: sp.count, unresolved, target_failures: failures, candidate_peers: cand.size };
+    manifest.sp500 = { source: sp.source, retrieved: sp.retrieved, constituents: sp.count, unresolved, target_failures: failures, candidate_peers: cand.size, group_candidates: groupCand.size };
     console.log(`S&P 500: ${targets.length - unresolved.length} resolved, ${unresolved.length} not in company_tickers.json (${unresolved.join(', ')}), ${failures.length} failed, ${cand.size} candidate peers`);
   }
   const quiet = tickers.size > 200;

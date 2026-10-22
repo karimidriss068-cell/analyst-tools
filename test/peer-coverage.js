@@ -46,6 +46,20 @@ let pass = 0, fail = 0; const test = async (n, fn) => { try { await fn(); consol
     assert.ok(checked >= sp.count * 0.95, 'targets checked ' + checked); assert.ok(totalCand > checked * 5, 'candidates ' + totalCand);
     assert.ok(gaps.length <= Math.ceil(totalCand * 0.01), `${gaps.length} of ${totalCand} candidates not cached: ${gaps.slice(0, 10).join(', ')}`);
   });
+  await test('for every S&P 500 company the widening rule\'s group candidates (the next 14 of the whole SIC industry group) are in the cache, with no network', async () => {
+    const gaps = []; let checked = 0, totalCand = 0;
+    for (const c of sp.constituents) {
+      const cik = index[c.ticker]; const e = cik && entry(cik); if (!e || !e.value.sic) continue;
+      const f = e.value, financial = /^(6)/.test(f.sic) && Number(f.sic) <= 6799, fb = f.revenue && !f.financial ? f.revenue.value : null;
+      const pk = await peers.pickPeers({ sic: f.sic, cik, financial, targetSizeFallback: fb, n: 14 });
+      const gp = await peers.pickGroupPeers({ sic: f.sic, cik, financial, targetSizeFallback: fb, n: 14, skip: new Set(pk.peers.map(p => p.ticker)) });
+      checked++; totalCand += gp.peers.length;
+      for (const p of gp.peers) if (!entry(p.cik)) gaps.push(`${c.ticker}->${p.ticker}`);
+    }
+    assert.ok(checked >= sp.count * 0.95, 'targets checked ' + checked); assert.ok(totalCand > checked * 3, 'group candidates ' + totalCand);
+    assert.ok(gaps.length <= Math.ceil(totalCand * 0.01), `${gaps.length} of ${totalCand} group candidates not cached: ${gaps.slice(0, 10).join(', ')}`);
+    assert.ok(manifest.sp500.group_candidates > 0, 'manifest records the group candidates');
+  });
   await test('the cache is used without the network: a peer read for a cached company makes no request', async () => {
     const PF = require('../lib/peerfig'); let calls = 0; PF._deps.load = async () => { calls++; throw new Error('should not load'); }; PF._deps.latestAccession = async () => { calls++; throw new Error('should not check'); };
     const cik = index.MRK, e = entry(cik); const r = await PF.peerFundamentals(cik, { ticker: 'MRK', now: () => Date.parse(e.checked_at) + 3600e3 }); assert.equal(r.figures.source, 'cache'); assert.equal(calls, 0);

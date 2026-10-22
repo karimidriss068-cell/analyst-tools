@@ -265,12 +265,12 @@ test('default build keeps legacy section numbers 2-13 (no Key Takeaways)', () =>
   assert.ok(!h1.some(t => /Key Takeaways|Capital Structure/.test(t)));
 });
 
-test('boutique empty sections render [ANALYST TO COMPLETE] prompts', () => {
+test('boutique empty sections render [ANALYST INPUT] prompts', () => {
   const r = build(fixtureMemo(), sanitizeSettings({ template: 'boutique' }));
   const prompts = r.blocks.filter(b => b.k === 'prompt');
   assert.ok(prompts.length >= 3);
   const joined = prompts.map(b => b.r.map(x => x.t).join('')).join('\n');
-  assert.ok(joined.includes('[ANALYST TO COMPLETE]'));
+  assert.ok(joined.includes('[ANALYST INPUT]'));
   assert.ok(/Revenue breakdown|product/i.test(joined));
   assert.ok(/acquisition/i.test(joined));
   assert.ok(/Capital allocation|growth/i.test(joined));

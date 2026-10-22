@@ -78,6 +78,7 @@ const withWarnSilenced = async fn => { const w = console.warn, lines = []; conso
     comps._deps.getFundamentals = async () => target;
     comps._deps.getPrices = async () => px;
     comps._deps.pickPeers = async () => ({ peers, sizeLabel: 'test', candidates: peers.length, widened: false, targetSize: 8e10 });
+    comps._deps.pickGroupPeers = async () => ({ peers: [], group: 'test', candidates: 0, codes: [], failed_codes: [] }); // the widening rule's group search finds nothing here: these tests are about fetch failures
     comps._deps.peerFundamentals = PF.peerFundamentals;
   };
   const prime = async () => { persist.forget(); fs.rmSync(TMP, { recursive: true, force: true }); fs.mkdirSync(TMP, { recursive: true }); failLoad = false; clockNow = Date.now(); PF._deps.load = async cik => { const t = Object.keys(cikOf).find(k => cikOf[k] === cik); return fund(t); }; PF._deps.latestAccession = async cik => { const t = Object.keys(cikOf).find(k => cikOf[k] === cik); return fund(t).latestFiling.accession; }; };

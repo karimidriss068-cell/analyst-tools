@@ -1,0 +1,17 @@
+# The reviewer's original seven points (first review) and the tests that prove each
+
+Source: the first review's seven points are recorded as F1-F7 in the traceability file under `docs/audits/` (written in Phase 4-6, re-checked by `npm run audit` on every release) and in the commit history (Phase 4 "13-section memo", Phase 7 "F2 pipeline", the review-fixes commit). The wording below is the point as recorded there; nothing was added from memory. All seven were found; none is missing.
+
+`npm run goal-audit` (criterion R6) runs every test file listed here and fails if one fails or is missing.
+
+| # | Point (as recorded) | What the memo does | Tests that prove it |
+|---|---|---|---|
+| F1 | Open with the story: what is going well, what is getting worse, and the key debate | Section 1 "Opening story" and the executive summary's five-line story, each line a sourced figure | `test/story.js`, `test/summary.js` |
+| F2 | Growth drivers: which products / businesses grow, their contribution to total growth, the link to profit and cash, competition, upcoming opportunities and pipeline | Section 3: contribution table, segment profit and cash intensity, the 10-K's own explanation, competition passage (every memo, with "not found in filings" and the reason where absent), pipeline by phase and the approvals table for pharma, patents and loss of exclusivity | `test/segments.js`, `test/drivers.js`, `test/pipeline.js`, `test/patents.js`, `test/goal-features.js` |
+| F3 | Cash flow and capital allocation: projection only from the analyst's inputs, dividend sustainability, buybacks, share count, debt, ROIC against the cost of capital with the formula | Section 6: decision numbers, capital allocation scorecard, shareholder yield; the 3-year projection stays empty until the analyst sets growth | `test/decision.js`, `test/scorecard.js`, `test/growth-history-yield.js` |
+| F4 | Data that was missing must be found: dividends, operating profit, ROIC, R&D at a sensible level | Tag chains, derived operating income with its formula, plausibility screen on R&D | `test/jnj-phase1.js`, `test/plausibility.js`, `test/statements.js` |
+| F5 | Valuation: no over/undervalued label on placeholder inputs, which assumptions lead to which outcome, a plain-words reverse DCF, editable assumptions | Section 8: reverse DCF first, outcome grid only from the analyst's inputs, no default forward assumptions | `test/valuation-labels.js`, `test/no-defaults.js`, `test/valuation-views.js` |
+| F6 | Peers: handle extreme valuations, list and toggle outliers, similar business mix and growth, a visible "why this peer" | Median and interquartile range, NM limits, business-mix screen, "why chosen" column, peer-count rule with labelled widening steps, quick and deep identical | `test/peerstats.js`, `test/peers.js`, `test/peer-rules.js`, `test/peer-widening.js`, `test/peer-jnj-identical.js` (live: `test/quick-deep-peers.js`) |
+| F7 | Latest quarter: what changed, a banner when newer results exist, reported vs adjusted with the gap, segment growth reported vs operational, guidance raised / lowered / reiterated, whether it changes the outlook | Section 4 from the newest earnings release, cross-checked against the 10-Q XBRL; the newest 10-Q is read from its own inline XBRL when SEC's API lags | `test/quarter.js`, `test/release.js`, `test/rollforward.js`, `test/freshness.js` |
+
+The audit also keeps two standing rules from that review: sources shown for every figure (`test/tags.js`) and honest "not found" lines with a reason code (`test/coverage.js`).

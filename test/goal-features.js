@@ -1,0 +1,88 @@
+'use strict';
+// 0.7.0 features, offline: competition passage fallbacks (R1), pipeline by phase (R1), newest 10-Q read from its own inline XBRL when companyfacts lags (R3),
+// one LTM date for every figure (R3), the thesis-point fail check (R5) and the reference comps table (R2). Run: node test/goal-features.js
+const assert = require('assert'), fs = require('fs'), path = require('path');
+const Drv = require('../lib/memo/drivers'), PL = require('../lib/memo/pipeline'), IX = require('../lib/ixfacts'), { pointProblems, buildCases } = require('../lib/memo/cases');
+let pass = 0, fail = 0; const queue = []; const test = (n, fn) => queue.push([n, fn]);
+const B = s => '\u0001' + s + '\u0002';
+
+test('competition: a "Competition" heading inside Item 1 is quoted, with where it came from', () => {
+  const body = 'The beverage industry is highly competitive. We compete with many companies of all sizes in every market where we operate, on price, brand and distribution. '.repeat(3);
+  const t = B('Item 1. Business') + ' intro '.repeat(600) + B('Our Competition') + ' ' + body + B('Employees') + ' x '.repeat(200) + B('Item 1A. Risk Factors') + ' risks';
+  const r = Drv.businessPassages(t);
+  assert.ok(r.competition && r.competition.where === 'item1' && r.competition.heading === 'Our Competition', JSON.stringify(r.competition));
+});
+test('competition: with no heading, the first sentences about competition are quoted (never a forward-looking list)', () => {
+  const t = 'Forward-looking statements: competition; interest rates; inflation. The Company faces competition from other REITs, businesses and other entities in the acquisition and operation of freestanding properties. We expect competition from businesses, individuals and other entities engaged in real estate investment.';
+  const r = Drv.businessPassages(t);
+  assert.equal(r.competition.where, 'document-sentences');
+  assert.equal(r.competition.sentences.length, 2); assert.ok(!/Forward-looking/.test(r.competition.text));
+});
+test('competition: nothing about competition -> null (the memo then says "not found in filings" with the reason)', () => {
+  assert.equal(Drv.businessPassages('We sell products. Revenue grew in every region during the year.').competition, null);
+});
+test('pipeline by phase: each sentence goes under the highest phase it names, verbatim, with the brand names it contains', () => {
+  const r = PL.phases([{ text: 'We reported positive Phase 3 results for TALVEY in multiple myeloma. A Phase 2b study of ICOTYDE began in ulcerative colitis this quarter. Forward-looking statements about Phase 1 programmes are not facts.', src: { form: '8-K' } }]);
+  assert.equal(r[3][0].sentence, 'We reported positive Phase 3 results for TALVEY in multiple myeloma.'); assert.deepEqual(r[3][0].products, ['TALVEY']);
+  assert.equal(r[2][0].products[0], 'ICOTYDE'); assert.equal(r[1].length, 0, 'forward-looking sentence is noise');
+  assert.equal(PL.phases([{ text: 'In a Phase 2/3 study of NIPOCALIMAB the primary endpoint was met.' }])[3].length, 1);
+});
+test('newest 10-Q read from its own inline XBRL when companyfacts does not have it yet; facts carry that filing\'s accession', async () => {
+  const html = '<xbrli:context id="c1"><xbrli:period><xbrli:startDate>2026-01-01</xbrli:startDate><xbrli:endDate>2026-07-03</xbrli:endDate></xbrli:period></xbrli:context>'
+    + '<xbrli:context id="c2"><xbrli:period><xbrli:startDate>2026-01-01</xbrli:startDate><xbrli:endDate>2026-07-03</xbrli:endDate></xbrli:period><xbrli:segment><xbrldi:explicitMember dimension="us-gaap:StatementBusinessSegmentsAxis">x:AMember</xbrldi:explicitMember></xbrli:segment></xbrli:context>'
+    + '<xbrli:unit id="usd"><xbrli:measure>iso4217:USD</xbrli:measure></xbrli:unit><ix:nonNumeric name="dei:DocumentFiscalPeriodFocus">Q2</ix:nonNumeric><ix:nonNumeric name="dei:DocumentFiscalYearFocus">2026</ix:nonNumeric>'
+    + '<ix:nonFraction name="us-gaap:Revenues" contextRef="c1" unitRef="usd" scale="6" decimals="-6">25,852</ix:nonFraction><ix:nonFraction name="us-gaap:Revenues" contextRef="c2" unitRef="usd" scale="6">9,999</ix:nonFraction><ix:nonFraction name="us-gaap:NetIncomeLoss" contextRef="c1" unitRef="usd" scale="6" sign="-">(10)</ix:nonFraction>';
+  const facts = { facts: { 'us-gaap': { Revenues: { units: { USD: [{ start: '2025-01-01', end: '2025-12-31', val: 1, accn: 'OLD', form: '10-K', filed: '2026-02-20' }] } } } } };
+  const sub = { filings: { recent: { form: ['8-K', '10-Q'], accessionNumber: ['X', 'NEW-1'], filingDate: ['2026-07-30', '2026-07-29'], reportDate: ['', '2026-07-03'], primaryDocument: ['a.htm', 'ko-20260703.htm'] } } };
+  const r = await IX.supplementFacts(facts, sub, '21344', async () => html);
+  const rev = r.facts.facts['us-gaap'].Revenues.units.USD.filter(o => o.accn === 'NEW-1');
+  assert.equal(rev.length, 1, 'the dimensional (segment) fact is not added'); assert.equal(rev[0].val, 25852e6); assert.equal(rev[0].fp, 'Q2'); assert.equal(rev[0].form, '10-Q');
+  assert.equal(r.facts.facts['us-gaap'].NetIncomeLoss.units.USD[0].val, -10e6);
+  assert.equal(r.supplement.accn, 'NEW-1'); assert.equal(facts.facts['us-gaap'].Revenues.units.USD.length, 1, 'the original object is not changed');
+  const same = await IX.supplementFacts(r.facts, sub, '21344', async () => { throw new Error('should not fetch'); });
+  assert.equal(same.supplement, null, 'nothing is read when companyfacts already has the newest filing');
+});
+test('one LTM date: a figure the 10-Q gives no year-to-date value for is left out of the LTM set with the reason (frozen PEP-like input)', () => {
+  const { buildFin } = require('../lib/memo/fin');
+  const f = (start, end, val, form, accn) => ({ start, end, val, form, accn, filed: form === '10-K' ? '2026-02-01' : '2026-10-01', fy: 2026, fp: form === '10-K' ? 'FY' : 'Q3' });
+  const units = rows => ({ units: { USD: rows } });
+  const flows = (fy, ytdPrior, ytd) => [f('2025-01-01', '2025-12-31', fy, '10-K', 'K'), f('2024-01-01', '2024-12-31', fy * 0.9, '10-K', 'K'), f('2023-01-01', '2023-12-31', fy * 0.8, '10-K', 'K'), ...(ytd ? [f('2026-01-01', '2026-09-30', ytd, '10-Q', 'Q'), f('2025-01-01', '2025-09-30', ytdPrior, '10-Q', 'Q')] : [])];
+  const facts = { facts: { 'us-gaap': { Revenues: units(flows(1000, 700, 760)), NetIncomeLoss: units(flows(100, 70, 80)), ResearchAndDevelopmentExpense: units(flows(50, 0, 0)) } } };
+  const sub = { sic: '2080', sicDescription: 'Beverages', filings: { recent: { form: [], accessionNumber: [], filingDate: [], reportDate: [], primaryDocument: [] } } };
+  const fin = buildFin(facts, sub, 3, {});
+  assert.equal(fin.ltm_date, '2026-09-30');
+  for (const [k, c] of Object.entries(fin.ltm)) if (c) assert.equal(c.periodEnd, fin.ltm_date, k + ' is on another date');
+  assert.ok(fin.ltm_excluded.rd && fin.ltm_excluded.rd.period_end === '2025-12-31' && /no year-to-date figure/.test(fin.why.rd), JSON.stringify(fin.ltm_excluded));
+});
+test('R5 fail check: a thesis point with no linked number, no path or no tag is rejected', () => {
+  assert.deepEqual(pointProblems({ text: 'Margins look strong.', figures: [], tag: 'F' }).slice(0, 2), ['no linked number', 'text shows no number']);
+  assert.ok(pointProblems({ text: 'Revenue grew 5%.', figures: [{ label: 'g', value: 0.05, as_of: '2026', source: {} }], tag: 'F' }).some(p => /memo path/.test(p)));
+  assert.ok(pointProblems({ text: 'Revenue grew 5%.', figures: [{ label: 'g', value: 0.05, path: 'x', source: {} }] }).some(p => /tag/.test(p)));
+  assert.deepEqual(pointProblems({ text: 'Revenue grew 5%.', figures: [{ label: 'g', value: 0.05, path: 'x', source: {} }], tag: 'F' }), []);
+});
+test('R5: every bull and bear point in every frozen memo passes the fail check once rebuilt, and the builder never emits a failing point', () => {
+  const FX = path.join(__dirname, 'fixtures', 'memo');
+  for (const f of fs.readdirSync(FX).filter(x => x.endsWith('.json'))) {
+    const m = JSON.parse(fs.readFileSync(path.join(FX, f), 'utf8'));
+    const ev = buildCases({ history: m.history, shareholder_yield: m.shareholder_yield, scorecard: m.scorecard, moat: m.data.moat, latest_quarter: m.latest_quarter, reverse_summary: m.reverse_summary, srcOf: x => ({ ...x, url: 'https://www.sec.gov/x' }), entityName: m.entity.name, priceSrc: null, fin: m.data.fin, decision: m.decision, target: m.target, val: m.data.val });
+    for (const it of [...ev.bull, ...ev.bear]) assert.deepEqual(pointProblems(it), [], f + ' ' + it.id);
+    assert.ok(ev.bull.length + ev.bear.length >= 6, f + ': only ' + (ev.bull.length + ev.bear.length) + ' points');
+  }
+});
+test('reference comps: rendered in their own table, labelled "not included in the median", and a 20-F filer gives that reason', () => {
+  const D = require('../lib/memo/docmodel'), sector = require('../lib/memo/sector'), { sanitizeSettings } = require('../lib/memo/settings');
+  const m = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'memo', 'jnj-deep.json'), 'utf8'));
+  const before = JSON.stringify(m.data.val.peer_stats);
+  m.data.val.reference_comps = { tickers: ['MRK', 'AZN'], note: 'Reference comps are a fixed list for this company, shown for comparison only. They are not included in the peer median.', rows: [{ ticker: 'MRK', name: 'Merck & Co', revenue_m: 64000, op_margin: 30, ev_ebitda: 9.1, pe: 12.5, ev_rev: 4.1, nm: {}, ltm_period_end: '2026-09-30', url: 'https://www.sec.gov/x' }, { ticker: 'AZN', name: 'AstraZeneca PLC', error: 'Files a 20-F (foreign private issuer, latest 20-F filed 2026-02-10); its statements are under IFRS with no US-GAAP XBRL on EDGAR, so its multiples cannot be computed on the same basis here.' }] };
+  const model = sector.injectDoc(D.build(m, sanitizeSettings({}), { prior: null }), m);
+  const i = model.blocks.findIndex(b => b.k === 'h2' && /Reference comps - not included in the median/.test(b.t));
+  assert.ok(i > 0, 'heading'); const tb = model.blocks.slice(i).find(b => b.k === 'table');
+  const txt = r => (r == null ? '' : typeof r === 'string' ? r : Array.isArray(r) ? r.map(txt).join('') : String(r.t || ''));
+  assert.match(txt(tb.rows[0]), /MRK.*9\.1x.*not included in the median/); assert.match(txt(tb.rows[1]), /AZN.*20-F/); assert.match(tb.note, /not included in the peer median/);
+  assert.equal(JSON.stringify(m.data.val.peer_stats), before, 'the median is untouched');
+});
+(async () => {
+  console.log('\n0.7.0 goal features');
+  for (const [n, fn] of queue) { try { await fn(); console.log('  PASS', n); pass++; } catch (e) { console.error('  FAIL', n, '-', e.message); fail++; } }
+  console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
+})();

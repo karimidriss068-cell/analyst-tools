@@ -6,6 +6,8 @@
 // Run: node test/hung-upstream.js
 const assert = require('assert');
 const fs = require('fs'), path = require('path');
+// a private cache directory: a FRED copy saved by an earlier run on this machine must not stand in for the hung source this test simulates
+process.env.PEER_CACHE_TMP_DIR = fs.mkdtempSync(path.join(require('os').tmpdir(), 'hung-upstream-'));
 const root = path.join(__dirname, '..');
 let pass = 0, fail = 0; const queue = [];
 const test = (n, fn) => queue.push([n, fn]);

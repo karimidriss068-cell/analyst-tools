@@ -30,13 +30,13 @@ const pageTexts = async bytes => { const src = await PDFDocument.load(bytes), ou
     await test(`${n}: the summary-only PDF is exactly 2 pages`, async () => { const r = await renderPdf(model, memo, st, { summaryOnly: true }); assert.equal(r.pages, 2); assert.equal((await PDFDocument.load(r.bytes)).getPageCount(), 2); });
     await test(`${n}: in the main PDF the first two pages are the summary and the memo starts on page 3`, async () => {
       const r = await renderPdf(D.part(model, 'main'), memo, st), tx = await pageTexts(r.bytes);
-      assert.ok(/Executive summary/.test(tx[0]) && /ANALYST TO COMPLETE/.test(tx[1]) && !/Executive summary/.test(tx[2]), 'summary on pages 1-2 only'); assert.ok(r.pages > 3);
+      assert.ok(/Executive summary/.test(tx[0]) && /ANALYST INPUT/.test(tx[1]) && !/Executive summary/.test(tx[2]), 'summary on pages 1-2 only'); assert.ok(r.pages > 3);
     });
     await test(`${n}: blocks appear in the specified order, the page break between page 1 and page 2`, () => {
       const seq = sb.filter(b => b.k === 'h2' || b.k === 'pb').map(b => (b.k === 'pb' ? '|pb|' : b.t.replace(/ \[[FEO]\]$/, '')));
       assert.deepStrictEqual(seq.map(s => H2S.find(h => s.startsWith(h))), H2S, seq.join(' / '));
-      const boxes = sb.filter(b => b.k === 'box' && /ANALYST TO COMPLETE/.test(b.title)).map(b => b.title);
-      assert.deepStrictEqual(boxes, ['[ANALYST TO COMPLETE] Thesis', '[ANALYST TO COMPLETE] What would change my mind']);
+      const boxes = sb.filter(b => b.k === 'box' && /ANALYST INPUT/.test(b.title)).map(b => b.title);
+      assert.deepStrictEqual(boxes, ['[ANALYST INPUT] Thesis', '[ANALYST INPUT] What would change my mind']);
       assert.ok(/^Not found or not set: /.test(txt(sb[sb.length - 1].r)), 'closing line');
       assert.ok(sb.findIndex(b => b.k === 'tiles') < sb.findIndex(b => b.k === 'h2'), 'header tiles first');
     });
@@ -60,9 +60,12 @@ const pageTexts = async bytes => { const src = await PDFDocument.load(bytes), ou
       for (const h of ['Business snapshot', 'What drove growth']) { const nb = nextBlocks(sb, h, 1)[0]; assert.ok(nb && nb.nf && /NOT FOUND \[NOT_TAGGED\]/.test(txt(nb.r)), n + ' ' + h + ': ' + txt(nb && nb.r)); }
     }
   });
-  await test('JPM (a bank): free cash flow, ROIC, net debt / EBITDA and the uses-of-cash chart are "not found" with the sector reason; nothing is invented', () => {
-    const sb = summaryBlocks(build(load('jpm-quick'))), ks = tableAfter(sb, 'Key statistics'), t = txt(ks.rows.map(r => r.map(txt).join(' ')));
-    assert.ok(/not found/.test(t) && /not meaningful for a bank or insurer/.test(t));
+  // 0.7.0: a bank's key statistics are the bank measures (ROE, ROA, P/E, P/B, equity / assets, EPS), each dated; the industrial measures are named as not meaningful
+  await test('JPM (a bank): bank measures with their dates; free cash flow, ROIC, net debt / EBITDA and the uses-of-cash chart are not shown, with the sector reason; nothing is invented', () => {
+    const m = load('jpm-quick'), sb = summaryBlocks(build(m)), ks = tableAfter(sb, 'Key statistics'), t = txt(ks.rows.map(r => r.map(txt).join(' ')));
+    assert.ok(/Return on equity, LTM/.test(t) && /Price \/ book/.test(t) && /P\/E, LTM/.test(t), t);
+    if (m.target.roe != null) assert.ok(t.includes(F.pct(m.target.roe, 1)), 'ROE value');
+    assert.ok(/not meaningful for a bank or insurer/.test(ks.note) && !/Free cash flow, LTM/.test(t));
     const nb = nextBlocks(sb, 'Uses of free cash flow', 1)[0]; assert.ok(nb.nf, 'chart not found');
   });
   await test('PEP: the geography split is read from the 10-K (U.S.) and non-U.S. is shown as total less U.S. with the formula stated', () => {
@@ -91,8 +94,9 @@ const pageTexts = async bytes => { const src = await PDFDocument.load(bytes), ou
       // key statistics
       const ks = tableAfter(sb, 'Key statistics'), flat = ks.rows.map(r => r.map(txt)).flat();
       const L = memo.data.fin.ltm; if (L.revenue) assert.ok(flat.includes(F.usdm(L.revenue.v / 1e6)), 'revenue LTM'); if (L.fcf && !memo.data.fin.financial) assert.ok(flat.includes(F.usdm(L.fcf.v / 1e6)), 'FCF LTM');
-      const y0 = memo.shareholder_yield.available && memo.shareholder_yield.rows[0]; if (y0 && y0.yield != null) assert.ok(flat.includes(F.pct(y0.yield, 2)), 'shareholder yield'); if (y0 && y0.fcf_yield != null) assert.ok(flat.includes(F.pct(y0.fcf_yield, 2)), 'FCF yield');
-      const d0 = memo.decision.rows[0]; if (d0 && d0.roic && d0.roic.v != null) assert.ok(flat.includes(F.pct(d0.roic.v, 1)), 'ROIC');
+      const y0 = memo.shareholder_yield.available && memo.shareholder_yield.rows[0]; if (y0 && y0.yield != null) assert.ok(flat.includes(F.pct(y0.yield, 2)), 'shareholder yield'); if (memo.target.fcf_yield != null && L.fcf) assert.ok(flat.includes(F.pct(memo.target.fcf_yield, 2)), 'FCF yield, LTM'); else if (y0 && y0.fcf_yield != null) assert.ok(flat.includes(F.pct(y0.fcf_yield, 2)), 'FCF yield');
+      const d0 = memo.decision.rows[0], Tt = memo.target, fy0 = memo.data.fin.years[0], tr = fy0 && fy0.tax && fy0.pretax && fy0.pretax.v > 0 ? Math.min(0.35, Math.max(0, fy0.tax.v / fy0.pretax.v)) : 0.21, ic = Tt.equity != null && Tt.debt != null && Tt.cash != null ? Tt.equity + Tt.debt - Tt.cash : null;
+      if (L.operatingIncome && ic > 0) assert.ok(flat.includes(F.pct(L.operatingIncome.v / 1e6 * (1 - tr) / ic, 1)), 'ROIC, LTM'); else if (d0 && d0.roic && d0.roic.v != null) assert.ok(flat.includes(F.pct(d0.roic.v, 1)), 'ROIC');
       const s0 = memo.scorecard.available && memo.scorecard.rows[0]; if (s0 && s0.dps != null) assert.ok(flat.some(c => c.startsWith(F.px(s0.dps))), 'DPS');
       // valuation against peers
       const vt = tableAfter(sb, 'Valuation against peers') || { rows: [] }, ps = memo.data.val.peer_stats, T = memo.target, nmap = { 'EV/EBITDA': ['ev_to_ebitda', T.ev_ebitda, 1], 'P/E': ['pe_ratio', T.pe, 1], 'EV/Revenue': ['ev_to_revenue', T.ev_rev, 2] };
@@ -131,7 +135,7 @@ const pageTexts = async bytes => { const src = await PDFDocument.load(bytes), ou
       for (const ti of titles) assert.ok(x.includes(ti), 'xlsx ' + ti);
       assert.ok(x.includes('pp') && /Chart data/.test(x), 'chart data rows in Excel');
     });
-    await test('the HTML summary has the bull and bear columns side by side and both analyst boxes', () => { const h = renderHtml(model, memo, st); assert.ok(/Evidence for \(bull case\)<\/th><th>Evidence against \(bear case\)/.test(h) && (h.match(/ANALYST TO COMPLETE/g) || []).length >= 2); });
+    await test('the HTML summary has the bull and bear columns side by side and both analyst boxes', () => { const h = renderHtml(model, memo, st); assert.ok(/Evidence for \(bull case\)<\/th><th>Evidence against \(bear case\)/.test(h) && (h.match(/ANALYST INPUT/g) || []).length >= 2); });
   }
   console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

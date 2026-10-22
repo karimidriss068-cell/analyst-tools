@@ -1,0 +1,45 @@
+{
+ "included": [
+  "LLY",
+  "MRK",
+  "PFE",
+  "ABBV",
+  "CELG-RI",
+  "ABT",
+  "TEVA",
+  "REGN",
+  "MDLN",
+  "SYK",
+  "MDT"
+ ],
+ "excluded": [
+  [
+   "ZTS",
+   "Animal health: a different end market from a large diversified human-health issuer."
+  ],
+  [
+   "MMM",
+   "Not a MedTech peer: 3M is an industrial conglomerate; it sits under the surgical-instrument SIC code for historical reasons."
+  ]
+ ],
+ "stats": {
+  "ev_to_ebitda": {
+   "n": 10,
+   "median": 15.32,
+   "q1": 7.68,
+   "q3": 25.03
+  },
+  "pe_ratio": {
+   "n": 7,
+   "median": 13.16,
+   "q1": 6.96,
+   "q3": 26.73
+  },
+  "ev_to_revenue": {
+   "n": 11,
+   "median": 4.27,
+   "q1": 2.38,
+   "q3": 5.55
+  }
+ }
+}
