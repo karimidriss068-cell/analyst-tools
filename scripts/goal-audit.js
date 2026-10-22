@@ -56,7 +56,7 @@ function checkR1() {
     ok('R1', `${k}: pipeline by phase`, !!ph && phasesCovered && eachSourced, ph ? `${rows.length} rows (${rows.map(r => r[0]).join(', ')}); every row cites its filing and accession or says "not found in filings" with the filings searched` : 'no "Pipeline by phase" table');
     const pt = tableAfter(main, /^Patents, loss of exclusivity/);
     const prow = pt ? pt.rows.map(r => r.map(txt)) : [];
-    const loeOk = pt && prow.length && prow.every(r => /\d/.test(r[1]) || /not in the filing/.test(r[1])) && prow.every(r => /\d{4}/.test(r[4]) || /not found in filings/.test(r[4]));
+    const loeOk = pt && prow.length && prow.every(r => /\d/.test(r[1]) || /not listed separately in the product table/.test(r[1])) && prow.every(r => /\d{4}/.test(r[4]) || /not found in filings/.test(r[4]));
     ok('R1', `${k}: loss of exclusivity / patent expiry with revenue`, !!loeOk, pt ? `${prow.length} products: ${prow.slice(0, 4).map(r => `${r[0]} ${r[1]} USD m, expiry ${r[4]}`).join('; ')}` : 'no patent table');
     const boxes = models[k].blocks.filter(b => (b.k === 'prompt' && /\[ANALYST INPUT\]/.test(txt(b.r))) || (b.k === 'box' && /ANALYST INPUT/.test(b.title || ''))).length;
     ok('R1', `${k}: judgement only in "Analyst input" boxes`, boxes >= 2, `${boxes} labelled [ANALYST INPUT] boxes or prompts`);

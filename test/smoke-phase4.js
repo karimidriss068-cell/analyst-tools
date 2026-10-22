@@ -75,8 +75,9 @@ const base = `${process.env.BASE_URL || 'http://localhost:' + PORT}`;
     if (bad.length) throw new Error(bad.length + ' untagged numbers in the preview, e.g. ' + bad.slice(0, 3).join(' || '));
     const tagCounts = await fr.locator('.tag').evaluateAll(els => els.reduce((a, e) => { const k = e.textContent.trim(); a[k] = (a[k] || 0) + 1; return a; }, {}));
     // methodology shows the limit actually used
-    const meth = await fr.locator('table').filter({ hasText: 'NM above' }).first().innerText();
-    if (!/35x/.test(meth) || !/60x/.test(meth)) throw new Error('methodology table does not show 35x (used) and 60x (default): ' + meth.replace(/\s+/g, ' '));
+    // 0.7.0: the full limits table moved to Appendix D (appendices file); the peer section states the limits used in one line
+    const meth = await fr.locator('p').filter({ hasText: 'Not-meaningful limits used' }).first().innerText();
+    if (!/35x/.test(meth) || !/60x/.test(meth)) throw new Error('peer section does not show 35x (used) and 60x (default): ' + meth.replace(/\s+/g, ' '));
     const nfLines = await fr.locator('.nf').allTextContents();
     for (const l of nfLines) if (!/^\s*NOT FOUND \[[A-Z_]+\]/.test(l)) throw new Error('not-found line without a reason code: ' + l.slice(0, 100));
     console.log('  preview: 13 sections, tags', JSON.stringify(tagCounts), '| not-found lines:', nfLines.length, '(all coded)');
