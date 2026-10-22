@@ -20,5 +20,8 @@ const files = [];
     else if (f.endsWith('.html')) res = await hmin(txt, { collapseWhitespace: true, conservativeCollapse: true, removeComments: true, minifyCSS: true, minifyJS: { compress: true, mangle: true }, keepClosingSlash: false });
     fs.writeFileSync(out, res);
   }
+  // the build stamp printed in every memo footer (lib/build-info.js): the commit the build was made from and when
+  let commit = 'unknown'; try { commit = require('child_process').execSync('git rev-parse --short HEAD', { cwd: root }).toString().trim(); const dirty = require('child_process').execSync('git status --porcelain -- lib api public', { cwd: root }).toString().trim(); if (dirty) commit += '-dirty'; } catch (e) { /* no git */ }
+  fs.writeFileSync(path.join(dist, 'lib', 'build.json'), JSON.stringify({ commit, built_at: new Date().toISOString() }) + '\n');
   console.log('dist files', files.length, 'minified', files.filter(f => MIN.has(f)).length);
 })().catch(e => { console.error(e); process.exit(1); });

@@ -199,6 +199,36 @@ test('one-time item: a litigation charge above 3% of LTM EBITDA in the latest 10
   const tagged = OT.oneTimeItems(html, { ltm: { ...fin.ltm, operatingIncome: { v: 24.738e9 } } }, { ev: 674857 }, {}); assert.equal(tagged.placement, 'inside'); assert.ok(Math.abs(tagged.ebitda_without - (32.829e9 + 5.5e9)) < 1);
   assert.equal(OT.oneTimeItems(html, { ltm: { ...fin.ltm, ebitda: { v: 400e9 } } }, { ev: 1 }, {}), null, 'below 3% of EBITDA: no line');
 });
+test('acquired revenue: a deal is named only beside its own segment / area line and total revenue, never beside a product line', () => {
+  const A = require('../lib/memo/acquired');
+  const segments = { fy_end: '2025-12-28', groups: { segment: [{ member: 'x:MedTechMember', label: 'Med Tech' }, { member: 'x:IMMember', label: 'Innovative Medicine' }], area: [{ label: 'Oncology', segment: 'Innovative Medicine' }, { label: 'Neuroscience', segment: 'Innovative Medicine' }, { label: 'Cardiovascular', segment: 'Med Tech' }], product: [{ label: 'CAPLYTA', segment: 'Innovative Medicine', area: 'Neuroscience' }, { label: 'DARZALEX', segment: 'Innovative Medicine', area: 'Oncology' }] } };
+  const text = 'Amortization of $1.4 billion related to the Shockwave acquisition in the MedTech business. Increased investment related to the acquisition of Intra-Cellular (CAPLYTA) in 2025.';
+  const deals = A.placeDeals([{ name: 'Shockwave Medical Inc.', member: 'x:ShockwaveMember', date: '2024-05-31' }, { name: 'Intra Cellular Therapies Inc.', member: 'x:ICMember', date: '2025-04-02' }, { name: 'Halda Therapeutics', member: 'x:HaldaMember', date: '2025-12-26' }], { text, segments });
+  assert.equal(deals[0].segment, 'Med Tech'); assert.equal(deals[1].area, 'Neuroscience'); assert.equal(deals[2].segment, null);
+  const moat = { segments, acquisitions: { deals } }, fy = segments.fy_end;
+  assert.equal(A.acquiredNote(moat, fy, { kind: 'area', label: 'Oncology' }), '', 'no Shockwave (MedTech) on Oncology');
+  assert.match(A.acquiredNote(moat, fy, { kind: 'area', label: 'Cardiovascular' }), /Shockwave/); assert.doesNotMatch(A.acquiredNote(moat, fy, { kind: 'area', label: 'Cardiovascular' }), /Intra/);
+  assert.match(A.acquiredNote(moat, fy, { kind: 'area', label: 'Neuroscience' }), /Intra Cellular/);
+  assert.equal(A.acquiredNote(moat, fy, { kind: 'product', label: 'DARZALEX' }), '', 'never on a product line');
+  assert.match(A.acquiredNote(moat, fy), /Shockwave.*Intra Cellular.*Halda|Shockwave/, 'total revenue names every deal in the window');
+});
+test('reader-facing text: no doubled quote marks around verbatim quotes, no internal reason codes, and the tool version and build in every format', async () => {
+  const D = require('../lib/memo/docmodel'), sector = require('../lib/memo/sector'), { sanitizeSettings } = require('../lib/memo/settings'), { renderHtml } = require('../lib/memo/render-html'), { renderPdf } = require('../lib/memo/render-pdf'), { renderDocx } = require('../lib/memo/render-docx'), { renderXlsx } = require('../lib/memo/render-xlsx'), RW = require('./helpers/reviewer-words');
+  assert.equal(D.QT('"In the third quarter, we advanced."'), '“In the third quarter, we advanced.”'); assert.equal(D.QT('“Quoted”'), '“Quoted”');
+  const FX = path.join(__dirname, 'fixtures', 'memo'), bad = [];
+  for (const f of fs.readdirSync(FX).filter(x => x.endsWith('.json'))) {
+    const m = JSON.parse(fs.readFileSync(path.join(FX, f), 'utf8')), st = sanitizeSettings({}), model = sector.injectDoc(D.build(m, st, { prior: null }), m), h = renderHtml(model, m, st).replace(/<[^>]+>/g, ' ');
+    if (/“\s*["“]|["”]\s*”/.test(h)) bad.push(f + ': doubled quote mark ' + h.match(/.{30}(“\s*["“]|["”]\s*”).{30}/)[0]);
+    if (/SECTION_NOT_FOUND|ITEM_1_NOT_LOCATED/.test(h)) bad.push(f + ': internal reason code shown');
+    if (!/Tool version [\d.]+ · build \S+/.test(h)) bad.push(f + ': no tool version / build in the HTML footer');
+  }
+  assert.deepEqual(bad, []);
+  const m = JSON.parse(fs.readFileSync(path.join(FX, 'jnj-quick.json'), 'utf8')), st = sanitizeSettings({}), model = sector.injectDoc(D.build(m, st, { prior: null }), m), re = /Tool version [\d.]+ . build \S+/;
+  const pdf = await renderPdf(D.part(model, 'main'), m, st), pt = RW.pdfText(pdf.bytes);
+  assert.equal((pt.match(new RegExp(re.source, 'g')) || []).length, pdf.pages, 'every PDF page carries the build line');
+  assert.match(await RW.zipText(await renderDocx(D.part(model, 'main'), m, st)), re); assert.match(await RW.zipText(await renderXlsx(m, st)), /Tool version [\d.]+/);
+  assert.doesNotMatch(pt, /Karim Idriss/, 'the credit line stays on the site footer only');
+});
 (async () => {
   console.log('\n0.7.0 goal features');
   for (const [n, fn] of queue) { try { await fn(); console.log('  PASS', n); pass++; } catch (e) { console.error('  FAIL', n, '-', e.message); fail++; } }
