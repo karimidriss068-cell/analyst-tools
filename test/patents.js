@@ -44,15 +44,15 @@ test('nothing is invented: a document with no patent language gives no passage a
   const none = P.extractPatents('Item 1. Business ' + 'The Company makes widgets and sells them. '.repeat(120) + ' Item 1A. Risk Factors ' + 'Weather may affect sales of widgets. '.repeat(100) + ' Item 1B. Unresolved', table);
   assert.deepStrictEqual(none.passages, []); assert.deepStrictEqual(none.products, []);
 });
-test('the frozen JNJ memo carries the same table and the memo prints it with "not stated in the filing" where no expiry is given', () => {
+test('the frozen JNJ memo carries the same table and the memo prints it with "not found in filings" where no expiry is given', () => {
   const m = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'memo', 'jnj-deep.json'), 'utf8'));
   const pt = m.data.moat.drivers.patents;
   assert.ok(pt && pt.products.find(p => p.label === 'STELARA'));
   const { sanitizeSettings } = require('../lib/memo/settings'), DM = require('../lib/memo/docmodel'), sector = require('../lib/memo/sector'), { renderHtml } = require('../lib/memo/render-html');
   const st = sanitizeSettings({}), model = sector.injectDoc(DM.build(m, st, { prior: null }), m);
   const t = renderHtml(model, m, st).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-  assert.match(t, /Patents, loss of exclusivity and the products they touch/); assert.match(t, /STELARA .*6,078 .*not stated in the filing/); assert.match(t, /TREMFYA .*2031 \(quoted below\)/);
-  assert.match(t, /ZYTIGA \(abiraterone acetate\) not in the filing's product table/);
+  assert.match(t, /Patents, loss of exclusivity and the products they touch/); assert.match(t, /STELARA .*6,078 .*not found in filings/); assert.match(t, /TREMFYA .*2031 \(quoted below\)/);
+  assert.match(t, /ZYTIGA \(abiraterone acetate\) not listed separately in the product table/);
   assert.match(t, /Item 1A\. Risk Factors - the company's own words/); assert.match(t, /Replacement revenue: which products and launches offset/);
 });
 test('no quoted passage lacks a keyword (loss of exclusivity, patent expiry, biosimilar or generic competition, challenge to a patent) and none is about IT systems or price controls', () => {

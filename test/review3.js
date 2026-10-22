@@ -46,9 +46,10 @@ test('the debt-change figure is arithmetic on two filed year-end totals: prior -
 console.log('\n3. the P/E note');
 const jnj = load('jnj-quick');
 const peNotes = blocks => blocks.filter(b => b.k === 'p' && /^Note on P\/E/.test(txt(b.r)));
-test('JNJ: a reconciling item above 10% of reported net income -> the note appears in the opening section, the summary and section 7 (peers), quoting the adjusted EPS', () => {
+// 0.7.0: printed in the summary and section 7 only (review finding 44: the note was repeated three times)
+test('JNJ: a reconciling item above 10% of reported net income -> the note appears in the summary and section 7 (peers), quoting the adjusted EPS', () => {
   const { memo, doc } = model(jnj), notes = peNotes(doc.blocks);
-  assert.ok(notes.length >= 3, 'notes: ' + notes.length);
+  assert.equal(notes.length, 2, 'notes: ' + notes.length);
   const rc = memo.latest_quarter.detail.reconciliation, big = rc.items.filter(x => Math.abs(x.value) > 0.1 * Math.abs(rc.start.value));
   assert.ok(big.length > 0);
   const eps = memo.latest_quarter.detail.adjusted.find(r => /EPS/i.test(r.label)).adjusted_current;

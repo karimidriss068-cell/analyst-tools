@@ -44,7 +44,9 @@ for (const n of ['jnj-quick', 'jnj-deep', 'pep-quick', 'xom-quick', 'ko-quick'])
     const i = model.blocks.findIndex(b => b.k === 'h2' && /Capital allocation scorecard/.test(b.t)); assert.ok(i > 0);
     const tb = model.blocks.slice(i).find(b => b.k === 'table'); assert.ok(tb && tb.head.length >= 6);
     assert.ok(tb.rows.filter(r => r.length).every(r => /\[F\]|^$/.test(txt(r[r.length - 1])) || /^Source/.test(txt(r[0]))));
-    assert.ok(model.blocks.slice(i, i + 8).some(b => b.k === 'chart' && b.type === 'stack'));
+    // 0.7.0: the chart is printed once in the main memo, in the executive summary; section 6 refers to it (review finding 44: no repeated chart)
+    assert.equal(model.blocks.filter(b => b.k === 'chart' && b.type === 'stack').length, 1); assert.ok(model.blocks.findIndex(b => b.k === 'chart' && b.type === 'stack') < i);
+    assert.ok(model.blocks.slice(i, i + 10).some(b => b.k === 'p' && /chart of these uses, year by year, is in the executive summary/.test(txt(b.r))));
     const dv = tb.rows.find(r => /^Dividends paid/.test(txt(r[0])));
     memo.scorecard.rows.slice().reverse().forEach((r, k) => { if (r.dividends != null) assert.ok(txt(dv[k + 1]).replace(/,/g, '') === String(Math.round(r.dividends / 1e6)), `${r.fy}: ${txt(dv[k + 1])}`); });
   });

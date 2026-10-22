@@ -1,5 +1,5 @@
 {
- "built_at": "2026-10-22T01:53:24.778Z",
+ "built_at": "2026-10-22T12:50:32.230Z",
  "fundamentals_note": "Peers' filed XBRL figures (lib/xbrl.js getFundamentals); a copy is re-checked by its latest 10-K / 10-Q accession when older than 6 hours.",
  "sp500": {
   "source": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
@@ -9,14 +9,15 @@
   "target_failures": [
    "VYLR: Vylor Inc. has no US-GAAP XBRL facts on EDGAR (foreign private issuers filing IFRS/20-F are not supported)."
   ],
-  "candidate_peers": 1741
+  "candidate_peers": 2105,
+  "group_candidates": 897
  },
- "fundamentals_requested": 1830,
+ "fundamentals_requested": 2185,
  "fundamentals_failed": 1,
  "not_in_company_tickers": [],
  "files": {
-  "fundamentals": 1826,
-  "sic": 1103,
+  "fundamentals": 2181,
+  "sic": 1310,
   "sizes": 2,
   "mix": 54,
   "k10ptr": 54

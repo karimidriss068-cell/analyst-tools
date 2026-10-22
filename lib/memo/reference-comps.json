@@ -1,0 +1,4 @@
+{
+ "note": "Reference comps: a fixed list of companies shown next to a memo's peer table for comparison only. They are NEVER part of the peer median (the median uses only the rule-selected peers). Edit this file to change the list; keys are target tickers.",
+ "JNJ": ["MRK", "BMY", "GILD", "AZN"]
+}

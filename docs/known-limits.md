@@ -73,3 +73,37 @@ Off by default. The real Anthropic request path has **never been run** (tests us
 - **History**: 3-year growth needs four fiscal years of tagged revenue and 5-year growth six; otherwise the cell reads "not set" with the reason. Banks and insurers get NOT_APPLICABLE_SECTOR (revenue, free cash flow and net debt are not meaningful for them).
 - **Shareholder yield**: a year with no tagged dividend or repurchase line is "not set", never zero (an issuer that pays no dividend therefore shows "not set" for dividends). Net repurchases subtract share issuance only where the issuer tags it (JNJ does not, so its row says gross). Net debt paydown is the change in total debt between year-ends, so it moves with borrowing as well as repayment. Market cap is today's, for every year.
 
+
+## 5. Added with 0.7.0
+
+### Dependencies: `npm audit` (2 moderate findings, fix not applied)
+`npm audit` reports **2 moderate** findings: **uuid** below 11.1.1 ("missing buffer bounds check in v3/v5/v6 when buf is provided", GHSA-w5hq-g745-h8pq), pulled in by **exceljs** (every version from 3.5.0 depends on the affected uuid). The only fix npm offers is `npm audit fix --force`, which installs **exceljs 3.4.0, a breaking downgrade** of the Excel writer; it was **not applied**. The tool calls uuid only through exceljs, which generates identifiers and never passes a caller-supplied buffer, the case the advisory is about. Re-check when exceljs releases a version on uuid 11.1.1 or later.
+
+### Peers
+- **Fewer than 4 peers can remain after widening.** The widening rule (docs/peer-widening.md) stops at the 2% size floor and never relaxes the business-mix, data or debt screens, and it does not go beyond the 3-digit SIC group. On 2026-10-22: HD has 1 peer (LOW), NKE 2 (DECK, CROX); KO has 3 meaningful P/E values, CAT and XOM 3 meaningful EV/EBITDA values. Each memo says so in the peer section with the count per multiple.
+- **The SIC code decides the candidate pool.** A company that SEC files under another industry group (footwear makers outside 302x for NKE, home-improvement chains outside 521x for HD) is never a candidate unless you add it by hand.
+- **Reference comps are a fixed list** (`lib/memo/reference-comps.json`; JNJ: MRK, BMY, GILD, AstraZeneca). They never enter the median. AstraZeneca files a 20-F under IFRS, so its multiples are not computed.
+
+### Thesis points
+- **XOM's bull case has 2 points, not 3.** Under the sign rules on its filed figures (year-on-year moves, against the peer median, against its own history) only dividend growth and buybacks qualify; the summary says so instead of adding an unsupported point. The goal audit records this as NOT MET with the reason.
+
+### Latest quarter
+- **The newest 10-Q can be read from its own inline XBRL.** When SEC's companyfacts API has not added a filed 10-Q (KO's Q2 2026 10-Q, filed 2026-07-29, was still missing on 2026-10-22), its non-dimensional facts are read from the filing itself and the memo says so in a warning. Only that filing's facts are added; the cross-check against a second source that companyfacts gives is not available for them.
+- **One LTM date.** A line whose year-to-date figure is not in the 10-Q (R&D for XOM and PEP, share-based compensation for WMT) is left out of the LTM set with the reason instead of mixing a fiscal-year figure into LTM ratios; its fiscal-year value stays in the annual table.
+- **Shareholder yield and dividend per share are fiscal-year figures**, dated as such; the cash flows they need (dividends, buybacks, change in debt) are not built on an LTM basis.
+
+### Pipeline and competition
+- **Pipeline by phase** lists only filing sentences that name a phase (10-K, latest 10-Q, latest earnings-release exhibits). JNJ's filings name almost none: on 2026-10-22 one Phase 3 sentence (the Q3 release); Phase 2 and Phase 1 say "not found in filings" with the filings searched. A company pipeline chart outside SEC filings is not read.
+- **Competition**: when the 10-K has no "Competition" heading, the first sentences about competition are quoted and the memo says so. "Companies it is compared with" is the peer screen's choice, not a list the company gives; competitor names are not extracted from the text.
+
+### Outputs
+- **Word and Excel are tested with LibreOffice** (conversion of every Word file to PDF; every Excel formula recalculated, and the JNJ deep workbook with test inputs checked against the memo's DCF values). Microsoft Word and Excel themselves were not used.
+
+### Peer relevance (0.7.0, second round)
+- A peer found through a **sibling SIC code or a widening step** is excluded as a **loose match** when its SEC industry description shares no line of business with the target's (generic words such as "machinery", "equipment", "services" do not count; oil / gas / drilling count as one line, computer / software / programming as another). CAT's oil-field machinery makers (BKR, FTI, NOV; SIC 3533) are excluded this way, so CAT has 2 peers (CNH, DOV) and says so. Same-code peers and segment peers are never judged by this rule, so JNJ's peer set and medians are unchanged; no peer had to be kept as a loose match to protect them. The vocabulary is a small fixed list in `lib/memo/peerstats.js`, not a list of companies.
+- A peer whose newest 10-Q is not yet in SEC's XBRL data keeps its older LTM, labelled in the peer table (ABT for JNJ on 2026-10-22); excluding it would move JNJ's medians.
+
+### Restated history and debt
+- **Restated years** are found from SEC companyfacts (the same period reported with different values by different 10-Ks). Growth across a basis break is not computed; years with restated revenue and first-filed net income or cash flow show margins as "not comparable". Restatements the companyfacts API does not show are not caught.
+- **Debt** is read one way for every year. Where a company tags its balance-sheet debt only by business line (CAT) or with issuer-specific concepts (O), total debt is shown only where the balance-sheet total can be read (the 10-K date), the latest balance sheet uses it with its date, and other years say "not shown".
+- **Guidance** that cannot be read reliably (O's table, XOM's and CAT's releases) says "not parsed" with the reason instead of quoting fragments.

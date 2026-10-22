@@ -112,6 +112,6 @@ test('every memo format says which date each ratio is on, and flags the figures 
   const t = renderHtml(model, jnj, st).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   assert.match(t, /EV \/ EBITDA \(LTM to 2026-06-28\)/); assert.match(t, /P \/ E \(LTM EPS to 2026-09-27\)/); assert.match(t, /EV \/ Revenue \(revenue to 2026-09-27; net debt to 2026-06-28 - mixed dates\)/);
   assert.match(t, /LTM basis: revenue, net income, diluted EPS are LTM to 2026-09-27/); assert.match(t, /EBITDA, free cash flow, net debt stay LTM to 2026-06-28/);
-  assert.match(t, /Latest filed period/); // peers carry their own period
+  assert.match(t, /Period used/); assert.match(t, /LTM to \d{4}-\d{2}-\d{2}/); // peers carry their own period (column renamed from "Latest filed period" in 0.7.0; now also checks the date itself)
 });
 console.log(`\n${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

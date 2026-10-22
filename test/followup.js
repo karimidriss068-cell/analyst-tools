@@ -56,9 +56,9 @@ const at = (o, p) => p.replace(/\[(\d+)\]/g, '.$1').split('.').reduce((a, k) => 
     const memo = load('jnj-quick'), doc = build(memo);
     const r = await renderPdf(doc, memo, st, { summaryOnly: true, minPt: 7.4 });
     assert.equal(r.pages, 2); assert.ok(r.dropped.length > 0, 'something dropped'); assert.equal(r.belowMin, false); for (const pt of r.smallPt) assert.ok(pt >= 7.35, 'text ' + pt.toFixed(2));
-    const order = ['LTM basis line', 'evidence rules line', 'growth bar', 'segment row', 'evidence row', 'second "better"', 'second "worse"', 'guidance row', 'product row'];
+    const order = ['LTM basis line', 'evidence rules line', 'growth bar', 'segment row', 'evidence row', 'peer count line', 'second "better"', 'second "worse"', 'guidance row', 'product row'];
     const rank = l => order.findIndex(o => l.startsWith(o)); const ranks = r.dropped.map(rank); assert.ok(ranks.every(x => x >= 0), r.dropped.join(' / '));
-    const prios = { 'LTM basis line': 1, 'evidence rules line': 1, 'growth bar': 2, 'segment row': 3, 'evidence row 5': 3, 'evidence row 4': 4, 'second "better"': 4, 'second "worse"': 5, 'guidance row': 5, 'product row': 6 };
+    const prios = { 'LTM basis line': 1, 'evidence rules line': 1, 'growth bar': 2, 'segment row': 3, 'evidence row 5': 3, 'evidence row 4': 4, 'peer count line': 4, 'second "better"': 4, 'second "worse"': 5, 'guidance row': 5, 'product row': 6 };
     const pr = r.dropped.map(l => prios[Object.keys(prios).find(k => l.startsWith(k))]); assert.deepStrictEqual(pr, pr.slice().sort((a, b) => a - b), 'non-decreasing priority: ' + r.dropped.join(' / '));
     const pages = []; const src = await PDFDocument.load(r.bytes); for (let i = 0; i < 2; i++) { const d = await PDFDocument.create(); const [p] = await d.copyPages(src, [i]); d.addPage(p); pages.push(pdfText(await d.save())); }
     assert.ok(/Left out of this page to keep the text at 7.4 pt or larger/.test(pages.join(' ')), 'the page says what was left out');
