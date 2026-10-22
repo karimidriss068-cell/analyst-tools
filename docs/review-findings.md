@@ -131,3 +131,50 @@ The 33 items left open after the first round were sorted into (1) wrong or misle
 | 52 | Tag column [F] on [E] rows | 1 | FIXED | Evidence rows with an estimate line, the risk screen and expected filing dates are tagged [E]. |
 | 53 | Jargon | 3 | OPEN | Segment names are the filing's own. |
 | 54 | Summary fill; Form 4 totals | 1 / 3 | FIXED (totals) / OPEN (fill) | Insider totals say they cover the most recent 40 of 65 filings. |
+
+## Second independent review (JNJ, CAT, PEP only), 0.7.0 preview, 2026-10-22
+
+A fresh agent was given only the JNJ, CAT and PEP summary and deep main-memo PDFs and the R1-R5 list. 40 findings, summarised by ID (R2-n = finding n of this review). Fixed after this review: R2-5, R2-6, R2-10 (and the date labels in R2-7). Everything else is open and listed for the next round.
+
+| ID | Finding (short) | Status |
+|---|---|---|
+| R2-1 | JNJ: litigation charge distorts LTM EBITDA, operating margin, EV/EBITDA, not only P/E | OPEN |
+| R2-2 | JNJ: the $5.5B litigation charge is not explained in the risk section | OPEN |
+| R2-3 | JNJ pipeline by phase still near-empty; approvals list lacks US/EU marks; one garbled approvals row | OPEN (content: NOT MET, filings name few phases) |
+| R2-4 | JNJ: DARZALEX LOE not searched in the 10-Q; summary omits SIMPONI / ZYTIGA; MedTech category labels as "products" | OPEN |
+| R2-5 | CAT: XBRL subtotal still shown as a segment (the 0.7.0 filter's pattern was wrong) | FIXED (pattern corrected; goal audit now checks it) |
+| R2-6 | CAT: ROIC jump is an artifact of years without readable debt | FIXED (ROIC not computed for those years) |
+| R2-7 | CAT: EV labelled with the cash date though debt is from FY2025; Cat Financial debt inflates EV/EBITDA | FIXED (labels give both dates) / OPEN (financial-services debt) |
+| R2-8 | CAT: peer medians from 1-2 peers still drive premiums and evidence; Deere etc. never candidates (other SIC group) | OPEN |
+| R2-9 | PEP: beverage-only peers for a business that is 60% foods; 10-K names food competitors | OPEN |
+| R2-10 | CAT: geography / member-sum notes wrong (218.9%); overlapping rows | FIXED (caused by the subtotal member) / OPEN (overlapping geography rows) |
+| R2-11 | CAT: two segment revenue figures (with and without intersegment sales) | OPEN |
+| R2-12 | CAT: LTM revenue +23.2% unexplained and used against peers | OPEN |
+| R2-13 | Reverse-DCF bear point ignores other growth measures | OPEN |
+| R2-14 | CAT: latest-quarter codes inconsistent; wrong 8-K cited for section 4 | OPEN |
+| R2-15 | CAT: MD&A quotes are outlook statements and contradict each other | OPEN |
+| R2-16 | PEP: story lists only "worse"; LTM operating-income jump unexplained | OPEN |
+| R2-17 | PEP: 100% payout inside a bull line; trivial share-count fall | OPEN |
+| R2-18 | PEP: acquisitions omitted from uses of FCF though listed elsewhere | OPEN |
+| R2-19 | PEP: guidance headline without figures; FY2025 cash-return guidance "not given" | OPEN |
+| R2-20 | PEP: next 10-Q estimated for a fiscal Q4 | OPEN |
+| R2-21 | PEP: PBNA margin decline not flagged | OPEN |
+| R2-22 | JNJ: acquired-revenue caveat attached broadly; missing on CAPLYTA | OPEN |
+| R2-23 | JNJ: section 9 computes margins for restated years | OPEN |
+| R2-24 | JNJ: derived operating margin rise not tested for one-offs | OPEN |
+| R2-25 | JNJ: MRK / BMY marked "in the median" in the reference table | NOT VALID: they are rule-selected peers; marking them "not included" would be false |
+| R2-26 | Peer periods differ; newer 10-Q "not yet in SEC data" | OPEN (labelled; KO's lag was verified at SEC, others not re-checked) |
+| R2-27 | Shareholder yield definition non-standard | OPEN |
+| R2-28 | Empty analyst boxes; PDF summary drops a line | NOT VALID (R1 requires analyst-input boxes; the drop is stated) |
+| R2-29 | JNJ: competitor list vs MedTech peers; ZTS / MMM exclusion reasons | OPEN |
+| R2-30 | JNJ: identical diluted shares FY2024 / FY2025 | OPEN |
+| R2-31 | JNJ: guidance "previous" date vs 8-K date | OPEN |
+| R2-32 | JNJ: ambiguous "Cardiovascular" labels | OPEN (cosmetic) |
+| R2-33 | Verification totals off by 2 (model outputs) | OPEN |
+| R2-34 | Garbled or repeated fragments ("ESTIMATE [E]: [E] ESTIMATE:", doubled quotes, "Mondel?z") | OPEN |
+| R2-35 | Pharma wording in CAT / PEP memos | OPEN |
+| R2-36 | "Thesis:" line is a SIC sentence; price tagged [F] | OPEN |
+| R2-37 | Short last pages; long lists in the body | OPEN (cosmetic) |
+| R2-38 | FY2021 growth n/a in section 5 vs a value in section 8 | OPEN |
+| R2-39 | PEP: receivables not tagged; a debt line cites the 10-Q | OPEN |
+| R2-40 | Insider data partial; news not reflected | OPEN |
