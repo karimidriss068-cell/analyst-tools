@@ -1,8 +1,8 @@
 # Release audit: preview deployment
 
-Run against **https://analyst-tools-p4ku221jo-karimidriss068-cells-projects.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
+Run against **https://analyst-tools.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
 
-Generated 2026-10-22 01:39:47 UTC by `npm run audit` (4.4 min). Branch `director-release`, commit cdd8e59.
+Generated 2026-10-22 01:51:16 UTC by `npm run audit` (4.6 min). Branch `director-release`, commit f18ae4a.
 
 **Result: PASS** - 373 PASS, 0 FAIL, 3 NOT VERIFIED (376 checks).
 
@@ -244,22 +244,22 @@ None.
 | wmt-quick+base-only.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 401 numeric rows tagged |
 | wmt-quick+base-only.html: 13 numbered sections and every number in the rendered text is tagged | 261 KB |
 | cvx-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
-| aapl-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
+| wmt-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | ko-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
+| aapl-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | pep-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | xom-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
-| wmt-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | pep-deep.xlsx: no error cells | 48 formulas, 0 error values stored |
 | jpm-quick.xlsx: no error cells | 18 formulas, 0 error values stored |
-| jnj-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | xom-deep.xlsx: no error cells | 48 formulas, 0 error values stored |
-| jpm-deep.xlsx: no error cells | 18 formulas, 0 error values stored |
+| jnj-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | o-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | jnj-deep.xlsx: no error cells | 48 formulas, 0 error values stored |
-| xom-quick+full-inputs.xlsx: no error cells | 913 formulas, 0 error values stored |
+| jpm-deep.xlsx: no error cells | 18 formulas, 0 error values stored |
 | wmt-quick+base-only.xlsx: no error cells | 770 formulas, 0 error values stored |
-| jnj-deep+base-only.xlsx: no error cells | 770 formulas, 0 error values stored |
+| xom-quick+full-inputs.xlsx: no error cells | 913 formulas, 0 error values stored |
 | jnj-deep+full-inputs.xlsx: no error cells | 913 formulas, 0 error values stored |
+| jnj-deep+base-only.xlsx: no error cells | 770 formulas, 0 error values stored |
 
 ### Security
 
@@ -268,7 +268,7 @@ None.
 | tracked file names | 791 tracked files: no .env, key, archive or certificate files |
 | tracked file contents | no key, token or private-key patterns |
 | no AlphaSense material | no tracked source or test file mentions it |
-| git history | 66 commits, all added lines scanned: no secret patterns |
+| git history | 67 commits, all added lines scanned: no secret patterns |
 | .gitignore | covers .env, node_modules, *.tgz |
 | API key name absent from browser code | 16 files in public/ do not reference it |
 | npm audit | info 0, low 0, moderate 2, high 0, critical 0; 167 dependencies |
@@ -339,7 +339,7 @@ None.
 | desktop.verification_panel | 203 numbers, 177 SEC links |
 | desktop.coverage_panel | 25 metrics; 19 found, 6 derived, 0 not available; silent gaps: 0. |
 | desktop.source_links | 80 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
-| desktop.word_download | JNJ_quick_memo_2026-10-22.docx 87 KB, zip header ok |
+| desktop.word_download | JNJ_quick_memo_2026-10-22.docx 86 KB, zip header ok |
 | desktop.browser_errors | none |
 | mobile.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-22 |
 | mobile.no_horizontal_overflow | scrollWidth 390 at 390px |
@@ -450,12 +450,12 @@ None.
 
 | Check | Evidence |
 |---|---|
-| served files | 55 of 55 files under public/ fetched from https://analyst-tools-p4ku221jo-karimidriss068-cells-projects.vercel.app and searched for director / Epoch / TD: 0 hit(s) |
+| served files | 55 of 55 files under public/ fetched from https://analyst-tools.vercel.app and searched for director / Epoch / TD: 0 hit(s) |
 | API responses | /api/memo?info=version, /api/health: 0 hit(s) |
 | JNJ quick html | 61049 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
 | JNJ quick docx | 152189 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
 | JNJ quick pdf | 56920 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| JNJ quick xlsx | 212108 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| JNJ quick xlsx | 209856 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
 | XOM quick html | 39545 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
 | XOM quick docx | 95015 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
 | XOM quick pdf | 37019 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
@@ -481,7 +481,7 @@ None.
 |---|---|
 | /api/memo?info=version | HTTP 200, version 0.6.4, formats html,docx,pdf,summarypdf,appendixpdf,appendixdocx,appendixhtml,xlsx,json,snapshot |
 | html format available | formats list includes html |
-| production deployment | production is dpl_GVfFmwRQZ1We7YQhzrDDV532T52D at version 0.6.2, as expected |
+| production deployment | production is dpl_3U6r5Poqof3Tj5Gvc9m5HhLeFPiy at version 0.6.4, as expected |
 
 ## How this audit can fail
 
