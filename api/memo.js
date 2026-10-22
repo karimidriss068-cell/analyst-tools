@@ -64,11 +64,19 @@ function assumptionsFromQuery(p) {
   return out;
 }
 
-async function runAllStages(ticker, depth, peers, provider, exclude = '', include = '', nm = null) {
+// Server-Timing: the standard header (visible in browser tools and to curl -D), one entry per phase in milliseconds
+function serverTiming(t) { return Object.entries(t).filter(([, v]) => Number.isFinite(v)).map(([k, v]) => `${String(k).replace(/[^a-z0-9_]/gi, '_')};dur=${Math.round(v)}`).join(', '); }
+
+async function runAllStages(ticker, depth, peers, provider, exclude = '', include = '', nm = null, timing = null) {
   let ctx;
+  const tc = Date.now();
   try { ctx = await ctxWithin(() => makeCtx({ ticker, depth, peers, provider, exclude, include, nm })); } catch (e) { if (e && e.code === 'provider_not_implemented') throw new ApiError(501, e.code, e.message); throw e; }
+  if (timing) timing.ctx = Date.now() - tc;
   const modules = {};
-  await Promise.all(STAGES.map(async st => { try { modules[st] = await runStage(st, ctx); } catch (e) { modules[st] = { module: st, ok: false, error: e.message }; } }));
+  await Promise.all(STAGES.map(async st => { const s0 = Date.now(); try { modules[st] = await runStage(st, ctx); } catch (e) { modules[st] = { module: st, ok: false, error: e.message }; } if (timing) timing[st] = Date.now() - s0; }));
+  // the valuation stage's own phases (choosing peers, reading each peer's figures) are reported separately
+  const pf = modules.valuation && modules.valuation.data && modules.valuation.data.peer_fetch;
+  if (timing && pf && pf.timing) { timing.val_target = pf.timing.target_ms; timing.val_pick_peers = pf.timing.pick_ms; timing.val_peer_figures = pf.timing.peers_ms; timing.val_peer_mix = pf.timing.mix_ms; }
   return modules;
 }
 
@@ -109,7 +117,11 @@ module.exports = wrap(async (req, res) => {
     let ctx;
     try { ctx = await ctxWithin(() => makeCtx({ ticker, depth, peers: peersOf(b.peers || p.peers), exclude: peersOf(b.exclude || p.exclude), include: peersOf(b.include || p.include), nm: b.nm || p.nm || null, provider: p.provider })); } catch (e) { if (e && e.code === 'provider_not_implemented') throw new ApiError(501, e.code, e.message); throw e; }
     let out;
+    const s0 = Date.now();
     try { out = await runStage(stage, ctx); } catch (e) { if (e instanceof ApiError) throw e; out = { module: stage, ok: false, error: e.message, counts: { verified: 0, total: 0, notfound: 0 }, numbers: [], checks: [], gaps: [], sources: [] }; }
+    const pf = out && out.data && out.data.peer_fetch, st = { [stage]: Date.now() - s0 };
+    if (pf && pf.timing) Object.assign(st, { val_target: pf.timing.target_ms, val_pick_peers: pf.timing.pick_ms, val_peer_figures: pf.timing.peers_ms, val_peer_mix: pf.timing.mix_ms });
+    res.setHeader('Server-Timing', serverTiming(st));
     return sendJson(res, 200, { ...out, ticker, depth, disclaimer: DISCLAIMER });
   }
   if (stage === 'assemble') {
@@ -140,10 +152,14 @@ module.exports = wrap(async (req, res) => {
   if (p.ticker) {
     // one-shot: run every stage server-side (use for share links / curl / API clients)
     const ticker = tickerOf(p.ticker), depth = depthOf(p.depth), fmt = (format || 'json').toLowerCase();
-    const modules = await runAllStages(ticker, depth, peersOf(p.peers), p.provider, peersOf(p.exclude), peersOf(p.include), p.nm || null);
+    const timing = {}, ta = Date.now();
+    const modules = await runAllStages(ticker, depth, peersOf(p.peers), p.provider, peersOf(p.exclude), peersOf(p.include), p.nm || null, timing);
     await addSector(modules, ticker, sectorOf(p.sector));
     const memo = assemble({ modules, depth, assumptions: assumptionsFromQuery(p), ticker });
+    timing.assemble = Date.now() - ta - Math.max(...STAGES.map(k => timing[k] || 0)) - (timing.ctx || 0);
     memo.ai = await aiNarrative.generate(memo);
+    timing.total_before_render = Date.now() - ta;
+    res.setHeader('Server-Timing', serverTiming(timing));
     if (fmt === 'summary') {
       const qs = new URLSearchParams({ ticker, depth }); if (p.peers) qs.set('peers', peersOf(p.peers)); for (const k of ['probs', 'wacc', 'tg', 'growth', 'bear_growth', 'bear_wacc', 'bear_tg', 'bull_growth', 'bull_wacc', 'bull_tg', 'margin', 'threshold', 'sector', 'firm', 'accent', 'template', 'analyst']) if (p[k] != null && p[k] !== '') qs.set(k, p[k]);
       const dl = f => `${baseUrl(req)}/api/memo?${qs}&format=${f}`;
@@ -161,3 +177,4 @@ module.exports = wrap(async (req, res) => {
   }
   throw new ApiError(400, 'missing_params', 'Use ?stage=<module>&ticker=AAPL&depth=quick|standard|deep, or POST ?format=docx|pdf|xlsx, or GET ?ticker=AAPL&format=pdf. See /docs.');
 });
+module.exports.serverTiming = serverTiming;

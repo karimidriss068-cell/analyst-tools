@@ -7,6 +7,7 @@
 //   7 verification headline
 // Inputs are the frozen real JNJ memo (test/fixtures/memo/jnj-deep.json), the real BeOne 10-K cover excerpt, and figures read from EDGAR on 2026-10-16.
 // Offline. Run: node test/review-fixes.js
+process.env.PEER_CACHE = 'off'; // this file stubs the EDGAR / XBRL layers; the peer cache would shadow the stubs
 const assert = require('assert');
 const fs = require('fs'), path = require('path');
 const FX = path.join(__dirname, 'fixtures');
@@ -104,7 +105,7 @@ test('Medline (MDLN): the Berkshire 1,500:1 conversion is not applied to another
 // ---- peer list paging: PFE is past the 1,200th name of SIC 2834
 test('EDGAR SIC list paging reaches every issuer of a large SIC code (SIC 2834 has ~1,900 names; PFE was beyond the old 12-page cap)', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'lib', 'peers.js'), 'utf8');
-  const m = /async function cikBySic\(sic, maxPages = (\d+)\)/.exec(src);
+  const m = /async function cikBySic\(sic, maxPages = (\d+)[,)]/.exec(src);
   assert.ok(m && Number(m[1]) * 100 >= 1912 + 100, 'maxPages ' + (m && m[1]));
 });
 

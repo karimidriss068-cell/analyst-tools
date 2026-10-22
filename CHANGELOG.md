@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.4 - reliability of the peer data (preview only)
+
+- **Why JNJ deep went from 16-18 s to 30-35 s and why peers sometimes came back empty** (measured, see docs/reliability.md): the valuation stage reads about 17 peers' full company-facts files (and, at deep, each peer's 10-K for the revenue mix) from SEC on every cold function instance. A cold instance took 22-36 s; a warm one 8 s (quick) / 14-17 s (deep). When the stage reached its 35 s limit the whole valuation failed, which the browser showed as 0 peers; when one peer timed out the medians moved (the quick-vs-deep peer test failed once). The industry lists and size tables were fetched with errors swallowed, so a failed fetch silently gave an empty candidate list.
+- **Peers' filed figures are cached** (`lib/peerfig.js`, `lib/persist.js`): memory, then the instance's temp directory, then files shipped with the deploy (`data/peer-cache`, built by `scripts/refresh-peer-cache.js`). A copy checked in the last six hours is used with no request; an older one is re-checked by the peer's latest 10-K / 10-Q accession and re-read only when a new filing appears (data.sec.gov sends no ETag, so the accession is the freshness test). Only prices are fetched live. Revenue mixes are cached by 10-K accession; industry lists and size tables are cached too.
+- **Retry with backoff** on every peer fetch (three tries, growing waits, bounded budget); **a fetch that still fails falls back to the last good copy, labelled** with the filing it is from and the date it was saved, in the peer section, the summary and the memo page; with no copy the peer is listed as not read, with the reason and the number of attempts. **An empty peer table is never silent**: a labelled message gives the reason at every depth (the quick memo used to say nothing).
+- **Logging**: every failed fetch, fallback and skipped peer is one JSON line in the function log and is kept on the result (`peer_fetch`); a failed browser peer check now prints what the page said.
+- **A shared time budget**: peers and the revenue mix share what is left of the stage's 35 s, so a slow upstream gives a table with cached or "not read" peers instead of a failed stage.
+- **FRED**: its "Site Maintenance" HTML page was being read as data; the CSV is validated, the request is short, and the last good value is kept (labelled) for when FRED is down. This was also the fixed 8 s floor in every warm valuation run.
+- **Server-Timing** header on one-shot and stage requests (context, each stage, peer selection, peer figures, revenue mix, assembly).
+
 ## 0.6.3 - summary follow-up (preview only)
 
 - The summary's bull column no longer has the shareholder-yield line; it has **dividend per share growth and dividends as a share of free cash flow**, both from the capital allocation scorecard (same cells, same sources). Falling dividends per share would go in the bear column. Shareholder yield stays in the key statistics table and in the yield table.
