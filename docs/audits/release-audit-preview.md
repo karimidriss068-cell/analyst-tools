@@ -1,8 +1,8 @@
 # Release audit: preview deployment
 
-Run against **https://analyst-tools.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
+Run against **https://analyst-tools-n9lhabetl-karimidriss068-cells-projects.vercel.app** (a Vercel preview, not production). Unit tests, frozen-memo gates, export validation, security scan and canaries run on the local checkout of the same commit; browser suites, error cases and the F1-F7 re-check hit the preview.
 
-Generated 2026-10-22 21:02:07 UTC by `npm run audit` (4.2 min). Branch `director-release`, commit dbf3995.
+Generated 2026-10-22 22:17:30 UTC by `npm run audit` (4.2 min). Branch `director-release`, commit 58ff5f7.
 
 **Result: PASS** - 377 PASS, 0 FAIL, 3 NOT VERIFIED (380 checks).
 
@@ -123,7 +123,7 @@ None.
 | test/peer-coverage.js | 7 passed |
 | test/peer-widening.js | 10 passed |
 | test/peer-jnj-identical.js | 5 passed |
-| test/goal-features.js | 19 passed |
+| test/goal-features.js | 21 passed |
 | test/followup.js | 17 passed |
 | test/review3.js | 21 passed |
 | test/scorecard.js | 16 passed |
@@ -210,7 +210,7 @@ None.
 | o-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 91 KB |
 | o-quick.pdf: loads, has pages | 16 pages |
 | o-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Sector, Verification, Sources; 311 numeric rows tagged |
-| o-quick.html: 13 numbered sections and every number in the rendered text is tagged | 222 KB |
+| o-quick.html: 13 numbered sections and every number in the rendered text is tagged | 223 KB |
 | pep-deep.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 135 KB |
 | pep-deep.pdf: loads, has pages | 27 pages |
 | pep-deep.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 573 numeric rows tagged |
@@ -230,7 +230,7 @@ None.
 | xom-quick.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 89 KB |
 | xom-quick.pdf: loads, has pages | 16 pages |
 | xom-quick.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Model, Comps, Financials, Verification, Sources; 330 numeric rows tagged |
-| xom-quick.html: 13 numbered sections and every number in the rendered text is tagged | 231 KB |
+| xom-quick.html: 13 numbered sections and every number in the rendered text is tagged | 232 KB |
 | jnj-deep+full-inputs.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 175 KB |
 | jnj-deep+full-inputs.pdf: loads, has pages | 35 pages |
 | jnj-deep+full-inputs.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 764 numeric rows tagged |
@@ -243,25 +243,25 @@ None.
 | xom-quick+full-inputs.pdf: loads, has pages | 17 pages |
 | xom-quick+full-inputs.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 369 numeric rows tagged |
 | xom-quick+full-inputs.html: 13 numbered sections and every number in the rendered text is tagged | 239 KB |
-| wmt-quick+base-only.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 99 KB |
+| wmt-quick+base-only.docx: unzips, every part is well-formed XML, numbers are tagged in the body | 21 XML parts valid, 100 KB |
 | wmt-quick+base-only.pdf: loads, has pages | 17 pages |
 | wmt-quick+base-only.xlsx: loads; Memo sheet tags every numeric row; Verification has Tag column | sheets: Cover, Summary, Memo, Inputs, DCF, Sensitivity, ReverseDCF, Scenarios, Comps, Financials, Verification, Sources; 407 numeric rows tagged |
-| wmt-quick+base-only.html: 13 numbered sections and every number in the rendered text is tagged | 264 KB |
+| wmt-quick+base-only.html: 13 numbered sections and every number in the rendered text is tagged | 265 KB |
 | cvx-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
-| aapl-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
+| xom-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | ko-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | pep-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | wmt-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
-| xom-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
-| jnj-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
+| aapl-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | pep-deep.xlsx: no error cells | 48 formulas, 0 error values stored |
+| xom-deep.xlsx: no error cells | 48 formulas, 0 error values stored |
+| jnj-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
 | jpm-quick.xlsx: no error cells | 18 formulas, 0 error values stored |
 | jnj-deep.xlsx: no error cells | 48 formulas, 0 error values stored |
-| xom-deep.xlsx: no error cells | 48 formulas, 0 error values stored |
-| jpm-deep.xlsx: no error cells | 18 formulas, 0 error values stored |
 | o-quick.xlsx: no error cells | 48 formulas, 0 error values stored |
-| wmt-quick+base-only.xlsx: no error cells | 770 formulas, 0 error values stored |
+| jpm-deep.xlsx: no error cells | 18 formulas, 0 error values stored |
 | xom-quick+full-inputs.xlsx: no error cells | 913 formulas, 0 error values stored |
+| wmt-quick+base-only.xlsx: no error cells | 770 formulas, 0 error values stored |
 | jnj-deep+base-only.xlsx: no error cells | 770 formulas, 0 error values stored |
 | jnj-deep+full-inputs.xlsx: no error cells | 913 formulas, 0 error values stored |
 
@@ -269,15 +269,15 @@ None.
 
 | Check | Evidence |
 |---|---|
-| tracked file names | 4199 tracked files: no .env, key, archive or certificate files |
+| tracked file names | 4201 tracked files: no .env, key, archive or certificate files |
 | tracked file contents | no key, token or private-key patterns |
 | no AlphaSense material | no tracked source or test file mentions it |
-| git history | 81 commits, all added lines scanned: no secret patterns |
+| git history | 84 commits, all added lines scanned: no secret patterns |
 | .gitignore | covers .env, node_modules, *.tgz |
 | API key name absent from browser code | 16 files in public/ do not reference it |
 | npm audit | info 0, low 0, moderate 2, high 0, critical 0; 167 dependencies |
 | npm audit: moderate/low findings | listed, not failing: exceljs, uuid |
-| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 124 ms |
+| SEC rate limit honoured | 24 concurrent requests spaced to 8.0 req/s (SEC limit 10/s); min gap 123 ms |
 | SEC User-Agent with contact | "AnalystTools/0.1 (educational test app; contact karimidriss068@gmail.com)" on all 24 requests |
 | SEC 429 handling | sec_rate_limited after 3 tries with back-off 7.3s |
 | no SEC request bypasses the limiter | 6 other fetch call sites, none targets sec.gov |
@@ -343,7 +343,7 @@ None.
 | desktop.verification_panel | 202 numbers, 176 SEC links |
 | desktop.coverage_panel | 25 metrics; 19 found, 6 derived, 0 not available; silent gaps: 0. |
 | desktop.source_links | 92 [F] tags, all links; e.g. 10-K filed 2026-02-11 (accession 0000200406-26-000016) · Item 8 financial statements (income stateme |
-| desktop.word_download | JNJ_quick_memo_2026-10-22.docx 86 KB, zip header ok |
+| desktop.word_download | JNJ_quick_memo_2026-10-22.docx 85 KB, zip header ok |
 | desktop.browser_errors | none |
 | mobile.jnj_flow | 5 tiles; JOHNSON & JOHNSON (JNJ) — quick memo, 2026-10-22 |
 | mobile.no_horizontal_overflow | scrollWidth 390 at 390px |
@@ -396,7 +396,7 @@ None.
 
 | Check | Evidence |
 |---|---|
-| F1 What's going well | 5 items, e.g. Innovative Medicine / Oncology: revenue $25.4B, +22.1% vs prior year, 26.9% of revenue (may include acquired revenue: Shockwave Medical Inc., Halda Therapeutics, Ambrx and others). |
+| F1 What's going well | 5 items, e.g. Innovative Medicine / Oncology: revenue $25.4B, +22.1% vs prior year, 26.9% of revenue. |
 | F1 What's getting worse | 5 items, e.g. Q3 2026 (quarter ended 2026-09-27) GAAP diluted EPS $0.09 vs $2.12 a year earlier (-95.8%). The largest reconciling item between GAAP and adjusted net earnings in the company's own table is "Litigation related", $5.5B. |
 | F1 Key debate / what drives the stock | 3 items, e.g. The share price implies 6.9% to 26.1% annual growth for years 1-5 depending on the discount rate (no discount rate is chosen for you), against a 5.6% revenue CAGR over the last 3 fiscal years: where in that range you think the discount rate sits decides whether the gap is large. |
 | F2 Major drugs / device businesses with growth | 5 contributors: DARZALEX, TREMFYA, CARVYKTI |
@@ -454,20 +454,20 @@ None.
 
 | Check | Evidence |
 |---|---|
-| served files | 55 of 55 files under public/ fetched from https://analyst-tools.vercel.app and searched for director / Epoch / TD: 0 hit(s) |
+| served files | 55 of 55 files under public/ fetched from https://analyst-tools-n9lhabetl-karimidriss068-cells-projects.vercel.app and searched for director / Epoch / TD: 0 hit(s) |
 | API responses | /api/memo?info=version, /api/health: 0 hit(s) |
-| JNJ quick html | 66049 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| JNJ quick docx | 147330 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| JNJ quick pdf | 61383 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| JNJ quick xlsx | 224459 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
-| XOM quick html | 40422 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| XOM quick docx | 82820 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| XOM quick pdf | 37926 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| XOM quick xlsx | 167253 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
-| PEP quick html | 44668 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| PEP quick docx | 106107 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| PEP quick pdf | 41258 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
-| PEP quick xlsx | 191681 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| JNJ quick html | 65212 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| JNJ quick docx | 146491 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| JNJ quick pdf | 61366 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| JNJ quick xlsx | 226267 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| XOM quick html | 40563 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| XOM quick docx | 82973 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| XOM quick pdf | 38952 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| XOM quick xlsx | 167849 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
+| PEP quick html | 44787 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| PEP quick docx | 106238 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| PEP quick pdf | 41857 characters of text searched: 0 hit(s) in the tool's own wording; template line absent |
+| PEP quick xlsx | 192306 characters of text searched: 0 hit(s) in the tool's own wording; template line present |
 | internal documents are not served | 13 paths probed (README, CHANGELOG, package.json, docs/, test/, scripts/, lib/, .git, .env): none returns file content |
 
 ### Peers: quick and deep agree (live JNJ, JPM, XOM, PEP)
